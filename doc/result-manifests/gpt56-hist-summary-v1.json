@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-hist-summary-v1",
+  "created_at": "2026-07-31T03:49:40.599566+00:00",
+  "git_commit": "e9b7172ee0c31fb0276461862387c28b0ca904ab",
+  "result_root": "results/experiments/2026-07-31-gpt56-hist-summary-v1.md",
+  "file_count": 1,
+  "total_bytes": 838,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-summary-v1.md",
+      "bytes": 838,
+      "sha256": "b1815b7cac4e8419681e016d74ec683f42e0c9a4749b1332e91b443f993c35cd"
+    }
+  ]
+}

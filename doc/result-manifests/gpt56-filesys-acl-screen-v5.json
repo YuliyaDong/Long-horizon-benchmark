@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-filesys-acl-screen-v5-complete",
+  "created_at": "2026-07-31T08:07:26.804698+00:00",
+  "git_commit": "f350deda86d157b2a0232c8a0e9cf290927183f9",
+  "result_root": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5",
+  "file_count": 101,
+  "total_bytes": 985382,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/logs/filesys-w6s24@acl-r2d36.log",
+      "bytes": 3106,
+      "sha256": "0b7ea749ea750670c8bf4874d520d7704dfb460620911b632c3c361d54085f86"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/00d23573839fde24de48.json",
+      "bytes": 9449,
+      "sha256": "c538c224878f07e6c7c84ced317ed763caaea94648536357ca8e03f821c329f7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/03e96ba049829031a880.json",
+      "bytes": 9498,
+      "sha256": "53d1609020e1b245fb673885574d3450abe548d11e0cff9c3c745633c8ec6f28"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/082416c711017d2135b5.json",
+      "bytes": 9576,
+      "sha256": "1d07e0933b3f3449f4c720c5816a6719f0a623e7f976ba97bd915556ca090967"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/0a60622962b62456b4e0.json",
+      "bytes": 9449,
+      "sha256": "d61fe4292cdc7602ba7016c5eaefe7a789301b12eef227bad3f8f8f33fdd4eae"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/0ff3faf33a83d325e9ca.json",
+      "bytes": 9498,
+      "sha256": "8f6a87198caab227068fc7698fa1431cd0adaff40f23e8aa634ffd68312b0a64"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/101c91554f305187f0ba.json",
+      "bytes": 9592,
+      "sha256": "0e6c3d3e3aad9ad1cf599ffe5bfc7586b95e69fee089984d69b8183702cd1d58"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/16d5f77c37d1ceb60453.json",
+      "bytes": 9433,
+      "sha256": "463def058de54766ed7409bf9c033dd6db0294de30ae9636c6ea0a49e03d5c20"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/190d7a4f282baf91465e.json",
+      "bytes": 9576,
+      "sha256": "8ec352a4c833abc1ba67d96da7449a44cc21ac220c2c6536e3203b2b996cd0ef"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/1bdae39dfab773fa2095.json",
+      "bytes": 9593,
+      "sha256": "155a178a5f48c2dfa9c0b762d630f54a1364673cd55eea9ecc023037a7cee1e2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/28d9644e60d0a0766e12.json",
+      "bytes": 9434,
+      "sha256": "d8aff02811e754885fd49ef61a3389dae63653c47d181ddf0feaa67324684f9e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/290d92b7dcf5f6fe5075.json",
+      "bytes": 9591,
+      "sha256": "5c13fc29f9c38455a91ec429248272967eda4cca92428e2482e07044bd2b06f6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/32d361b4b2e438035857.json",
+      "bytes": 9590,
+      "sha256": "61f815fa3061a84eea41d96e7a53477f71b08e2c260dbd0dff89de444e129253"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/34d40f4a0b01b6829c79.json",
+      "bytes": 9591,
+      "sha256": "0be2030ab50b66ecf4ae1cf3f04cc1379fb8888d638fea3030a96bd9edd3f82d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/3714a05f53e27014b2c0.json",
+      "bytes": 9450,
+      "sha256": "86892ac065e49e5ec5c7ed147d29dde5b3bad59bfe6d619798df721da2be861f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/39d21dd310e823d818c0.json",
+      "bytes": 9448,
+      "sha256": "f4e52a9dfbdc436433a828ab8349e77ac0e44855f694d1b1d6cbbafbad971d11"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/3cb8c6d6652d48cb7dc2.json",
+      "bytes": 9498,
+      "sha256": "8a028fb3a2e7e68eeca38343a89b1ff7612c914b5ba705f4c764468014fca8b5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/3d7c8f5dc4951e7035ca.json",
+      "bytes": 9592,
+      "sha256": "81a376041dfa1bf2c649168f1756b5279929508659131c931ecf926d13c86891"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/3f72330b6c353abe9dc1.json",
+      "bytes": 9449,
+      "sha256": "2168f916ac279aa306bfd10b59c40f3e58d3ba90f5ed4d1bf0c3624be6dc4e25"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/450edbfdebd0532e62e9.json",
+      "bytes": 9432,
+      "sha256": "0fccf3d162d055635f8474c0b66b1a59db7a2d041de4b0554b3c94a53641a0a6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/49db23ee503b4b9522f7.json",
+      "bytes": 9498,
+      "sha256": "87975af60754a2ded2d36e6f7d900f19a9a97224c1b1baca1e02c276324d7e38"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/5187468d5a6b210a982c.json",
+      "bytes": 9590,
+      "sha256": "14df72517f7b417825c3c283777fa5ea4f9eb576cd4ce709d84819f6ed8e4388"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/558626e2301482b83b05.json",
+      "bytes": 9497,
+      "sha256": "b7430720c6d46f047a44bd2cc3a2fcd88656d48dcd8835154e2a45fe67125fb3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/56f2ab78ac773de48d83.json",
+      "bytes": 9497,
+      "sha256": "add05f9d2b6bea448553a6405ca86f3fa3b415e752d39d20b6f2f6c7189fb986"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/59a5abf98f021992de6f.json",
+      "bytes": 9450,
+      "sha256": "8967fa23fff45f2fdeffc41ed6d1d4b4ae3e0bfd22755442d833104b88363163"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/5be3fce58d0a3a916f00.json",
+      "bytes": 9450,
+      "sha256": "28f2687866102b9e51cfd8c574c2143e16d7025af8921c3854261bbcfa8e6835"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/68fd82501a298bc05852.json",
+      "bytes": 9481,
+      "sha256": "ec27894db261ba3a108cd448b825d43872bc31207a8fb28831e78de21822d978"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/69b4ae1e2dbf560a88a8.json",
+      "bytes": 9449,
+      "sha256": "3d8180cfd49a0ad3bc6602aa4928032d0569ef108789caf0ffeeb43b73f6787f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/74ccdb0ca7586be119f6.json",
+      "bytes": 9497,
+      "sha256": "3867d3b0197177a894a891440e39410ef011f91c08cb767fd2ecd77e9eedb8c3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/755033ba2ac57715e8ae.json",
+      "bytes": 9497,
+      "sha256": "7dbcda0a3c970da3585b661cf2a01669388fddf2be3fb774bd81ca9ba2e2be5f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/769868f1e228d750b5be.json",
+      "bytes": 9575,
+      "sha256": "6525181f8b909c7a14ac316e7d463ee9df298f6832f2a42713763c26c81e1a7b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/7718fdcbebcc5bbfca68.json",
+      "bytes": 9592,
+      "sha256": "7550e6d505c82e0b59ea1af362b2cf81dfa2cc68e5d48fc01c00d79585532f4c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/7b4de5b635554c9c55e5.json",
+      "bytes": 9498,
+      "sha256": "5eb1842b18c26647ca45780e79f8e18c48d764fed75e461d772f11bf4ad5dada"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/80e2c1f1c9d32ed8bc7d.json",
+      "bytes": 9592,
+      "sha256": "10b739cdad64b428f65de40e9c740fecc4b87f161e855e95b4eb431f9057bbc9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/88da28192dca32f39827.json",
+      "bytes": 9450,
+      "sha256": "ca69ad6e5429dc4d966f47ff065475aced3d916aa59732226cecdad2097656f2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/8d4eff581c7b192d1b41.json",
+      "bytes": 9450,
+      "sha256": "bbfb2d0fc8a16810e01dea8f18e4a4758d118bebdaae1c8dc0ef4de67a5e5cb3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/9717558c7d7e7f7dcc88.json",
+      "bytes": 9450,
+      "sha256": "bb5aaaae6ac2e0095009bcbed0bb4fe111e391cd63e7fa350dfd1f7b34ecf210"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/9ae85bb3394d7472a461.json",
+      "bytes": 9483,
+      "sha256": "cdb8acaeeaaa518fa1f8f8441663a694ca00417663584accdcb0fdd059e66247"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/acdd666229f490629bc8.json",
+      "bytes": 9483,
+      "sha256": "105db19749952ae49fd3f74cc5013587d92bcfe5e52435fc19f41849f1f2e1f6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/c69e4fedbf0589d76f1d.json",
+      "bytes": 9449,
+      "sha256": "ef19fffe237ed043c2ab3f3257a9579ff48778ad72ae5c595134b1a6cb6bdc63"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/d571375be965cb769da8.json",
+      "bytes": 9497,
+      "sha256": "863025a8bae504927ca8c20d84f105a402d303842dbef0803d646e259d6f1392"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/d62833ba6e2f01de8373.json",
+      "bytes": 9480,
+      "sha256": "cb87459342422772e4957207ca0ae055c76f25efbbdb4c9f3c44bae92ade5287"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/dddfa16423d9e8a595ee.json",
+      "bytes": 9497,
+      "sha256": "4ff1c322f20f77d784afe5061bf175a8fc9177e36c5bfc3318a43188e2595844"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/dfe014a628c65f8fcf31.json",
+      "bytes": 9498,
+      "sha256": "d9b449929e1af3c0cd371f690476276bdb6677ca76c957b33ad3b428b86fcc42"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/ed1920e93a98c41c90c1.json",
+      "bytes": 9591,
+      "sha256": "06107898e9b346af7ede2db29b5308f0b88159165bec5b8995538648a2e61c07"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/ed933bf5a3ef2d4e6801.json",
+      "bytes": 9434,
+      "sha256": "23f033e1c9162a11b81ea040ba427192c08750fce26ef396f317dccf9ad6fbed"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/f261d3f42feadd854272.json",
+      "bytes": 9576,
+      "sha256": "f1e5841abe659b75458a1c12d526adf2778c645fe4798bab7c8bdd325c2f9f6a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/fcb1eba3e4fd172cffed.json",
+      "bytes": 9591,
+      "sha256": "9b695d0b16da9cf41418b2cb3954e31c3f0d286c8e09c152176ed5b25ec2cc23"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/artifacts/fec257bf12fb24332b21.json",
+      "bytes": 9591,
+      "sha256": "9678fb880ae1cbdd68ec2b7a8d5be3298dd3098848a82d4bdf7651e12f1f2049"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/00d23573839fde24de48.json",
+      "bytes": 766,
+      "sha256": "b0bb9caaec07e14404c81d6ad0977904ba4e677f875b18e39dae94513629f289"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/03e96ba049829031a880.json",
+      "bytes": 766,
+      "sha256": "14f728fb989fe94863ea4b0d0082eb73bcbfb445c757f3eacbb9aaec6661d02f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/082416c711017d2135b5.json",
+      "bytes": 765,
+      "sha256": "a80fadf226bb46a3112df16f0da6b15e0cc59517a2c45cb5e05518928d512a2b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/0a60622962b62456b4e0.json",
+      "bytes": 766,
+      "sha256": "614c67d19c246f2d25de8fa27ea7142b9bbbad6357a7761048882302fc5ca74c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/0ff3faf33a83d325e9ca.json",
+      "bytes": 766,
+      "sha256": "1262324af9ecd308b6093d8725e837de4d6ae9083b41f7b9f01c4e361e0ecd93"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/101c91554f305187f0ba.json",
+      "bytes": 766,
+      "sha256": "14e1e8dde29672dbac12fb5f4fe25389386c5a7591ced0b2c0bbe8cd52d31a37"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/16d5f77c37d1ceb60453.json",
+      "bytes": 765,
+      "sha256": "06dbfe33b27a7308c01512b2cb5b5659ecda64ae6ebdfb1211fb443197343891"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/190d7a4f282baf91465e.json",
+      "bytes": 766,
+      "sha256": "ddff24d1d0b6b6c1792c65233386f75f86aaaecf43189ff02b247e8d19619b9d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/1bdae39dfab773fa2095.json",
+      "bytes": 766,
+      "sha256": "b35c849028b98b6c95e76eb9f75b3fb7fcdffd001d5df6184ecbd47a132f72ed"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/28d9644e60d0a0766e12.json",
+      "bytes": 766,
+      "sha256": "7275fdbc74eec7afb1845ed0843826bcbfe85001d62ff11019036cd0a01d9d86"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/290d92b7dcf5f6fe5075.json",
+      "bytes": 766,
+      "sha256": "ed3b73758454dab8c7cf0168e84b5287c5d96ca5eb61c13a966d84cab507da76"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/32d361b4b2e438035857.json",
+      "bytes": 766,
+      "sha256": "9e8a8289e2ae96956fc6415ae3c84020bef2d7fb419310bca0f7b90aef6a1aa7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/34d40f4a0b01b6829c79.json",
+      "bytes": 766,
+      "sha256": "1b78e46f51fa66b73deb9278de41c2c4a67794444a47194415e704b2da453bca"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/3714a05f53e27014b2c0.json",
+      "bytes": 765,
+      "sha256": "19161fabcdc9166f4be69f30215f9ef039de86f0d7cf7e4574a20c16ebcd629f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/39d21dd310e823d818c0.json",
+      "bytes": 765,
+      "sha256": "b01a088e17297aab97fe2fb267e3696d26d5fa6cdaab965d0de50b87c4fcdc53"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/3cb8c6d6652d48cb7dc2.json",
+      "bytes": 766,
+      "sha256": "26512cce09f2d18e0a2f079c372a869a66da8ac67384b93afbe3247c7fa818f2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/3d7c8f5dc4951e7035ca.json",
+      "bytes": 765,
+      "sha256": "ef080b22c6ceaed83325f5998d655a4e69693b78c89d7ccc404e4b212408f490"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/3f72330b6c353abe9dc1.json",
+      "bytes": 765,
+      "sha256": "cf7da791b362fafa5e784cc90b914206631b2faa2e7a9cc83099e84ee3814e06"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/450edbfdebd0532e62e9.json",
+      "bytes": 765,
+      "sha256": "3052e9965acc0fe6bee40abdf8672921c029e05a098541d871f9b29953fd451c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/49db23ee503b4b9522f7.json",
+      "bytes": 765,
+      "sha256": "01081363c90c935927f5ddf9803d2b8742bf85ac682449c0ce7be7ca5e1dab0e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/5187468d5a6b210a982c.json",
+      "bytes": 765,
+      "sha256": "fe120d16f2042c0c13d14d0feb721b030c6fbbf4e3db4b4e111f5c99d3ab353b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/558626e2301482b83b05.json",
+      "bytes": 766,
+      "sha256": "1b23fde9cbab62f991d96774346f6edd5ad7f661b4503777c947421151ff9aa1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/56f2ab78ac773de48d83.json",
+      "bytes": 766,
+      "sha256": "85b87ae8382a828c8673dc1ffb2f729ec6500edeca50093bc3d09f28cdce078f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/59a5abf98f021992de6f.json",
+      "bytes": 766,
+      "sha256": "585a04ec0b39b6737df5c03706fa1c9e4e854ba094769c7a508c79050725bf6d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/5be3fce58d0a3a916f00.json",
+      "bytes": 766,
+      "sha256": "d1d3229565ccee4b512798be150f040e219239dc4559976cbe0f51b58641e359"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/68fd82501a298bc05852.json",
+      "bytes": 765,
+      "sha256": "05269b8861c8c73b5beda4f412b2be5f23409d79bf3517dd4c06403ca7e0b5fc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/69b4ae1e2dbf560a88a8.json",
+      "bytes": 766,
+      "sha256": "8f206e48df047a03a9bdec5f2cdd7944919536b6d816218a76c57c18674160b3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/74ccdb0ca7586be119f6.json",
+      "bytes": 766,
+      "sha256": "9074e50af0efd0fd95e93589b5c706410d057f0f90f5d99d280055464f169840"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/755033ba2ac57715e8ae.json",
+      "bytes": 765,
+      "sha256": "e04b7a697ce2b5551099d7570dbb2bef388e0bb82e2baf71fafd0c78a45b639e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/769868f1e228d750b5be.json",
+      "bytes": 765,
+      "sha256": "0e8d57cf95ee3ce62d02c25823f6a9dd000b4bfcc8426380a1110c094e18b348"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/7718fdcbebcc5bbfca68.json",
+      "bytes": 765,
+      "sha256": "5c689323bcc1120e8616d24e4d31db6bbdd3c1d6dfefdd1221990ae9a9b91970"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/7b4de5b635554c9c55e5.json",
+      "bytes": 766,
+      "sha256": "7d04e10258aa9f597b1c8e7298eba30b19d7a3c5349bab98e8b3b399a28a7315"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/80e2c1f1c9d32ed8bc7d.json",
+      "bytes": 765,
+      "sha256": "7c7da5cc6fe735dac4132c56db52499941170c227b193f91b79d34b3fe53cb03"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/88da28192dca32f39827.json",
+      "bytes": 765,
+      "sha256": "70b0fb9d51cbb888f6e640ab01af73496d48ccc25e1d0264c45cf2c6a3f98165"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/8d4eff581c7b192d1b41.json",
+      "bytes": 766,
+      "sha256": "86454425d6394291c709eea92fbe2c94db2255e71d076a2efeb2fa9e02798a1f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/9717558c7d7e7f7dcc88.json",
+      "bytes": 766,
+      "sha256": "2747b43962a75000d6bf80f6c813e7165cbf2ac02bb3db8dbc7d9e6868858353"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/9ae85bb3394d7472a461.json",
+      "bytes": 766,
+      "sha256": "9450a184d09a0694362adbd945f3bc3bb08945963dfcd02aa3ee4df179150672"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/acdd666229f490629bc8.json",
+      "bytes": 766,
+      "sha256": "699ca3e8ffb4595c2a48b5bae7af16b032bb6a78d60582b2f10bebeb6db2b092"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/c69e4fedbf0589d76f1d.json",
+      "bytes": 766,
+      "sha256": "fdf268d9e7744e1a84b67842d5daec308f67d59a167f751b8a9d5ca287c41b64"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/d571375be965cb769da8.json",
+      "bytes": 765,
+      "sha256": "7cb4178d430611af0d280375deae3707e33198d98977d46c2a30379d9be2676d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/d62833ba6e2f01de8373.json",
+      "bytes": 765,
+      "sha256": "04d42f3ce36f02cb0fa306853f1c1005b4129829c0ce974371f554d0b058b888"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/dddfa16423d9e8a595ee.json",
+      "bytes": 766,
+      "sha256": "95b2870e6d6fdfe1753edf21cf48ec2055a09a1efdd370dcba935648509e8ee4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/dfe014a628c65f8fcf31.json",
+      "bytes": 765,
+      "sha256": "5d2c6ce675fb8b710361b74512303be4b932ee16abda8deed748a9b4a9dbdfe2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/ed1920e93a98c41c90c1.json",
+      "bytes": 766,
+      "sha256": "96c33439b665b190ec5a5cbf3f154946d24832582122effec5f7c9ba40d27a29"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/ed933bf5a3ef2d4e6801.json",
+      "bytes": 766,
+      "sha256": "7c0eb75f1a5a4ecaf01ceac937b2c450fb610ee6603825c37123114a2bb46749"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/f261d3f42feadd854272.json",
+      "bytes": 766,
+      "sha256": "691c74eb3e2718bf6234fede0cdbd02f01285c1d5fe34b7249ae316bf965f9fc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/fcb1eba3e4fd172cffed.json",
+      "bytes": 766,
+      "sha256": "f000d7a2914452857fd3ec255f3c1ec7037796b1e1abf0470bff852cb7fc8222"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs/fec257bf12fb24332b21.json",
+      "bytes": 766,
+      "sha256": "ea49a8f4de77c10aeabedc600e4cc2ad993e6b5c94b05e1f581052d1a7f85421"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/.runstore/filesys-w6s24@acl-r2d36.jsonl/jobs.jsonl",
+      "bytes": 31854,
+      "sha256": "a19bbc47cafc2b8e362cb3ab8bb1d61e400ccce14889679c308eeb0c88b27850"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/raw/filesys-w6s24@acl-r2d36.jsonl",
+      "bytes": 456422,
+      "sha256": "f28921fe757ebe5f20bcd0d65db6f49eb4db8909dd86c67b0b589580ba3751bc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/screening-summary.json",
+      "bytes": 482,
+      "sha256": "4706ac497b88d69b7d05e33d03583edf8dab5c3c5f10e2193d5af99a0b611b57"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-filesys-acl-screen-v5/screening-summary.md",
+      "bytes": 346,
+      "sha256": "32324181e0dc539117f16a7007b8006ae85d08d3188dc436a28adf37914b6594"
+    }
+  ]
+}

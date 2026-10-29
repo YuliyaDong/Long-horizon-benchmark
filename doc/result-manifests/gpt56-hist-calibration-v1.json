@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-hist-calibration-v1-complete-with-ledger-parser-failures",
+  "created_at": "2026-07-31T03:48:34.424431+00:00",
+  "git_commit": "e9b7172ee0c31fb0276461862387c28b0ca904ab",
+  "result_root": "results/experiments/2026-07-30-gpt56-hist-calibration-v1",
+  "file_count": 72,
+  "total_bytes": 110251,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/filesys-w5s24-seed1000-rep0.log",
+      "bytes": 202,
+      "sha256": "e1a82ac0b4e1a5ac3a98521197488c41ee1dff81b7101b87a3a67b07fbe80957"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/filesys-w5s24-seed1000-rep1.log",
+      "bytes": 205,
+      "sha256": "41ef3299a6aee5c77fb0b794a843547de461a3f6d6d49877c902e6adb24e7a3f"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/filesys-w5s24-seed1001-rep0.log",
+      "bytes": 202,
+      "sha256": "4be0d8aaf6587617f6b93830f07a0734a4530ce1dc7ab4d6bc9d6746be4bba98"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/filesys-w5s24-seed1001-rep1.log",
+      "bytes": 204,
+      "sha256": "9f8d4f74a9db252089fbd9f635db305d5e77b6b818c1b53f178a5df3faf1a3f6"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/filesys-w5s24-seed1002-rep0.log",
+      "bytes": 204,
+      "sha256": "9d97c5c72e8301f7217a9ec468093e4329bb13522991862c598b2078971bd27c"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/filesys-w5s24-seed1002-rep1.log",
+      "bytes": 204,
+      "sha256": "392c35e050983f59e7834d5ffcba80c9e87872a66f21cef2cbc0bb27028b2f60"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/ledger-w4s24+defer,undo,loop-seed1000-rep0.log",
+      "bytes": 945,
+      "sha256": "54b63dd794cd6726f56f462fdff0bdaf019d3781101b9ec58755b4e42aef0fb0"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/ledger-w4s24+defer,undo,loop-seed1000-rep1.log",
+      "bytes": 945,
+      "sha256": "54b63dd794cd6726f56f462fdff0bdaf019d3781101b9ec58755b4e42aef0fb0"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/ledger-w4s24+defer,undo,loop-seed1001-rep0.log",
+      "bytes": 945,
+      "sha256": "54b63dd794cd6726f56f462fdff0bdaf019d3781101b9ec58755b4e42aef0fb0"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/ledger-w4s24+defer,undo,loop-seed1001-rep1.log",
+      "bytes": 945,
+      "sha256": "54b63dd794cd6726f56f462fdff0bdaf019d3781101b9ec58755b4e42aef0fb0"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/ledger-w4s24+defer,undo,loop-seed1002-rep0.log",
+      "bytes": 945,
+      "sha256": "54b63dd794cd6726f56f462fdff0bdaf019d3781101b9ec58755b4e42aef0fb0"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/ledger-w4s24+defer,undo,loop-seed1002-rep1.log",
+      "bytes": 945,
+      "sha256": "54b63dd794cd6726f56f462fdff0bdaf019d3781101b9ec58755b4e42aef0fb0"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/mines-w4s20-seed1000-rep0.log",
+      "bytes": 196,
+      "sha256": "d80ff19b040f1ab725435b3fddf11ba51fba538b66f3d7eea84e95bd0377e590"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/mines-w4s20-seed1000-rep1.log",
+      "bytes": 200,
+      "sha256": "9b3085da6990cc45ca0975a48700c67028628eca155f39b5c177ac58e2b84faa"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/mines-w4s20-seed1001-rep0.log",
+      "bytes": 196,
+      "sha256": "2cdbd095eca89ff78faafccb6688388243aac6884ab5915fad3777875e6a58f8"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/mines-w4s20-seed1001-rep1.log",
+      "bytes": 196,
+      "sha256": "4a43a0b7b75a8ce0e0e9508a22fe39d19908f601be7450ea228c87ff4a89bfc7"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/mines-w4s20-seed1002-rep0.log",
+      "bytes": 200,
+      "sha256": "42f115b7a4838dd9a8fe88e392c8792132278ffd523ef9dc3ddfedefcf082ba8"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/mines-w4s20-seed1002-rep1.log",
+      "bytes": 200,
+      "sha256": "8dfdb1f44bebe59eca19603529dc958fb4d47418100444933451c8dd848d5825"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/othello-w4s20-seed1000-rep0.log",
+      "bytes": 202,
+      "sha256": "b7a80b64ed048467b8fe3535b227fb16fc308d824345747bfdf9ddb5ef7686a7"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/othello-w4s20-seed1000-rep1.log",
+      "bytes": 202,
+      "sha256": "8136c65aae6a633b0be152a8395c2573393126e0258d62ebdebe4f1d56c0ab91"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/othello-w4s20-seed1001-rep0.log",
+      "bytes": 204,
+      "sha256": "765030525cfc77f526981be530e73b0771006c287b9fb207bc18a778ce5c401f"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/othello-w4s20-seed1001-rep1.log",
+      "bytes": 202,
+      "sha256": "05d31fe9a3bf43dada37cfb3baeb57e496bd848e521e33130ecdf44245cecb9a"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/othello-w4s20-seed1002-rep0.log",
+      "bytes": 201,
+      "sha256": "f11b0ade4713a9b37d53bee29b807c0f1216fc6394656af3b87bedbfdde22674"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/othello-w4s20-seed1002-rep1.log",
+      "bytes": 202,
+      "sha256": "b56de49f3b3a3a429be941f67423170c930e9f26a2edbecad83a58945c035c23"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/s5perm-w5s24@serial-seed1000-rep0.log",
+      "bytes": 209,
+      "sha256": "8b13072724a8c581c4e5b515d17ab207bafbff1e340c81626b6403cfbe065a43"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/s5perm-w5s24@serial-seed1000-rep1.log",
+      "bytes": 209,
+      "sha256": "5277e9a6770622c1e57c8ca66c473ee2b29d3a419b59dce9b0e264a0383e3a1d"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/s5perm-w5s24@serial-seed1001-rep0.log",
+      "bytes": 209,
+      "sha256": "3b1f60ca7dcbd15403aaa07af16ff06f648d585c277dfe135ef8e81ed7a6fa1b"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/s5perm-w5s24@serial-seed1001-rep1.log",
+      "bytes": 209,
+      "sha256": "8ea24c91d6c235d97452922e829479b32e2728005084d65b4abf29343df9332f"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/s5perm-w5s24@serial-seed1002-rep0.log",
+      "bytes": 209,
+      "sha256": "a7fede4e8d0d32a180b1edd8f2b1f38cbd6c62787be2a046e1012c0d2dafdaae"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/s5perm-w5s24@serial-seed1002-rep1.log",
+      "bytes": 209,
+      "sha256": "846888f7ca91c8642ee35076522cdacf6e31ff76b0a872a579bbd3b9ec9ece7e"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/weiqi-w4s24-seed1000-rep0.log",
+      "bytes": 196,
+      "sha256": "938291e00b192978612026de4a1bbb4e179bd85be1749d88e89380cb41e3f010"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/weiqi-w4s24-seed1000-rep1.log",
+      "bytes": 196,
+      "sha256": "c6f38c9dd1d4cd9a2fd43acb05f7aeaea406f00d43eac03a0046287f98d06df6"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/weiqi-w4s24-seed1001-rep0.log",
+      "bytes": 196,
+      "sha256": "85d8bd2d7145a3947ca858d1ad2db9fb6e84808968c69f9253fd804f83e0a085"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/weiqi-w4s24-seed1001-rep1.log",
+      "bytes": 196,
+      "sha256": "91e2e230b182d7aa341940a0d480f1165c003f861ebef216e2a6ec2aa5869db3"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/weiqi-w4s24-seed1002-rep0.log",
+      "bytes": 196,
+      "sha256": "dbbb012a709525e933c8daec49b4c4042200a34f908691cc3164eebcad2e4b01"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/logs/weiqi-w4s24-seed1002-rep1.log",
+      "bytes": 197,
+      "sha256": "fc155ac6af342a35ee72d7e73aa083db04f92dc5cb178e0a7d3c129ac07702ff"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/filesys-w5s24-seed1000-rep0.jsonl",
+      "bytes": 2783,
+      "sha256": "d20ae2dd9613e8d6c412451a219a85b5e8adfa746994fcc31696f5a5f4489a31"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/filesys-w5s24-seed1000-rep1.jsonl",
+      "bytes": 2631,
+      "sha256": "29807b5f80bfdf7d244195a8dd345dac279312290bcfcee27d9c65fbc3d4dc64"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/filesys-w5s24-seed1001-rep0.jsonl",
+      "bytes": 3093,
+      "sha256": "346d804aecc3ee5a2118dcd39a5ce04663aceff960ac9415b1e13938df9a6b81"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/filesys-w5s24-seed1001-rep1.jsonl",
+      "bytes": 2631,
+      "sha256": "7f4d9d8b856d6d1db44dda251265a8d85bdc59d1da25ba09884703268fe8d78f"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/filesys-w5s24-seed1002-rep0.jsonl",
+      "bytes": 2629,
+      "sha256": "d5b1748ea5ee9618e34d7c231ae473b8d4c85aa5927d48bf48a3713cd0d5c99d"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/filesys-w5s24-seed1002-rep1.jsonl",
+      "bytes": 2630,
+      "sha256": "95c88843e51f7f1a9c4de6ee0dfb567c68ca300e5a86f78c26ece04e235fd98b"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/ledger-w4s24+defer,undo,loop-seed1000-rep0.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/ledger-w4s24+defer,undo,loop-seed1000-rep1.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/ledger-w4s24+defer,undo,loop-seed1001-rep0.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/ledger-w4s24+defer,undo,loop-seed1001-rep1.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/ledger-w4s24+defer,undo,loop-seed1002-rep0.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/ledger-w4s24+defer,undo,loop-seed1002-rep1.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/mines-w4s20-seed1000-rep0.jsonl",
+      "bytes": 4252,
+      "sha256": "2f261adcd3ae639d09766cdc572651ff247dedb8cb19a02da95b9c01f2156be1"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/mines-w4s20-seed1000-rep1.jsonl",
+      "bytes": 2384,
+      "sha256": "8e4b39a44d81745f1e876e89df532cd51b8e4c1a89cf748737fc05cf1fa2ff60"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/mines-w4s20-seed1001-rep0.jsonl",
+      "bytes": 4232,
+      "sha256": "0b0d93ac4a41861c714c70e2a818f9ee866771411b575094e82f7c12215f00a8"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/mines-w4s20-seed1001-rep1.jsonl",
+      "bytes": 4825,
+      "sha256": "91cc165f88a13c4106eeaf1d75ebcc3b7f547a77231ce673f9798632a06a0023"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/mines-w4s20-seed1002-rep0.jsonl",
+      "bytes": 2374,
+      "sha256": "93331e4f4031b291ff42191c282139782d4575e079a9e92dbd514badb8f55c86"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/mines-w4s20-seed1002-rep1.jsonl",
+      "bytes": 2372,
+      "sha256": "966cc7a57597954c1156d87d1b785c66f37aa3e237d30a0d78ae04dc079f6cb3"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/othello-w4s20-seed1000-rep0.jsonl",
+      "bytes": 2775,
+      "sha256": "51281c4ca6f3a52fb91bed406dbca8ec86cd76db7e6cbe4cd76b990df64fef98"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/othello-w4s20-seed1000-rep1.jsonl",
+      "bytes": 3143,
+      "sha256": "195e9d7a9b79e517d95ebbb5ce3bf07fca6c95d8ec26dea77a353c721eea934a"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/othello-w4s20-seed1001-rep0.jsonl",
+      "bytes": 2389,
+      "sha256": "2cd19e33d5721edbc7bb5fcd5c49abbf2a695304ab2af0838207f448e14b0a0a"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/othello-w4s20-seed1001-rep1.jsonl",
+      "bytes": 2752,
+      "sha256": "e5e81cee8c9dfa34980cd34f94f5c454086b7c9fbdac5262972e56bd056c16c9"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/othello-w4s20-seed1002-rep0.jsonl",
+      "bytes": 2568,
+      "sha256": "0a29fbb6393354ac227262733bd6cf98465d9a5df5d249b00b457889bdd97a43"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/othello-w4s20-seed1002-rep1.jsonl",
+      "bytes": 2569,
+      "sha256": "0f8658c92f3c7bc46c5061092546fcd2464cdcf4bbf84463d7d73f85b6871206"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/s5perm-w5s24@serial-seed1000-rep0.jsonl",
+      "bytes": 2634,
+      "sha256": "d36f5aff45a21e78f3e9211d883a97ce212947920eb06dda99a09f3d2b211d87"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/s5perm-w5s24@serial-seed1000-rep1.jsonl",
+      "bytes": 2633,
+      "sha256": "6f5cd931d0e9b733f8d3386c1a48a27afa884915db047f479a48cd0d71caccb1"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/s5perm-w5s24@serial-seed1001-rep0.jsonl",
+      "bytes": 2633,
+      "sha256": "7d8a5180a5387941627374fc03fa605dd9f766e38c5c8a2b9b0907c2548a914f"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/s5perm-w5s24@serial-seed1001-rep1.jsonl",
+      "bytes": 2633,
+      "sha256": "c73577dbf53191d1e17faf8a85f95df09f032d290932abb7d6baa8f14a1bb87a"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/s5perm-w5s24@serial-seed1002-rep0.jsonl",
+      "bytes": 2633,
+      "sha256": "7d016720babe239f35990504d26aaaf51d01cce70bfe173c447c0fb513b40b44"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/s5perm-w5s24@serial-seed1002-rep1.jsonl",
+      "bytes": 2633,
+      "sha256": "f1b68b5b71028c4e900b17ad894a590ce3ee62b9037d9d055bfd82a96963fc83"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/weiqi-w4s24-seed1000-rep0.jsonl",
+      "bytes": 5452,
+      "sha256": "6d5150e03612c4ce2793bfa7ad5a525de45348d2583a6b74060891b47389de8a"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/weiqi-w4s24-seed1000-rep1.jsonl",
+      "bytes": 5262,
+      "sha256": "5523560cde41ff626de0ab94e941aa790c108be958a3ab365d663d19737c119b"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/weiqi-w4s24-seed1001-rep0.jsonl",
+      "bytes": 4859,
+      "sha256": "abfbf0debd6d103f3540455c8e241017104dc768aa4dd927cfa2abb93e0a8777"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/weiqi-w4s24-seed1001-rep1.jsonl",
+      "bytes": 4963,
+      "sha256": "f0c41058cb46f945581e127796dca5cf2a0295f580f29176cd5489ff6452165e"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/weiqi-w4s24-seed1002-rep0.jsonl",
+      "bytes": 5235,
+      "sha256": "a28dd21e8de27e2e6472dc353f621b4a49ac95d389e26e73736d88293dd2eb80"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-hist-calibration-v1/raw/weiqi-w4s24-seed1002-rep1.jsonl",
+      "bytes": 3926,
+      "sha256": "6cfe14075de50e2dab57000560dfb6de94a9535026aa0bf199d63db5bdf02e5e"
+    }
+  ]
+}

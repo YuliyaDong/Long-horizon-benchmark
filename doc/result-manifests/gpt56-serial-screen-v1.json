@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-serial-screen-v1-complete",
+  "created_at": "2026-07-31T04:45:41.783799+00:00",
+  "git_commit": "2e6ee0262dc919a9e51f77b0cd75ae8c24276808",
+  "result_root": "results/experiments/2026-07-31-gpt56-serial-screen-v1",
+  "file_count": 8,
+  "total_bytes": 723291,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-31-gpt56-serial-screen-v1/logs/mines-w5s20@serial.log",
+      "bytes": 3120,
+      "sha256": "99ddeb218439de5c330f95c41fa80d423d7cd5ef39faf20ffc9100044e0ffa0f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-serial-screen-v1/logs/othello-w5s20.log",
+      "bytes": 3091,
+      "sha256": "717df6e032a883218b262f87cd8aecf5fffb9dd174960bab61d6f407c32148bf"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-serial-screen-v1/logs/s5perm-w6s24@serial.log",
+      "bytes": 3096,
+      "sha256": "58289b2fba9c3006e4ec0aff0dd025838c5a055202adde5b80dfb8dd1c1f79c7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-serial-screen-v1/raw/mines-w5s20@serial.jsonl",
+      "bytes": 288818,
+      "sha256": "79271356277dcb36ca78679ecca6b69fd804ce855af4753f41208f6126bcc3e3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-serial-screen-v1/raw/othello-w5s20.jsonl",
+      "bytes": 175213,
+      "sha256": "a0a51bf29544cfd89578de808c430446d0164258466db735547bdae5e6371541"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-serial-screen-v1/raw/s5perm-w6s24@serial.jsonl",
+      "bytes": 248051,
+      "sha256": "efeb9b2d63a542e0ff0650639da93370f3eb3146e21a9f819c9ae726e4fb388b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-serial-screen-v1/screening-summary.json",
+      "bytes": 1405,
+      "sha256": "17560067368266f90e3686c51bc1c76e9dacb6fe940269830b1c770fa77cc90b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-serial-screen-v1/screening-summary.md",
+      "bytes": 497,
+      "sha256": "000fdd8757e00ed178567c6fb6983934ac81bfe799763a32716058a2782dadbd"
+    }
+  ]
+}

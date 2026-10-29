@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-s5-cascade-screen-v2-complete",
+  "created_at": "2026-07-31T06:59:04.249551+00:00",
+  "git_commit": "470f13f80c9485d10232c531782b0b970fecd03a",
+  "result_root": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2",
+  "file_count": 101,
+  "total_bytes": 384802,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/logs/s5perm-w9s24@cascade.log",
+      "bytes": 3141,
+      "sha256": "435114d0318be689b968d962fddb3abd789351cf0940c23f8bdfc4f94d309d56"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/08bb8cfb2b63c16f6e68.json",
+      "bytes": 3187,
+      "sha256": "425784620d1026d450fd021367f92d67573a9fe9f3acf1450024f65f34ffd186"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/0e6a28e9259901ffd898.json",
+      "bytes": 3175,
+      "sha256": "fae09abb7217b73e0654f70aa862f5b58023a0ed0a09bb55fa6114875e7c878b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/11f9797e6d053832724d.json",
+      "bytes": 3360,
+      "sha256": "90545a23cb4ead120f57e6789e50fca5e28bad67bca317660b71494a54bac357"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/14afa1dcc0de628ca56d.json",
+      "bytes": 3201,
+      "sha256": "72d6624763b0c18f5cdb62498ae2023319978c1731dbfca86f00e6a8408bcab6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/157c9889f8536ed6871a.json",
+      "bytes": 3372,
+      "sha256": "d489df8145ac099552f912966e9494ecacc00765d1d99cf1b4c00ae96a1e291c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/1dd5256351e10198991a.json",
+      "bytes": 3184,
+      "sha256": "fac978cfcbc8cdc0c979e42a946880139c5d337ebf6267f591d109f36f612be0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/201862ca1a02cfbb420c.json",
+      "bytes": 3371,
+      "sha256": "d2a35711c0be7717be26bd3d875d23ba51e86a10e3f303ecb8e73e5ba6389eb6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/221eed8a483aaa502a90.json",
+      "bytes": 3174,
+      "sha256": "e507ff6d98e268fb20d0105df2df42be5f011b4d62c4106e4d227f72f488eb5d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/22879dd88ec2eba75c02.json",
+      "bytes": 3203,
+      "sha256": "5c83f46b8fb56d3cd00efdb553ed31d6794ba02690c7ed3132d11b6de7a6fdfa"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/232d14b497c0b2df1297.json",
+      "bytes": 3190,
+      "sha256": "eb964d93212463e35f4d1b44003f28144d0642798e1cb7b430a07a6c1b2c9bb4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/2ba1dc9a59712496a0b2.json",
+      "bytes": 3360,
+      "sha256": "c4d5e64507d257a1f502eda09f8bc8d8f13f8eb136da9e7420b1ac8eaab3a97a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/3d3bcf860ceb9c417934.json",
+      "bytes": 3371,
+      "sha256": "eec56bf328a18b37dab0942d547c1e520e2c779bedce9abbe357e68b2f86246e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/587cbad77f1d23a4d454.json",
+      "bytes": 3373,
+      "sha256": "6d408b43186abc1b1aeac05fa0e2a199401da6a0b09bdedc82332ba98802f10b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/58b4e4c840c17dd20bba.json",
+      "bytes": 3186,
+      "sha256": "3266e26876d01199a45a26d27c188de9c1cd0ef0361227ef8a4117f7cb14aefe"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/59c599cbdbc699a51c0f.json",
+      "bytes": 3187,
+      "sha256": "ad8e23618b78815f97b3b67980295b6a030d3c9fcfa9c608ec56a48992330c51"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/6317ff6f514ebeae6a67.json",
+      "bytes": 3190,
+      "sha256": "c37629cfe05108d0eae546616b0c694ffe84e048187ec78281d28047638c3560"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/65e821dffa462fc23088.json",
+      "bytes": 3202,
+      "sha256": "9fc70d2d45e76e491f8844df6f35a6571e821137c37fdf8c1e7daa97d9274fbf"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/6af73e0b710b1316d007.json",
+      "bytes": 3201,
+      "sha256": "b96b9c1feb837fd89323ad392553e064beddc62cbde6c50413583b99f7aa4000"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/710c42ffd52b36641e95.json",
+      "bytes": 3371,
+      "sha256": "840bf6eff576506a35bd772918e0e5e76770e3bad809e8e260fbf5bf0a47b7c0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/73bd266eec7f5250dc1a.json",
+      "bytes": 3186,
+      "sha256": "5073ffc107bd203a3773ae6e73b8f7fb8286af641a580b24f005ff6fc27a3b35"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/7ef2335e7692be5d1a4d.json",
+      "bytes": 3372,
+      "sha256": "066d8e19fd5a280696a7c3e4a385c04ab088e8aa06b71d143f6d9078ada80470"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/80a86c8b4b14dc8b4766.json",
+      "bytes": 3202,
+      "sha256": "254209b79a24653015bc320114cf7bd8234d8be4385aff81f4f1471b39c82658"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/81a24fc0a4ac0f55a9d6.json",
+      "bytes": 3201,
+      "sha256": "5a8c5e7a1362774976913c9a0a63bddcedf1ef79ae7e4e82047a903d17a7fd80"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/853a06e7db4b046ce87f.json",
+      "bytes": 3201,
+      "sha256": "f52c1dad862080862c90295233a9877c91ee6773d8e40c845a30015876075555"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/878a27513d403a3ad2ac.json",
+      "bytes": 3202,
+      "sha256": "c81d9f10755578d462124e0df095d19823787611a3a3d34f394c1f4c7370e2b1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/8a8fc43d9f4cc1211711.json",
+      "bytes": 3188,
+      "sha256": "5202519020ad273742b22700bc45a9a2498e82e20f94a44aea5bacdc6b9d97f6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/915ae0f7f9e05001954d.json",
+      "bytes": 3201,
+      "sha256": "c16eb9d556b8327442f61458fa4e057bdc51e96ebcd71f83afe747cff65d3ecd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/9b483a4680fe7f20d1b5.json",
+      "bytes": 3201,
+      "sha256": "8456aea6e59d478d1f1f120146463fbe770200dd7638b44028dd8c367ff0afc4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/9d69015a1b69deb405db.json",
+      "bytes": 3374,
+      "sha256": "c0353346f9c162787c3001868865ecf17f2f2395c7167380014cbd2b9a191e78"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/a194ff199f330422fdf7.json",
+      "bytes": 3371,
+      "sha256": "64749edda59c72d04d42b11a38d99258c30b868a2ccce6aa76bf0bc9d4223c85"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/b9a471e435ee0098eb19.json",
+      "bytes": 3372,
+      "sha256": "35e6dc8b964c0f0252e9fc1aa383590b149b5ff1a851adbc59ab83bbb5f825f6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/ba2cf8a3d03afa2047b7.json",
+      "bytes": 3190,
+      "sha256": "482c30967b552b7b54bb503e2e57022ffa44eecd33cd1906eac965089babf2de"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/be1381ab90a5384690a1.json",
+      "bytes": 3203,
+      "sha256": "bf56fb640fe8a789cae789689844635f38e47730f364c4a98e09b40e8a475b5f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/c5217d67eb1e578da025.json",
+      "bytes": 3357,
+      "sha256": "194e3cb58b1388d06e006b8624d227e7313e34f676cec3f7d242bb2554dd693d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/c57c8ae70f8aba424d03.json",
+      "bytes": 3372,
+      "sha256": "99552a8c04914c60969a0ec97171654c8e2aea72b5122004710758ea11d0c587"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/c8b6ea62641604691020.json",
+      "bytes": 3360,
+      "sha256": "9f94c8650c675cb212d870d200e626c9528c4745f21c222e0c15651dd2f28ef0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/c9d0011bef47a43323d6.json",
+      "bytes": 3175,
+      "sha256": "afb8e3372b4dfc60b2eb707dff5708d81e683790ff231c37f5fcf491897015d7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/cc4a85d2b23db71a65e4.json",
+      "bytes": 3188,
+      "sha256": "4fade87267474918f836f9f987f841db22e958a5bfb2c2cf1f91f193f8898d3b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/cf735f35ada1154777b8.json",
+      "bytes": 3187,
+      "sha256": "7f1aed2a9c913ff4f60b827586b0fc0bd49779a33f2fb2416b1857c56023d101"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/d8e835d27710e25534a2.json",
+      "bytes": 3344,
+      "sha256": "fccf94ee8f753823922db1738561b93c860a65a8f38310fc952bba8dc3c2bb28"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/ddf1357f9f27fd0ef752.json",
+      "bytes": 3374,
+      "sha256": "24f47d950d0680d7debe01d542658c29f633eaeebd16672bc919e981b9bfd295"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/de1bbb3db94f69df48d5.json",
+      "bytes": 3189,
+      "sha256": "6a012aacd2244b51278ad4378c9367b77ac7442a49d8c74351cefcfb889b3f35"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/df87a45f6e6c4bca1d46.json",
+      "bytes": 3186,
+      "sha256": "24991d8ee0d5a3abfe0e09de3dc434f9d4846af661ddbae82f428bd50ef0c04d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/e47e2d7d493e3c2dd3ed.json",
+      "bytes": 3356,
+      "sha256": "003532f50bb54a25c538f4745f38bea2648c7ff25d957df40a43374d5c19e328"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/ec8ac9ca65a0d65a437a.json",
+      "bytes": 3360,
+      "sha256": "d3f02d4bfe34663bea2f0638e92df8e6e9e6eb0ae4a04ffcdf6473afb147b63b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/ef8bb82c271a4ffdd258.json",
+      "bytes": 3202,
+      "sha256": "5bfbd354615f576e0a8cf2412a3b115a22ffadc336f36e5e9abaf4f9a1a0e615"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/f6b2ca120956fec3f9ec.json",
+      "bytes": 3202,
+      "sha256": "e441828760d51502df1b7c36b7b62b2b7e3ed6d53e428f544b3d03b70e603898"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/artifacts/f94f9634eaae8659512c.json",
+      "bytes": 3190,
+      "sha256": "7b1cf2c39e6236eae56407a776d946209f2b2ee3aff9455d1d84f030ec95bf0f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/08bb8cfb2b63c16f6e68.json",
+      "bytes": 761,
+      "sha256": "95a7813d5d04a0c5418378f5b8d25f33a1092077617cf369fbe2bd7028ae0712"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/0e6a28e9259901ffd898.json",
+      "bytes": 761,
+      "sha256": "779a2cac2bff7478fb5fa8bf9ba2ae0ff5d2ae8c4f16194711d38474d72db5bb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/11f9797e6d053832724d.json",
+      "bytes": 761,
+      "sha256": "763c8d3f1576f4f46d9a14cd30ad26f432cce441f2aba2a544626a12b7fe47af"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/14afa1dcc0de628ca56d.json",
+      "bytes": 761,
+      "sha256": "abb82c9b69cbcda3997d0e715f6ed06ab16a2629abcc9d26135e3182ce7bc827"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/157c9889f8536ed6871a.json",
+      "bytes": 761,
+      "sha256": "6f2a7daad1a6ff020a25c74e6959ec8fb6a57513ee6eb8677656362b82f067b5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/1dd5256351e10198991a.json",
+      "bytes": 760,
+      "sha256": "7043ca18916b73a9ec991e60bccdd0143f5f53406dd76080528dcbdc96341e61"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/201862ca1a02cfbb420c.json",
+      "bytes": 760,
+      "sha256": "14f0740adad2994b53b0911190825b85eee4c15c63ea0b265a633a04db39245d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/221eed8a483aaa502a90.json",
+      "bytes": 760,
+      "sha256": "57571c1a43bd492b0ca6470070c0be0d959fb141fb9f36cbe07e477c355c867f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/22879dd88ec2eba75c02.json",
+      "bytes": 761,
+      "sha256": "2456be6eec2fadea25ab43687c00881ddbf6f202b0ec99779305f6589813c29e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/232d14b497c0b2df1297.json",
+      "bytes": 760,
+      "sha256": "4f3523556d18fd4037639d0d2fd38fc10157ac3b6784b82492f73804c1b71b87"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/2ba1dc9a59712496a0b2.json",
+      "bytes": 761,
+      "sha256": "695de74948b0ee4b56596f41d71340374657da5c6d002203f9c7bcbf7adfd88d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/3d3bcf860ceb9c417934.json",
+      "bytes": 761,
+      "sha256": "0c788b719b15d214124ffbe75ba755e375c873e0e2f4e2e212ea58c52a9c7362"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/587cbad77f1d23a4d454.json",
+      "bytes": 760,
+      "sha256": "6b90574f5a279c9c324adb950c6e51d7db5ab20cd7d673224bbdd97a8273446c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/58b4e4c840c17dd20bba.json",
+      "bytes": 760,
+      "sha256": "b718b40d32e24cccf4d99e3e655852c688a6f4c1d827337eb3f0e0d0ac76ca41"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/59c599cbdbc699a51c0f.json",
+      "bytes": 761,
+      "sha256": "317305f89e2195521e42cac3b9d7ed70d1667a3f4b65e1f85999c00a4a2008c0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/6317ff6f514ebeae6a67.json",
+      "bytes": 760,
+      "sha256": "a00cc699d21d8af915d369d8d97461e97dadf2b98f3a2fe3a270e22650f0e557"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/65e821dffa462fc23088.json",
+      "bytes": 760,
+      "sha256": "ff7def741a73d96f18e50bdf7897dca7ad8d4d50c588b98b0ca4127eb481f491"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/6af73e0b710b1316d007.json",
+      "bytes": 761,
+      "sha256": "6cbba889799214742d4d1b69cc070c6731a9281deb9b0d0cd50d3c9955f55749"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/710c42ffd52b36641e95.json",
+      "bytes": 760,
+      "sha256": "979c2b22cfc3d874e80099818f5fa528a74f37a9a001502c953a23be8fc968c0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/73bd266eec7f5250dc1a.json",
+      "bytes": 760,
+      "sha256": "53d9cd63f3623ecfbd2aa7b3f54be6ba27d9ae33f905884e0f740b959337d716"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/7ef2335e7692be5d1a4d.json",
+      "bytes": 761,
+      "sha256": "187fc71a27be1d701b64f0fa12cd13bc93bf8cf33a7b14f93717171eca1d7851"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/80a86c8b4b14dc8b4766.json",
+      "bytes": 761,
+      "sha256": "27b34cd4c125da93d07fd2375376e8e211ef3632f3d541699fbf8b0b8ad10038"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/81a24fc0a4ac0f55a9d6.json",
+      "bytes": 761,
+      "sha256": "3dcb6811850e8603193d94a9bce44154a5ae6fd6fd76b3883d5f942b5d61f0f0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/853a06e7db4b046ce87f.json",
+      "bytes": 760,
+      "sha256": "a5a0933cc80264eba0f403f0218a65d9f17a2edd12e7c1485fafeebbf5a9db81"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/878a27513d403a3ad2ac.json",
+      "bytes": 760,
+      "sha256": "9df9c0e7bb8c259d6e906496a70c04475b7506d08a36e9de9c9888cd1c5f99dc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/8a8fc43d9f4cc1211711.json",
+      "bytes": 761,
+      "sha256": "c890cfdcd4ce28f43450ec090e22df81f0e53856dd828dcc20129cbf3126b033"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/915ae0f7f9e05001954d.json",
+      "bytes": 760,
+      "sha256": "3097b451362010af2f0cd1ef6e91e5e58ae21d1bb365e34daba6ecd0eee02785"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/9b483a4680fe7f20d1b5.json",
+      "bytes": 761,
+      "sha256": "a9630c323951661cefa096c1e2a6291cd5afc86c7dde5cf1e5629376392585f8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/9d69015a1b69deb405db.json",
+      "bytes": 761,
+      "sha256": "67a6835f3e70c97aef5395d0c5239202bfb19cecb27e69ecb14bf856de16347a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/a194ff199f330422fdf7.json",
+      "bytes": 761,
+      "sha256": "0bd8a3e871018e005e182af1deb5b881503b68127ecd00db10915b4ab62af962"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/b9a471e435ee0098eb19.json",
+      "bytes": 761,
+      "sha256": "71fa52f32686d41634d60ab946751115eec60a263fa42963cfd93687f7610da1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/ba2cf8a3d03afa2047b7.json",
+      "bytes": 760,
+      "sha256": "26f3e830179027988724be27dc6b843995ff234256df463eba23b262436cf927"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/be1381ab90a5384690a1.json",
+      "bytes": 761,
+      "sha256": "5bbfd6e32b8089bed772e61b393f717f63154f9e01edb1e2bf8b49d997b6bb0c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/c5217d67eb1e578da025.json",
+      "bytes": 761,
+      "sha256": "9eacf176e0f84b4bc34ac84b54ab2446fb91452e9250e1052760f61210b0cd92"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/c57c8ae70f8aba424d03.json",
+      "bytes": 761,
+      "sha256": "67014a8231b891b90daf70b990a1436ad4cdd51e72df68fb7fa97cf0dd6c6da1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/c8b6ea62641604691020.json",
+      "bytes": 761,
+      "sha256": "049aaf1f0abc31deeae52bc6a02015e57dedc8c7e147c5f6a1475a27c96a464d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/c9d0011bef47a43323d6.json",
+      "bytes": 761,
+      "sha256": "bbd74fe1a14df74328f1dcc73cdf9e43881bf432f61ea485bc8c19b3fddfb121"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/cc4a85d2b23db71a65e4.json",
+      "bytes": 760,
+      "sha256": "b51ed32d2686b671005a87d8ca9a4749f03af984fb51a355f2517466697f038b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/cf735f35ada1154777b8.json",
+      "bytes": 761,
+      "sha256": "a03751d2ddfe4666d2dfd5b9f5fb35ff1030151767dd2a916f3e37d57a963ace"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/d8e835d27710e25534a2.json",
+      "bytes": 760,
+      "sha256": "7cb8f3a64d646cbae2f609f671e34664e20ea241c54f105e538360b1dd0bf9aa"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/ddf1357f9f27fd0ef752.json",
+      "bytes": 761,
+      "sha256": "6239d1fa5bb342dd5c85921cb1bf67e2fd0f388edc73cd36b97e7ae4898c69f2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/de1bbb3db94f69df48d5.json",
+      "bytes": 761,
+      "sha256": "6608ffcde6e679b54192ffa5539001eaa7e2dd0d96da6d78b8662a7a8e84751f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/df87a45f6e6c4bca1d46.json",
+      "bytes": 760,
+      "sha256": "85a8507987c7f83f7dbf50806c91a2e77f33457b6543b7c96bb37f96995345a9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/e47e2d7d493e3c2dd3ed.json",
+      "bytes": 761,
+      "sha256": "cbb51f606610212be175de0a3c155bcd159e2abbd9acb0ebd0180e0672cda231"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/ec8ac9ca65a0d65a437a.json",
+      "bytes": 761,
+      "sha256": "a03a49a62eb7b310f0d235e5074e26b043c65704a7bbbf85d0e732ccb1615bc0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/ef8bb82c271a4ffdd258.json",
+      "bytes": 760,
+      "sha256": "0b5e13764c9c6f0b177921a9861a0bf352f54a93339abf511b8522a7ba3a2170"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/f6b2ca120956fec3f9ec.json",
+      "bytes": 761,
+      "sha256": "a3d21ede17b3b9816e349675f9cd665e2d02b8ace8b24300aa6ce3cfce438bce"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs/f94f9634eaae8659512c.json",
+      "bytes": 761,
+      "sha256": "b42e99646aa1e15c4799f4dac7e89a60f045a4d9a7d1f42cf5766359dad04849"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/.runstore/s5perm-w9s24@cascade.jsonl/jobs.jsonl",
+      "bytes": 31614,
+      "sha256": "2dc4a661e8b01f61ad20deb4a00ed2427ea894bc3c0f1a1a8703c4fa9fae96d3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/raw/s5perm-w9s24@cascade.jsonl",
+      "bytes": 156364,
+      "sha256": "a9f00cbbdc6ba0adb3f1e490bba0fbfc1a52f2ce3790969cc083804e9f8be949"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/screening-summary.json",
+      "bytes": 467,
+      "sha256": "be97b0cbc5947aca419c8bcf01d30dabdc95dc0cbea914517a3f8e84797da32d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-s5-cascade-screen-v2/screening-summary.md",
+      "bytes": 342,
+      "sha256": "fc0bee765e407279cccae649519e19f66393f848aff793613b28df1ba6c6316f"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-scaling-screen-v1-complete",
+  "created_at": "2026-07-31T03:48:34.374855+00:00",
+  "git_commit": "e9b7172ee0c31fb0276461862387c28b0ca904ab",
+  "result_root": "results/experiments/2026-07-30-gpt56-scaling-screen-v1",
+  "file_count": 18,
+  "total_bytes": 1216698,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/logs/codetrace-w5s24.log",
+      "bytes": 28295,
+      "sha256": "c3745e291e7836b2641d4c7c685be6a6511f8fcdfb242d38cfb2e1d7217f1127"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/logs/filesys-w4s24.log",
+      "bytes": 3092,
+      "sha256": "b5ea2853ecd51d73c5286f9c196bd8a712f6e5d55ae9d3d7145f1c962d8fe616"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/logs/ledger-w3s24+defer,undo,loop.log",
+      "bytes": 3075,
+      "sha256": "e1f57b69d6ee22c43c36b924ceb034d24d289118ad1389a0fec289420872a437"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/logs/life-w5s24.log",
+      "bytes": 3135,
+      "sha256": "2baa6823b5dbeb1d39deac2653032f1504cb76bc74ea9e2f21927504f770e6d6"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/logs/mines-w3s20.log",
+      "bytes": 3058,
+      "sha256": "683b0ac140dfcf18ae5c9d7d0a52050b82501e2124220d63458596ab0a288455"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/logs/othello-w3s20.log",
+      "bytes": 3083,
+      "sha256": "a7e417f5331e2a14aea10a4600f5baf945627fccff408d3cc5bec050be3be621"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/logs/s5perm-w5s24.log",
+      "bytes": 3054,
+      "sha256": "891fda45f2a43e35d7c0a0a482bb9a180c61dd6d60b49c733e5514f83a4a6549"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/logs/weiqi-w3s24.log",
+      "bytes": 3075,
+      "sha256": "083141fb831d0f59265ee4184f168cfd40329cff1da99ad6e64b8867aa9a5f5f"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/raw/codetrace-w5s24.jsonl",
+      "bytes": 112533,
+      "sha256": "8d012c09c20a4722eefdd42c978ce52a5d038c38ee50d8b81b3e7e8ec804a7c8"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/raw/filesys-w4s24.jsonl",
+      "bytes": 299548,
+      "sha256": "f63ba99956595ca3124f234cca901a22617acf9fee6c43bc52a1130f554ade31"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/raw/ledger-w3s24+defer,undo,loop.jsonl",
+      "bytes": 145843,
+      "sha256": "d8bbe4308ca2c60a9691650d33eb766cdfec4294a2cacc6764c6198953753f6e"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/raw/life-w5s24.jsonl",
+      "bytes": 126612,
+      "sha256": "553d0e97942ca35f1c1f56e5439ffc7adfe93315997cab33f2fa12e548ddb0cc"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/raw/mines-w3s20.jsonl",
+      "bytes": 92962,
+      "sha256": "0ff5162a1e20efb46de53421817421050cfe485de2a779eead1c793b3e2a8637"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/raw/othello-w3s20.jsonl",
+      "bytes": 90341,
+      "sha256": "36b235cf9b7989ad527182b686225a57de53568cc31668e1c4b86ee4ff8d1c0c"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/raw/s5perm-w5s24.jsonl",
+      "bytes": 188388,
+      "sha256": "04a35f58e7e73fad2fb51d8ceacedf116957dd5aa54e442499c856faf792102c"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/raw/weiqi-w3s24.jsonl",
+      "bytes": 106003,
+      "sha256": "b34a6f4704c9d80e85116d0dab81588f5b5570ade5f0213db7e0a09d0ffc2f03"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/screening-summary.json",
+      "bytes": 3713,
+      "sha256": "0c41cb37b7f35180328591259a33295d1245c3de57ec98055bf74b33d42a2b8c"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v1/screening-summary.md",
+      "bytes": 888,
+      "sha256": "d83e1d618c0de9b0a5e73fbc9ad16425956b55bb2997c94379ebbd032613245b"
+    }
+  ]
+}

@@ -1,0 +1,1011 @@
+{
+  "schema_version": 1,
+  "label": "claude46-frontier-screen-v1-complete",
+  "created_at": "2026-07-31T04:58:48.896301+00:00",
+  "git_commit": "2d025211f05e2dd5fa2180fe3de4fb65bf828dbe",
+  "result_root": "results/experiments/2026-07-31-claude46-frontier-screen-v1",
+  "file_count": 200,
+  "total_bytes": 2127661,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/logs/ledger-w4s24+defer,undo,loop.log",
+      "bytes": 3090,
+      "sha256": "55cf9074369fd08ede964e571b12b070611844805237476660e77b987e4ba775"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/logs/weiqi-w4s24.log",
+      "bytes": 3089,
+      "sha256": "f495d260d4b5b8e1add9e945d7a49a3c8f779a98a814c1d2f08a47375ce3b74b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/026c1bb2c8f3df982400.json",
+      "bytes": 14776,
+      "sha256": "2adb51cb54334addba2c35a5b895e3171e7e4c4d77b252a9d9b441986a23c8ff"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/059d3efb9abcc4a53261.json",
+      "bytes": 7266,
+      "sha256": "fdb4a5d5a4b7c3dbe143352066cef2e38f111df5acbe84be3939b09e1c566df3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/079903274d2adb34a840.json",
+      "bytes": 4217,
+      "sha256": "30fbbcfc2311b9b553bf70a1c0d4572f84572974967193c3c42935d5bd9dd085"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/13723577c9ae27efb764.json",
+      "bytes": 4292,
+      "sha256": "bc262653e2c6ea37c3d03f663d76773d35465663f0d68ee5b6b7d8e6e78f5171"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/1663839c60fbe2d85d50.json",
+      "bytes": 6593,
+      "sha256": "fa08566f8ab94c251de05c49966273b5986b8883b629b3ec5c0e76af4f028d2a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/1ae0c988cf30b8d8327a.json",
+      "bytes": 7190,
+      "sha256": "fd463268502878ba5ca6007763d620b2fb1263f3e95737a02fede3db7c8d86b1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/212d285ef4b264c8880c.json",
+      "bytes": 6778,
+      "sha256": "00fbea7d5f25c1ad3530570c6ff1505f7e32057296556cf55f13b88e4e26da53"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/275b3083cf294e9e2b8d.json",
+      "bytes": 6285,
+      "sha256": "ba95404c6b1c23eb2b8d6ee303bd2d29ae5ce6c4a85951220b24dd6561451cd2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/2c1afcadb971baf00a59.json",
+      "bytes": 18128,
+      "sha256": "44df11cfacb2417c1d323096d6afd3835e1522d6065201342bdd47d73e03920c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/2c6bc158f01b03cdf165.json",
+      "bytes": 7175,
+      "sha256": "4052c55d932ff3793145da4a3b270695eb757b7e02e7a07ecc945c18d17fe057"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/385f577b3e1c99c439ee.json",
+      "bytes": 4665,
+      "sha256": "adea7189432508c8f370410c78eccfd355c41ce1e701e1fb0acb1811a393e97e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/41d8f5c8bf40bb53ce7c.json",
+      "bytes": 4533,
+      "sha256": "c8d3991c14c26a48612433771fb83312d8fac7c04818a1c06f08b9ffbe91d1c5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/45b048283403de717938.json",
+      "bytes": 5258,
+      "sha256": "b05e60166e4444e498422d9f108c7c6fad216d2edbfbad694e3b5eca62c105e9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/5aa4c31e9a5cb7d29e55.json",
+      "bytes": 6543,
+      "sha256": "e9d2d05725da48f13d5b902f08499bb5ca38b66c0afba39ed5ebdfde4a969685"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/5cc3b83bb5c0df3600b2.json",
+      "bytes": 7505,
+      "sha256": "67cef28130b0dc52fa1a78ec4184c3d07926c54870029f61cacfc62aeda3e4fc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/5deb169c041586f02e85.json",
+      "bytes": 4950,
+      "sha256": "d1fe7a61cae9162d545493a1fb207743046ed04b812f14f44a15c28fa677d64c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/5f24d2fd74ded9bedbdf.json",
+      "bytes": 4292,
+      "sha256": "ac445f17db5cbf78d037569c47bd746a37b31d2abca13e845f8a016024de3653"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/5fada4d20c4b012958f8.json",
+      "bytes": 5142,
+      "sha256": "ba3e7750681d47be46c41b743d24c277061b0fc95c897f89cf4ff10edb97cd12"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/7673126ecb4ab9f96d0a.json",
+      "bytes": 5229,
+      "sha256": "ce7e931e5748e393217136bb0a43a191c1e33d585da1fc6735cad559890ea6e6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/7cd4a1c5806f60323bcf.json",
+      "bytes": 4665,
+      "sha256": "2caac9bc2311fb1d7c48ca62b219daa70ae63b970cd0a7a4d87bb454ced67a62"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/8063e54c2384cdbe57e2.json",
+      "bytes": 11157,
+      "sha256": "59585a646e0eaf3e5a4b479ad30f9690082f9fbc20860eca0c73d1294fa7dcec"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/82e41d6a867ad2f3dac5.json",
+      "bytes": 7505,
+      "sha256": "05e83e74cec6d09364789756715283d21a1592ce195a47df7f772ebc8dfe309d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/839c5a061e1b676417bf.json",
+      "bytes": 6594,
+      "sha256": "fea09ed32605d224bda983e0bb95285ee3239ffb2aa328227f97af519ac6c6b6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/8c3092b117adb6ccc098.json",
+      "bytes": 7066,
+      "sha256": "67b854c70ffa04ba01d93281532108de30b7891c056fb02f197e2cdf0f957949"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/a2e5c79c26c29734621c.json",
+      "bytes": 6543,
+      "sha256": "f1aa36116049613fe8168b79c2796cd3c73135a57162d6aee08479e65d4de9ec"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/a397185fa721f68b88d1.json",
+      "bytes": 5229,
+      "sha256": "537e50d5028e1a40e4832391ad38d713408c27c06a4c875e31b918dd5feeafc2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/a497366d2684c25c638a.json",
+      "bytes": 9631,
+      "sha256": "aa9e034af3ee123828360bfc7ec5175be7ae1f368d3e0a82abd9ee89dbeb7d69"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/aafd22fd1b964c1b359f.json",
+      "bytes": 7727,
+      "sha256": "9e36193f3b339f5834a77dcacc5930bbd74b0da7a7f3c0800a1b734f91188cfd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/aff8c976f50fdef435aa.json",
+      "bytes": 5113,
+      "sha256": "a3cd83c1cf5aeaba81b606cf5b63a800c42289ef93c4f5f2dc5ba902307c77c3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/b52c6cc95bcc702580f8.json",
+      "bytes": 5896,
+      "sha256": "57003d30b0f3c37a174c52b9f83726dc73cc0314b27d0fd4519930dd80ece960"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/c333b54639edcf0c5e3a.json",
+      "bytes": 4535,
+      "sha256": "5c4a8f7badc0fb95ac15bfdea758aa44c0c46add0416cd078e017f432a73564e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/c63ba9f416ede7ad55f7.json",
+      "bytes": 7727,
+      "sha256": "ae5895a8d20c35abd1c9fc54fb3de4239047cbbed375f5c288b607b331c6b9c6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/c6adde8bed3643b43c7e.json",
+      "bytes": 11883,
+      "sha256": "30decb6593ad5981f2f30c42cb8cd5a486f158739038a90397a7f7c2bddb2810"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/cb90e2e199c8eb748067.json",
+      "bytes": 8104,
+      "sha256": "b86d5f76aa9d0d9972216a96b7f3696584a515bfd26183176a7cc38ca7ec5155"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/cd5d36ce3a189e506291.json",
+      "bytes": 12441,
+      "sha256": "e4faf350f7e6e37db22d017c9cd5a167c849069e11045c3b18de83ed379ec323"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/cfceaf1fd1536aade147.json",
+      "bytes": 6114,
+      "sha256": "3243d2612dcc16d41a4423e912e0a9fd83e3f4092a003be10840fcba8dfbfcfd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/d4c282a2d35d605ad4c6.json",
+      "bytes": 6872,
+      "sha256": "c47d91f12fbf462ab0b33d60a41c1998486e1a731910e22a2247c52cca3cf4cc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/e0fa059d5a417e34d40c.json",
+      "bytes": 4991,
+      "sha256": "aa5bd502c757fb9683ec4f886dafe890587f76b671d386979fd1e0ebfbb80f31"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/e744eabf781bc454cc0a.json",
+      "bytes": 7029,
+      "sha256": "5108c71043b473235ac792f4b9f7c0070beceaa7b6ba50752ffeedf38ac6aa68"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/ea76320e49b6dc08f4e2.json",
+      "bytes": 6114,
+      "sha256": "b8c7c4da826203b14fcd5cd4e9e5ea11938efd0b8efeac9e6458ccac27c66376"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/ef93189f789d144b6566.json",
+      "bytes": 7066,
+      "sha256": "b36bc717d13be62934f85cadf4d4c022f853b36f0b250bee75328e7ec0eb6744"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/f0a00066ef4ff88452f3.json",
+      "bytes": 7773,
+      "sha256": "ccd0b491afe5b515b649b7c6c5e183d8fa511811e5b376e92fd85692c290acb4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/f214e66a3493db625db7.json",
+      "bytes": 7275,
+      "sha256": "84bbae4e763b6bf5bed53e0b6700dc491793424510b8a8756083aeb1403760ff"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/f4a8d9178f0b648fe496.json",
+      "bytes": 13186,
+      "sha256": "2a9c88bbbf6b4b4ede85979a5c00e817fb8ce5478ed2dd00da5fd0d20ef5fbc3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/f60c01218852b0ed88f0.json",
+      "bytes": 4217,
+      "sha256": "db796db2bfa04fbb491ff15132f113dc962ea81be7da7d3f853484ec6f42df24"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/f8bdfc766d3c0f75ec5f.json",
+      "bytes": 6778,
+      "sha256": "ed389261be1e9caee3fb4dcea4004c4141f9051ff18db5639d731894bcf9a32e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/f98830c65e32b8242af9.json",
+      "bytes": 5909,
+      "sha256": "5c34c9715366f42e6d4889d3d3459735cf3bd4cd1d94904af16753b6e4254c9e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/artifacts/fe48d7236f32005a13ec.json",
+      "bytes": 6284,
+      "sha256": "b1c402b1d739f2224bee58c6b218d980d62620d502635e9a7f405a763e74933b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/026c1bb2c8f3df982400.json",
+      "bytes": 770,
+      "sha256": "a3ce7ed852b88ee44f8337152556855c41f869237ee70febb48bf7d66d519056"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/059d3efb9abcc4a53261.json",
+      "bytes": 770,
+      "sha256": "d96d9fff3b955f0de2ef3fa6de33576fd05b37ad7a8922e1944a31a3854d5147"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/079903274d2adb34a840.json",
+      "bytes": 769,
+      "sha256": "218c369c7b8ebbd9ab4e3db41797883449b60e7cc6e2f6fa8fa53564aac72e50"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/13723577c9ae27efb764.json",
+      "bytes": 769,
+      "sha256": "58a71f8e1a9d4dec9c0a3262f5df92f36de5e948a858fdb3e17b1e96b02cfb0b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/1663839c60fbe2d85d50.json",
+      "bytes": 769,
+      "sha256": "bb28314eefe5238bcf3b193fb1bf6f9e1bccdd4101233c83cdd11a695934d447"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/1ae0c988cf30b8d8327a.json",
+      "bytes": 769,
+      "sha256": "6928c79b5273d7ce1a36a64998f1eb0fca07f5ba792ab71834b96f8efc9c2f12"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/212d285ef4b264c8880c.json",
+      "bytes": 770,
+      "sha256": "1a992bb5cf8dc698663e78bab625f448280320f9a8fb6c6c8b5a5b5b44d28a56"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/275b3083cf294e9e2b8d.json",
+      "bytes": 770,
+      "sha256": "aacdfcaf856ebe56d35d2c481ad04908a8576c7f26be20938bfacf3210bddb2b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/2c1afcadb971baf00a59.json",
+      "bytes": 770,
+      "sha256": "1b6e5d551b5a050217a1e74da015b45b71f0ebc05b09e0b3dafff619c0895567"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/2c6bc158f01b03cdf165.json",
+      "bytes": 769,
+      "sha256": "b3a5b9bbd6a06a657026fe6fa922c5a348ca665f5aa4bba10bf2569b95cc9988"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/385f577b3e1c99c439ee.json",
+      "bytes": 769,
+      "sha256": "e5fbd90d243e0ec2642951c047aa7b532babadf3b84c48e5ab1cfd490434837b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/41d8f5c8bf40bb53ce7c.json",
+      "bytes": 769,
+      "sha256": "6e6367d6196230ebe2e57acc43e87d39fb53968c427ea66d899c56e6119825ee"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/45b048283403de717938.json",
+      "bytes": 770,
+      "sha256": "b327937ae22db34864454a6382b6c0b915a050d4a69d162bd34b2537e093df46"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/5aa4c31e9a5cb7d29e55.json",
+      "bytes": 770,
+      "sha256": "1dd8925e4eeaa408fdde258769a521a9da0f63651f3072805bc9409be8435d78"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/5cc3b83bb5c0df3600b2.json",
+      "bytes": 770,
+      "sha256": "638cfd44e33dc6264f9b52fb91acdece148e1b1ce08c790dc87533d91b07091d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/5deb169c041586f02e85.json",
+      "bytes": 769,
+      "sha256": "1dc5ece975647b65182d406840cbffc93f9b8edc882dab319ecf72e8e365ef6a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/5f24d2fd74ded9bedbdf.json",
+      "bytes": 769,
+      "sha256": "38785f076c12f04f5b67a3c540fc68ac836c459bc378dbc73d653605962903df"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/5fada4d20c4b012958f8.json",
+      "bytes": 770,
+      "sha256": "18df288cd0b40a22169b435c030f7e00789cba19647a1c2d64c40490b7e823b7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/7673126ecb4ab9f96d0a.json",
+      "bytes": 770,
+      "sha256": "eab5d10e1f3f278a6110f9cd83d46f7697a6e2fa3875df58eecf5c68c9ea4776"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/7cd4a1c5806f60323bcf.json",
+      "bytes": 769,
+      "sha256": "417c8491564e4c15bd44ac1ac56ec6d0a4ec925083721a570a54af121691d12d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/8063e54c2384cdbe57e2.json",
+      "bytes": 769,
+      "sha256": "7105e6505e2aba3d89266130936933853d6239b9767b487b338d5debdf52a8e6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/82e41d6a867ad2f3dac5.json",
+      "bytes": 770,
+      "sha256": "c93249f5a00f514ece370bc54d7d4edd19c5749a3c74aae068c93b31b159946d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/839c5a061e1b676417bf.json",
+      "bytes": 769,
+      "sha256": "be4e9233724d0daa142fc879be0ec12e5a06161c5b8270df1b29da2dd910575c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/8c3092b117adb6ccc098.json",
+      "bytes": 770,
+      "sha256": "6a04717dc45553795f5fe2cc11adbfe10ff5fc74881ad54d82df6eacb5ee9e54"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/a2e5c79c26c29734621c.json",
+      "bytes": 770,
+      "sha256": "71cfc4cfcd317341cc51ea9ca636a7318c99bcbade658cd7e53df14a5523def4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/a397185fa721f68b88d1.json",
+      "bytes": 770,
+      "sha256": "06671411effe6e63141b8381e29ec4122282318714ac8f92b7c54c14abfd9108"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/a497366d2684c25c638a.json",
+      "bytes": 770,
+      "sha256": "bc20a89961ea976ea588b398f9962fc6a78c4c8d12c0aceede62a90e5aa25d57"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/aafd22fd1b964c1b359f.json",
+      "bytes": 770,
+      "sha256": "f39c8a522d190b18faadee0ee8eb35edbca9ef739cfbb7055cf07e1641cfa5b2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/aff8c976f50fdef435aa.json",
+      "bytes": 770,
+      "sha256": "3152735080988726d333ab8807cc4ab1c981684af58f4f33d09f10089c35382c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/b52c6cc95bcc702580f8.json",
+      "bytes": 770,
+      "sha256": "0081fa8377ac64538658210794921325b91b96aecf54dd82f6f8b6b216e9d1e3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/c333b54639edcf0c5e3a.json",
+      "bytes": 769,
+      "sha256": "92750cc2d2b08b6e4973eeed643e4bfe6afb3166b937232be5fa313f2fdbcae3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/c63ba9f416ede7ad55f7.json",
+      "bytes": 770,
+      "sha256": "4a5ad78237e1dada8c3c078e10c75fbefa67cc8c29d5c54b5f8f5017c0cfa1b2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/c6adde8bed3643b43c7e.json",
+      "bytes": 769,
+      "sha256": "4432eb306c18a939d381ed47438fc349a7754e8913643bf44b37c56f7c0e66e3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/cb90e2e199c8eb748067.json",
+      "bytes": 770,
+      "sha256": "4140bd98c576f19836dd4e678b120e0b1ecd768f79fa06df12b1136a876c8c08"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/cd5d36ce3a189e506291.json",
+      "bytes": 770,
+      "sha256": "4c8b655dfe696422cc7b33641b8184d4412b99b10251850b6d8767f850e44efc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/cfceaf1fd1536aade147.json",
+      "bytes": 770,
+      "sha256": "3b7b68219e11c101fd1aa473bd273670e48bfcf32087d47c606ccf7b7a155781"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/d4c282a2d35d605ad4c6.json",
+      "bytes": 770,
+      "sha256": "aa1bd1784fc7d0880606ec09d2a8cdc83b7635376c8fc8a14a6a9d754f3837f6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/e0fa059d5a417e34d40c.json",
+      "bytes": 769,
+      "sha256": "28d30a2e6013d27ef9be1782d801fbbdc16056eb2a0f466514fd9fb0b2521b95"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/e744eabf781bc454cc0a.json",
+      "bytes": 769,
+      "sha256": "9b21b56bb3461e0a42322268e11c20c3d5dbe94cf95c2f591aa40a4422181b53"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/ea76320e49b6dc08f4e2.json",
+      "bytes": 770,
+      "sha256": "32809b36955428bcd05e6578f7da298eb675a265a78fa43f038b3c7dd32c813d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/ef93189f789d144b6566.json",
+      "bytes": 770,
+      "sha256": "aeebfc8d7db6595d1c15e90812ca44c937c837e2b9128c7634746c6d57c43b91"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/f0a00066ef4ff88452f3.json",
+      "bytes": 769,
+      "sha256": "b53debb3d964c9ecfea47983bdf9fbe12effa18638d4bfc7581c45a00071e3e6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/f214e66a3493db625db7.json",
+      "bytes": 770,
+      "sha256": "e4df814bad7a962dcd247171bf0d0cc60ddbe508a4cf675aa9889167bdf84392"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/f4a8d9178f0b648fe496.json",
+      "bytes": 770,
+      "sha256": "8ab746b3fb30276854d602f1eceefae6a4613d7e937e635ee7c1e83ae8097fab"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/f60c01218852b0ed88f0.json",
+      "bytes": 769,
+      "sha256": "3e535f454dafa31b31855a019ccef9202d61deafea25b9e978522c0f809782ef"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/f8bdfc766d3c0f75ec5f.json",
+      "bytes": 770,
+      "sha256": "6d1d204211124fb8ffcc5d1fc1ab52a6007b9155a7296f448582431430182a08"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/f98830c65e32b8242af9.json",
+      "bytes": 770,
+      "sha256": "0577fedfa7e46ad3d4e55c785d02efd9a0f675d02bff70715940609b8be1ecfd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs/fe48d7236f32005a13ec.json",
+      "bytes": 770,
+      "sha256": "16af7a11e2483f5d529e80d7fc55c679d445d1b80b4c502bac4a0c4c8e1937b7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/ledger-w4s24+defer,undo,loop.jsonl/jobs.jsonl",
+      "bytes": 32046,
+      "sha256": "1f0521d322ddad2e324f3e32ec69380221128e022a5adb5e60d31624672cd56f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/048261d24ba66d7718c5.json",
+      "bytes": 11983,
+      "sha256": "81ccf624d6168c716f10988d6c3eeaca8c4347e226738444cf873ad412c03bfb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/07547687d88e36d04c36.json",
+      "bytes": 10930,
+      "sha256": "3b04c70786ce34286eaa84aff32d7d0e4539556b7e30441ec0fdfd8ea41f1e88"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/07cbd640c1d356dd3d0b.json",
+      "bytes": 10038,
+      "sha256": "e659f551ca50f42830aa917cfcae6d218f8f497e7f6bcf270b360f90e21f7c7a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/1cfc2736a4f0da18cd3c.json",
+      "bytes": 18381,
+      "sha256": "ac095a05e45cd7e4b73d5195df10c719116da8a43daba80ed5e7b32c477c3d23"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/1dae0179cf0b6a72503e.json",
+      "bytes": 20968,
+      "sha256": "651c82c5512c45a3a80e78033f93d505ad9593ef53a19c9761e5fc5b3cf8d00a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/1e7c7004213c1d86651b.json",
+      "bytes": 16279,
+      "sha256": "9dbdd650a66e7c44d08e6191fdba9ce16bed9655792a6deb15d0395ce69f1877"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/23c5a23c5d832f3e3488.json",
+      "bytes": 4485,
+      "sha256": "b61ecaea83bdd96f4eb8e2c909862b9b1e02e5d60e5367aa4a326e53349b469e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/2a1e1666b1458f57482e.json",
+      "bytes": 15647,
+      "sha256": "52af7a76ce5640c2452e2e87d32e4082e89ef06f11263f4163e8bb3d2562d3ae"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/35ed59e9d11d63e2460f.json",
+      "bytes": 15267,
+      "sha256": "d6a365180c2158374b647f9f1eaac016f3318e089794df57eb72050c36c7f75c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/37cff2c81d3a76549848.json",
+      "bytes": 20013,
+      "sha256": "e11714f4c00c93d3262f085a9b4f641ddfc4e03ed21b259304eceeb542553958"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/39b6c61518f70ff02dc0.json",
+      "bytes": 14578,
+      "sha256": "aede5db1f8658cd1cd5cfe72d9bf6ce74e47c14824700d80546a7fbbaeb73775"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/412a3e5f4de9146b4592.json",
+      "bytes": 4787,
+      "sha256": "6b18193e407691d709ba37116949ffdea2131d2506e0a125ae6eacf613becd76"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/417e52143c0599ee458c.json",
+      "bytes": 14434,
+      "sha256": "06cccf77814ecdf620f7a63701b05db1d760fa404fec2811f62488f82ce5c1ec"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/4810b93d0868727ac572.json",
+      "bytes": 9288,
+      "sha256": "9a23809f6945e8f13458647d273725dcb42cdf9697f144323c3a0ffe30c43ade"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/48d919225632d880332d.json",
+      "bytes": 24579,
+      "sha256": "78c1aac8cde99c077fd339b917f66de33ebcd481bb7a312128c3dcadc30476be"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/4fdcdee07afbcab60c5c.json",
+      "bytes": 9340,
+      "sha256": "ddb19c0860655e857260ae3d7354e650efd58d07623112527d8c56961f64bef2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/506c8fcef41b8be338b1.json",
+      "bytes": 11461,
+      "sha256": "95817ebd4fec92c00341187b08d93cbb482f1f52650243f55b31241ed841f4aa"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/5710e5d38d3bff845e9c.json",
+      "bytes": 12575,
+      "sha256": "e5e243ba018454105adf889e95824d2bcc5dc19e0a584f902a84d2f0abfead3a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/57f0e33662b88a0e8676.json",
+      "bytes": 3999,
+      "sha256": "a9ccdd6070cc9c028a41191a84082ed50e1f5b1f1b002180e6723eb3862f962c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/58ba04e510aaa9e1eefb.json",
+      "bytes": 16692,
+      "sha256": "f229dbfbbe3c8e57c4b0817780ee5d96b5e706c7a41dbe33db57be3f33d7f0a0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/5ced3981d8c3251fc6b7.json",
+      "bytes": 13126,
+      "sha256": "fe4bd2ccb073eca3d7cc9dbffd9e3aff9953502b0741be31ef20cf7bebf22ed5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/61e01d191f27f0a4d181.json",
+      "bytes": 15528,
+      "sha256": "5650f7cea7a7b4a5ab9d53c4636f84c73cb73bfcc80fe512b5e6e223aa32a34c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/68c114edf58d04e0b880.json",
+      "bytes": 8916,
+      "sha256": "a76a59c5bc78a2967df20cf138fa4eed54b189a8de1710cf983a3382d870143b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/6ba846a02b3b7a2e64b1.json",
+      "bytes": 15009,
+      "sha256": "c4a0199d1911b10f0d817dbbcf0ded7da2ac20619abe7c189a8b6fd63ab346a5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/6d103573938780389fdb.json",
+      "bytes": 31606,
+      "sha256": "656e88e56e71cb40ffc80ee491d3af92f5b4cc84d3af04b18260840335c05fa6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/6e97b22e3263fcd9bcb0.json",
+      "bytes": 21151,
+      "sha256": "867739272aaa958127a2901a665fa63d2ef95701190e61f347f162937529d7eb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/73d01da355917108f78f.json",
+      "bytes": 12843,
+      "sha256": "6d65cee41f87732f5e107cd982e12bbfc0b76ec2dd39bc17ae2a38e3703cc549"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/775cabd16e360a597ea6.json",
+      "bytes": 5694,
+      "sha256": "687647d55e566073db6aefea0e0189a5d415b53777c3dbc57beaa3f8709f1268"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/7c65eadbba3e79fac525.json",
+      "bytes": 13728,
+      "sha256": "686d9a27bca6ee5dce3beb201d6e5734120ca2a837eb1d271ce8682034373c4e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/7ce62b22725a768b11af.json",
+      "bytes": 4878,
+      "sha256": "3415e2e8bcf4a45c37764e459c84325fe93585159f18b531e4f182cbdff24f13"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/89237bf96cb5fb463bc3.json",
+      "bytes": 7543,
+      "sha256": "d323977062c1f350d86a7548d2fc8c1f5548820e7e0123274ca520d9a91a3f0c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/9215d9159bfe7e1407f1.json",
+      "bytes": 17732,
+      "sha256": "555a9c9feff22ba0af8923de7247f5b163919fb5fca718447c06115726a65251"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/9b914c3a463713ca29d6.json",
+      "bytes": 4086,
+      "sha256": "be20801d2bb1f3cd0bcf261c941e0c5991a517eeebe15784d8aa58c994c1084d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/9eada3f6b8f1e742bc16.json",
+      "bytes": 19252,
+      "sha256": "b6d2fb36d26ca887dd25683e616bb18e190c39a77a88f8372ed4f756e3e3eb13"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/a5e3e704b91ec9f75d02.json",
+      "bytes": 20031,
+      "sha256": "f97fc45e607fbbebae281be7d7906c2498a99f508a30dc7ff1eef4803d3242bd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/a674e29501be3a2100b7.json",
+      "bytes": 16871,
+      "sha256": "c5ba3a736827175a49e1638bd954f0590b93b991cddf81ac9ba2da36f80e415e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/bcce4d006a31b18bffe3.json",
+      "bytes": 16152,
+      "sha256": "a4e7432331991f44da29c06ebdec34cc0f757e27a946d914e31ccef8239f1717"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/bd72728f55e98dce951f.json",
+      "bytes": 16681,
+      "sha256": "7cac4e99b5cd2a503fc9651beeebd8b9d7d65bfc13311b49fc416d92d5d83f9b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/bdddce7958513e8e1a47.json",
+      "bytes": 4938,
+      "sha256": "e7265773f4b170514ab4835e814859b4586ca05aa71e00a0278160b1403f7d59"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/c06a5286c26e11258ad9.json",
+      "bytes": 15318,
+      "sha256": "dad8103dbb61482609449e6dc9dafdb22ccbea0537a9fc8c4a39a4c946059676"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/c889e1a65f4c84ef8ca9.json",
+      "bytes": 12966,
+      "sha256": "51460176331c5c137fc91933314bd636cc7b380f5fdc58728fc2d1c08cf4604b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/cef823e11b71058e4c25.json",
+      "bytes": 18066,
+      "sha256": "62d4e9bafe2a544c1c92954fef06ebd077ba2a68f1e42b9378b913a2879a22ae"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/d06df9b00a2b9f1aabf1.json",
+      "bytes": 9731,
+      "sha256": "b468785e17bb76ddae47bd504d8bc75bfb324274c5c36f7523d68f6718caa99b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/dbfa2da7e982a8c91391.json",
+      "bytes": 14029,
+      "sha256": "b7c42e5b9f28170d156f9034f0d1dd95ea8b30a117fdb6fe646b7ae1edb71766"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/e1852323d02fb846935d.json",
+      "bytes": 6001,
+      "sha256": "196be66acb2d06256dc1912dbeb25b8359d00a475b8cca8c86c009c58adb1c98"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/f1b41d088976ef46f3a0.json",
+      "bytes": 13555,
+      "sha256": "9d3fcee7aedb8c55c4fd30ef986701554c4b697c2e0a1e2fd76d0d296b6e60e5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/f59d5f34ca0124219c09.json",
+      "bytes": 12138,
+      "sha256": "b66d162e31db19778d37be0245334bbed7d2520104adb66a02c5a832aa294011"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/artifacts/f719ab5638e3c3cfa483.json",
+      "bytes": 16406,
+      "sha256": "41cd651b6a5776d27cb3e36804e9e69d25008ce121a09fdaca5ba7f6c09930f7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/048261d24ba66d7718c5.json",
+      "bytes": 752,
+      "sha256": "3e593d82f7681d3d069fd671807c9655265797e72ec126d57c8a4d41424bd9c3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/07547687d88e36d04c36.json",
+      "bytes": 751,
+      "sha256": "2a8dbe9bc8ab9abc2a72ab7f7d9b2960e371d78aa32e75002e9f9c4dd2142bd6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/07cbd640c1d356dd3d0b.json",
+      "bytes": 751,
+      "sha256": "7303c23dc8ed6784718d19324d480f709db4f394dfc42e66447b2e63e6b1e489"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/1cfc2736a4f0da18cd3c.json",
+      "bytes": 752,
+      "sha256": "00026d6f8e5e5b05a97d71c67ee22b0c7fa57fa3c21945784cf34147962076ae"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/1dae0179cf0b6a72503e.json",
+      "bytes": 752,
+      "sha256": "81d22e01be9b8dfc16404cc49254d781355132e5dd2fb04668f51c86b8f56693"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/1e7c7004213c1d86651b.json",
+      "bytes": 752,
+      "sha256": "7e74478591acb2e674a261863fff562fbf1d3d5b9ec69145b7144c45e7999beb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/23c5a23c5d832f3e3488.json",
+      "bytes": 751,
+      "sha256": "a630f3fcfb7154633acbebce9f5560fdec482380189146923f1e6cce0fedf030"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/2a1e1666b1458f57482e.json",
+      "bytes": 752,
+      "sha256": "45a85ced5d2f4445bedfb9b38b28ea184b0af83238bf0cc5f3b945e17cd9afe3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/35ed59e9d11d63e2460f.json",
+      "bytes": 752,
+      "sha256": "141987ccbbbba091b932e3d554cc9812e637a6acc22fb319bec8e26496bc1298"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/37cff2c81d3a76549848.json",
+      "bytes": 752,
+      "sha256": "8d2f1b2a7076b2ea0087817478eda1585b33745748f8c21c6c822262686db1a8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/39b6c61518f70ff02dc0.json",
+      "bytes": 752,
+      "sha256": "cbf77deaa76ee9a478489db9b0054932f621239be24d5fe4b9f497f9ca19c07e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/412a3e5f4de9146b4592.json",
+      "bytes": 751,
+      "sha256": "ec3e3f4089084434a5231890594cd94ef76ad6dcf97404554da857e509536489"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/417e52143c0599ee458c.json",
+      "bytes": 752,
+      "sha256": "3fc8ebb86cc3cb33d49e6a46b11c40222b14406e43927f0504360353eeb75380"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/4810b93d0868727ac572.json",
+      "bytes": 751,
+      "sha256": "77239fb2878a640c316578789f995825c332fb59f809b66b96d0ea4f908cc82f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/48d919225632d880332d.json",
+      "bytes": 752,
+      "sha256": "2c3b25f340568fd83b84f1cd04d85ea7db85778273142bb2f996d9e7c0181fbe"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/4fdcdee07afbcab60c5c.json",
+      "bytes": 751,
+      "sha256": "7fbbb0fe89559dbd421682757dd2bc7a545da7108732c4587e6f47ebe98b2c5a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/506c8fcef41b8be338b1.json",
+      "bytes": 751,
+      "sha256": "0206a16a803de9726e163401141cb244fb8c31bdb62698030f1ac566023734b2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/5710e5d38d3bff845e9c.json",
+      "bytes": 752,
+      "sha256": "b84f070ae48031b031efb8ea5314ec8209f551a53dda78f82a120dfd9c8beb37"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/57f0e33662b88a0e8676.json",
+      "bytes": 751,
+      "sha256": "92fa9d80261d5c5cf3380bb59bd37ddc63baf3a4075825c09c8f55fc96b3c1c1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/58ba04e510aaa9e1eefb.json",
+      "bytes": 752,
+      "sha256": "6823dc2e7de3cdd02a9a7ea39ffdc6b77dce49a424fe08724fc0eb67e7be2836"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/5ced3981d8c3251fc6b7.json",
+      "bytes": 752,
+      "sha256": "84cffbcba5b38273197d2bba648e8b539d454746dd15cde9b04a39c2dee604d7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/61e01d191f27f0a4d181.json",
+      "bytes": 752,
+      "sha256": "c3ad231b545bfbd8d16ced3ad5f039fc855f01e02b3d1f4df7963fd2b511d8ba"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/68c114edf58d04e0b880.json",
+      "bytes": 751,
+      "sha256": "f5752d6079bae0eb3f2c7b94e7b9a6d5676643b8196bfde9b5f092244919347e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/6ba846a02b3b7a2e64b1.json",
+      "bytes": 752,
+      "sha256": "6523536abe1daaede961d473234e771c9da4978574fde41e71f425e26810ca63"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/6d103573938780389fdb.json",
+      "bytes": 752,
+      "sha256": "b4016db17be93724423081d28b296894c3d656ea0be78b9607481b19a68b39a5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/6e97b22e3263fcd9bcb0.json",
+      "bytes": 752,
+      "sha256": "67e3b3edffcdbca6f4d32e157c5ac7af22884628c48c3d90c7680893561b99ce"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/73d01da355917108f78f.json",
+      "bytes": 752,
+      "sha256": "97745b5b48249384b1a45739b3c90927a31a5efbec01c1275f51c008a7bf3451"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/775cabd16e360a597ea6.json",
+      "bytes": 751,
+      "sha256": "9e896d4e608316762d5965c53ce5a2585676bca805b83a1f50c7e6c38a927554"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/7c65eadbba3e79fac525.json",
+      "bytes": 752,
+      "sha256": "376a7602cddf329880f2e2bd227deb5bed766a5187ee58dc8bb259cf9a8260e4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/7ce62b22725a768b11af.json",
+      "bytes": 751,
+      "sha256": "a5589e8831a956ba176375f127ac980214d230aace800dd1c9a56574d674f53a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/89237bf96cb5fb463bc3.json",
+      "bytes": 751,
+      "sha256": "2c2044af9f0fabd93ce58a2103e39a2b8ddb646ad0ab879973383316ea7134d2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/9215d9159bfe7e1407f1.json",
+      "bytes": 751,
+      "sha256": "9ea56ec28e1d2010d56901266ec17160ea1ffe45e7f5f19264801211c7d1a019"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/9b914c3a463713ca29d6.json",
+      "bytes": 751,
+      "sha256": "1ec44aff697ea48d9dfee078bc2683aa6572cc46195193014d6694bb05bdbd6c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/9eada3f6b8f1e742bc16.json",
+      "bytes": 752,
+      "sha256": "0f4c9293923c10f17916b8fae0f92acb541e3a38b1eb5c39eb19c0b19db3abda"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/a5e3e704b91ec9f75d02.json",
+      "bytes": 752,
+      "sha256": "4c531814d849c60941083faef1198e97de4d24de0eb80ae7a8dfed23fb7296cd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/a674e29501be3a2100b7.json",
+      "bytes": 751,
+      "sha256": "430f11a773da9f2ee24733fee3d90de1b6a1a34cbd7e0ccc335d0fb383b37426"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/bcce4d006a31b18bffe3.json",
+      "bytes": 752,
+      "sha256": "1462bc5865be4a4b4c3a62e4093a52e03791de93e7662cb96db4fdf266a08af9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/bd72728f55e98dce951f.json",
+      "bytes": 752,
+      "sha256": "8decf36b3de1af7a506d5578be4b920748c00fb74b3523225c8dc7595ff039a6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/bdddce7958513e8e1a47.json",
+      "bytes": 751,
+      "sha256": "44a02b9026e81e4f363f72bafd95903bd15ada88df9347c7ed78c7d00ac8790c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/c06a5286c26e11258ad9.json",
+      "bytes": 752,
+      "sha256": "7a2cbae937822521296f1abc3325b09e795500f9777405ac11cc41ef3f57d625"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/c889e1a65f4c84ef8ca9.json",
+      "bytes": 751,
+      "sha256": "b2c10b3e29519fefecdc01e391674949b348efac5787211256bda85c1939b1c5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/cef823e11b71058e4c25.json",
+      "bytes": 752,
+      "sha256": "58a6d696a8a6fe6dbd292c19ef3fb711586038dbcdb80c2517766b8d63fcfc2d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/d06df9b00a2b9f1aabf1.json",
+      "bytes": 751,
+      "sha256": "9986adcd2dfa077daebf50512575e60ecd4057dd7223925c5c4dbabc9d728cd8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/dbfa2da7e982a8c91391.json",
+      "bytes": 752,
+      "sha256": "6e2b9b150ed6b54ade2fc7d0c6a6bb836b8eefe6561b1944e2d7f4ba944f4e50"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/e1852323d02fb846935d.json",
+      "bytes": 752,
+      "sha256": "70e6db4e41ff4fe6985803cc2b56019d806680b6f8dea9ccf44064afb92f29b0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/f1b41d088976ef46f3a0.json",
+      "bytes": 752,
+      "sha256": "07cb0ca4466058137234ae6662e29f0edd21c80ed87153a29e4d3842859f3893"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/f59d5f34ca0124219c09.json",
+      "bytes": 752,
+      "sha256": "7bc69a8541f797747ea27bceb5bbc515be322ab59e277481bc3e786154641542"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs/f719ab5638e3c3cfa483.json",
+      "bytes": 752,
+      "sha256": "02d2b90ce6f31918632360377ad48d858a27455146a5429f78634e181221e2cb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/.runstore/weiqi-w4s24.jsonl/jobs.jsonl",
+      "bytes": 31182,
+      "sha256": "38a900ff5072b636d5246263d29ad89a0286f05230f4869d814110413821cefd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/ledger-w4s24+defer,undo,loop.jsonl",
+      "bytes": 342241,
+      "sha256": "0afebec9029ce9c02648f2ae454a5241637e9d69924b6576464e83796c116024"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/raw/weiqi-w4s24.jsonl",
+      "bytes": 649699,
+      "sha256": "6d1f3a71e35329cf7ab47140fe47725a65878e28996f59ed241baa5c78238a3f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/screening-summary.json",
+      "bytes": 936,
+      "sha256": "f67d77801ff10d1f003db12447609e3d14c9b3cc19d953d875790d7f98e50bdc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-claude46-frontier-screen-v1/screening-summary.md",
+      "bytes": 418,
+      "sha256": "92878683b09c37661a35855e2dbdfb3cea05d02bff561af8299f653e855781aa"
+    }
+  ]
+}

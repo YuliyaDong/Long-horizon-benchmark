@@ -1,0 +1,3216 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-confirmation-v2-results",
+  "created_at": "2026-08-01T03:35:18.199414+00:00",
+  "git_commit": "1fc017db0ed2265adcda8ad557c0ae75433c79c7",
+  "result_root": "results/experiments/2026-07-31-gpt56-confirmation-v2",
+  "file_count": 641,
+  "total_bytes": 4301278,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/confirmation-lock.json",
+      "bytes": 340,
+      "sha256": "ca6135488e023ed3ceb58f9f876570b89bc972d3d95c65cf5f73abe2e77220a3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/confirmation-report.json",
+      "bytes": 15889,
+      "sha256": "987c94bd6ce2a1100d300485d22d399944798c6ea363e84906c3813d4ae01ca3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/confirmation-report.md",
+      "bytes": 2971,
+      "sha256": "9329e98cd1194ed7de5b07dd274e59f762d74fdbd0751274420c8fcb702106d0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/ko-format-sensitivity.json",
+      "bytes": 10432,
+      "sha256": "326377142f30ec6c4d111ac4f316a5f5b52a74fcdd8722ff03c4ce9355fe2747"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/logs/cell0-shard00.log",
+      "bytes": 2909,
+      "sha256": "d6677945d64cc1b7ee763a2d190b8e23850d8ffe1ed1798639edafc0dff853ff"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/logs/cell0-shard01.log",
+      "bytes": 2910,
+      "sha256": "c059a996ff1649d9b091e5e61de645dab7eb118b8c57f7234d8da93e2a775adc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/logs/cell0-shard02.log",
+      "bytes": 2908,
+      "sha256": "e54c22501c5d2fc594644c33837824e3e72ae31703cda093f4c2ade662c45b59"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/logs/cell0-shard03.log",
+      "bytes": 2906,
+      "sha256": "1513bde2e12566b3fb6623b1918899d8e6d9896ed2b425edb778edc9b7d44809"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/logs/cell0-shard04.log",
+      "bytes": 2912,
+      "sha256": "9b2b341a9abd8aa602451160b783d6ceca4e6a4465a45f18a832f8f41510fb41"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/logs/cell0-shard05.log",
+      "bytes": 2904,
+      "sha256": "a703eca4cc3f12a70ddbe90a7a429e0cffdf0711850a56719c0f86c3b0d948bf"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/logs/cell1-shard00.log",
+      "bytes": 2872,
+      "sha256": "39c6e98275db51d3bef0db55344919ddb7e8a786023b87586d445f4eaeca9a15"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/logs/cell1-shard01.log",
+      "bytes": 2861,
+      "sha256": "d7ec530ed2b9bccf13ca7f8207a5193494ce267a616c2280545ebf928e3b3f85"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/logs/cell1-shard02.log",
+      "bytes": 2863,
+      "sha256": "2fd858008382600fd9649132dfc8ecedfbb8aae9d5a78c6cfc0f2404afe6e2e5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/logs/cell1-shard03.log",
+      "bytes": 2871,
+      "sha256": "9bcbdbdf2b0dba6a2460c5954606c05a6a9866d0483816461190000225fab175"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/logs/cell1-shard04.log",
+      "bytes": 2880,
+      "sha256": "3c4fbdb432fc1ba00497e9356b103a2f3808f49254e9fb70c026676beb720ab1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/logs/cell1-shard05.log",
+      "bytes": 2869,
+      "sha256": "b605c2ad7bdacd93e8ddcd90d23044d79be131261de832d9883b61449223ceed"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/parse-audit.json",
+      "bytes": 61307,
+      "sha256": "bef7a2ce2b3a516cecd4be8aeea26ea29b6d896f3f4ba2c807f658a8d908c90a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/0f35c46231abed599093.json",
+      "bytes": 4205,
+      "sha256": "1340141b457921952c50d3833cea37eeb0b755549c54e718eb7b1bcd651402e5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/16cc1197e25c7ec194a5.json",
+      "bytes": 4594,
+      "sha256": "3b95f6adc27cd81e9affb24010a12abc49aae0d8cdc6bc92bf5236cb64bb96f7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/1afe985abd39374bee0c.json",
+      "bytes": 7795,
+      "sha256": "5635284722141985bf94de3dd600cca0e8ff12600fcc5403bf91fea583d3f266"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/1b2c7bc7d0d2db4af563.json",
+      "bytes": 7650,
+      "sha256": "b9cc642c8c687c97f7e8195d042a479dbc2966ad66dd82cb40bb3e7fa1ef598f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/22fa6b2472c5b5d9fbac.json",
+      "bytes": 7766,
+      "sha256": "ba4d7f1c565aa3112463842dfddfaf297ae3c4620c193a9421e4b21d0eaf38a2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/3c9242f113c56b4150b9.json",
+      "bytes": 7758,
+      "sha256": "b99556a7490faea8e0f2f58d8327bee8fcac9021a90ee6b4e5024b0c3e33754d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/3e3e6d0ac69896873b1e.json",
+      "bytes": 7657,
+      "sha256": "8801c0719f2b55da13b41cb8e27b14b843bd069a29bf033b30187fcd524cccb6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/4af7c4577bb03bea1342.json",
+      "bytes": 7803,
+      "sha256": "83cd7e354a2515e3e1b2adf02fa0f547dc9c4dd71eac163ec22b61d2c21f8205"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/4ba9191c084d69afc745.json",
+      "bytes": 3957,
+      "sha256": "7ef8ad5de668c2c9186df0bdc07c03eb42e42fff37f1f10faa4d188fae1857ba"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/5b1c540252847b0828f0.json",
+      "bytes": 4399,
+      "sha256": "32593f528c03d8871ec905a003e892f01b8676cb0c18a28e6f534011c2f49f81"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/615f8be89e0bb88f10bc.json",
+      "bytes": 7814,
+      "sha256": "a112a97511c1896b99aea82e1ddf2ed10d23ac61b5eb0fe67d4f34a4f5bd856f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/6443f082feccd31c6c3f.json",
+      "bytes": 7601,
+      "sha256": "bc7b0a262048a825b85859c61d51a3b30b2f67e556f96e39ee5544d4cb2f1621"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/a3abc0e3be9cf34c955c.json",
+      "bytes": 7373,
+      "sha256": "b08d53bbc9c46940f8a386ab43861f6baa23d21f8021e6b6c8b0db259dcf613e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/a4731746894f61566702.json",
+      "bytes": 7803,
+      "sha256": "816c6d08329a62fa78898ae571be91e1fa05f84b312789f0673da32bede985c8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/a5d1ff6fac42c5fc291a.json",
+      "bytes": 4402,
+      "sha256": "40c8beccc1be0dd5cc0910a07784ddf4f99f1ce4914e2151b4a70570fe8a9b65"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/a77b0bc19112108cca34.json",
+      "bytes": 7798,
+      "sha256": "b8f85b94b1569e09d5e4b7d9fe3c4d7d74a4dd0dbe6b7bb2fbce4a0432a2837a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/aa3ede033870b7fa7110.json",
+      "bytes": 7591,
+      "sha256": "7e056cb67a4dec2b4effea95755111c1e07e25782b870326d22561f5af323ce9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/acc881f83e1fc8977c84.json",
+      "bytes": 7796,
+      "sha256": "8ec8b60584fd1f21ac2794125c2f1e7aeabbf8643aa966155c49c582a773112f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/b514633216088e759798.json",
+      "bytes": 5649,
+      "sha256": "71e8e4dc50ce75c0069ece864510307356f6d945b4ef5c7ed45319852f575747"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/b69eac5047ffb39ffa11.json",
+      "bytes": 3973,
+      "sha256": "0175518bb0565cc6b258cfa5a2141e94537428a9f56531fc9b5f77cc5b006653"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/c0f89d5f4223adb3bac1.json",
+      "bytes": 6922,
+      "sha256": "bdda062fdd8384245917c0f1020c247968905df2d800e5bdab55ad66b10fbcab"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/d0e619cfdbd499a4c945.json",
+      "bytes": 7656,
+      "sha256": "f691278385b798dbdb633d8ca619a07c8fbf4a887aa08ca57aa115c1f4160712"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/d66cbf75b458582d71af.json",
+      "bytes": 7590,
+      "sha256": "a12cb15774033f9448a727c5982d7ed4c2e47740cf9f2e5c1c07cc6c8d2e82a0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/f4d5be12c4a9b05bed36.json",
+      "bytes": 7784,
+      "sha256": "8bc15f52ca972873d639757d3a6d9b36f5cb1faddc27037ff98621845cd60514"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/artifacts/ff52bec4d3124d43a8a1.json",
+      "bytes": 7585,
+      "sha256": "ebb8cf4e5199c9244db538b87bdebd075216b7db843562fac65485835de98d1b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/0f35c46231abed599093.json",
+      "bytes": 774,
+      "sha256": "fe3367c1b07fd0116062d3a3b7459342781f7c7441e6a64f2363c8101b5d5aaa"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/16cc1197e25c7ec194a5.json",
+      "bytes": 774,
+      "sha256": "69ddfc5710a2a9ef61a2fdec5185c53a02ab72bed4f174a47254ab3d85e776d5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/1afe985abd39374bee0c.json",
+      "bytes": 774,
+      "sha256": "fcf7a5a1a79bfc43607ba9c6da97022c23461e24a80a72bd119c0a3fb9ac4e83"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/1b2c7bc7d0d2db4af563.json",
+      "bytes": 774,
+      "sha256": "ccc7bd2bbaa21e56afd31f2c249fcb645c08e41000dfb2aa31cfa42f967edf98"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/22fa6b2472c5b5d9fbac.json",
+      "bytes": 774,
+      "sha256": "94e4046813218f2a12198d2ede3d29e7386076d04520ca5587f64bc6cdceff8c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/3c9242f113c56b4150b9.json",
+      "bytes": 774,
+      "sha256": "afbc0aecd52bf1bfbf512b6b72c9b7c5d3f3cb61f356250667c72f1c0224b03e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/3e3e6d0ac69896873b1e.json",
+      "bytes": 774,
+      "sha256": "3a8f04ad8ef5beb70897853d453d4cf496f03e5c8fa94c7e8e6fde38b9b71919"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/4af7c4577bb03bea1342.json",
+      "bytes": 774,
+      "sha256": "16c3e04a2ec42e62c44072791d91a1949491fd9b6c76e34bf1f09358b8f197c9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/4ba9191c084d69afc745.json",
+      "bytes": 774,
+      "sha256": "a0e5a630bec9d1cdeb61cb1dc4d0648c7501d3251999243882ad870d134f6874"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/5b1c540252847b0828f0.json",
+      "bytes": 774,
+      "sha256": "fc89dd427bce848b4047140e0921382cbdc9a50d02e3daf197d09685072dfba5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/615f8be89e0bb88f10bc.json",
+      "bytes": 774,
+      "sha256": "9c48240185513c08965597244e0ce8d24aa18bebddc7d82a334c0fcc124edcd7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/6443f082feccd31c6c3f.json",
+      "bytes": 774,
+      "sha256": "dc00c309b56ecb33823f21a7f1489a9484735623b4967ff148824ffee9a7c97c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/a3abc0e3be9cf34c955c.json",
+      "bytes": 774,
+      "sha256": "673eb2c92925fc0be1eea898836c3147431dd71b7aa9bd7c1de39aac9bda18e4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/a4731746894f61566702.json",
+      "bytes": 774,
+      "sha256": "41abf699d22d2e58db967aeb3e0edd1ebd5b27cef1817ba19fc66edf4dd6013e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/a5d1ff6fac42c5fc291a.json",
+      "bytes": 774,
+      "sha256": "7373672c02794c72fee644785211f595d1a89cf85503abb9dbdfd829bf569b7c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/a77b0bc19112108cca34.json",
+      "bytes": 774,
+      "sha256": "1323b9a76a6113f37e942057912c91a0a5748dfc35aedb333ae5fff80940f4f0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/aa3ede033870b7fa7110.json",
+      "bytes": 774,
+      "sha256": "b1168aa0d51edde68d81fedf4290f32e15992252cbdfe0af225e81bd4a4316e6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/acc881f83e1fc8977c84.json",
+      "bytes": 774,
+      "sha256": "a8400b92bc8f273b464be1d41599cd463f4e1e7fe8f9734b96dd26f4b83a1321"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/b514633216088e759798.json",
+      "bytes": 774,
+      "sha256": "514f25233ff06be0c6730d603a0f9f52e3149b3ab189b3ab338cad842e83ff4c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/b69eac5047ffb39ffa11.json",
+      "bytes": 774,
+      "sha256": "5af583b0956c31c052d1647c7f2031ce7105f5a102c471d1e117cc94ab027b24"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/c0f89d5f4223adb3bac1.json",
+      "bytes": 774,
+      "sha256": "1c0b7523db2078e8ee2637c2d0b0a529dbbeb40b74774d6bb9af171217acc996"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/d0e619cfdbd499a4c945.json",
+      "bytes": 774,
+      "sha256": "f6f5abbd65ecef8e6a23e68b05f2061a795bc3c0b13fbe57e52ff342f534c643"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/d66cbf75b458582d71af.json",
+      "bytes": 774,
+      "sha256": "126e768ee02e00c1dfbc940b6cab4fe5b7e989ae80591d2505849ac477b8189a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/f4d5be12c4a9b05bed36.json",
+      "bytes": 774,
+      "sha256": "0bc9892958b83b2781fb27e001e970964334b0231df70f60959b9bc3543d0f6e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs/ff52bec4d3124d43a8a1.json",
+      "bytes": 774,
+      "sha256": "c2a3907a1c33690e93401623d235e56842ba7ad3c6b2d58579335579c5158bdd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard00.jsonl/jobs.jsonl",
+      "bytes": 16800,
+      "sha256": "bee1acbbaeb0709c45e4d76bb4d0eedf241b382f4eb1ab88d1ca0e5c44aa7ff4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/0177a81c8d82d1cc562d.json",
+      "bytes": 7643,
+      "sha256": "1be1093f917e5d74bfdb0a36a3cf1b3ac4b721a545ed4f8d739d44b524b44b56"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/02f06fa5a4bc0c3892ac.json",
+      "bytes": 7651,
+      "sha256": "e2aa69b30b1fce3b937cf94d4036e1bb7aacf32644560a18392db3dbed7a84e3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/0b7f647aab7004e1bb60.json",
+      "bytes": 7650,
+      "sha256": "5066dddc6a9e34bd70632e0b54ff5a77a8e8c9690a9050fc257822c57018b863"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/1af14609f8b773e50615.json",
+      "bytes": 7817,
+      "sha256": "e8d68e11dd06cb85cf29be8d68df01441bf118813abdf1e10fff4456ab7630c8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/26380fabcd00ad77cfb0.json",
+      "bytes": 7639,
+      "sha256": "4fc4fade38c9fa5f2c54a893e0a1cd57283be3f8503ca37b146532ec62d574f4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/30fad0985dd1346bb460.json",
+      "bytes": 7825,
+      "sha256": "d2553b918d90276d2dc42ece0656ef91d275ba59faf1a95b0b3bde9219c66678"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/32f985b83d0de806246f.json",
+      "bytes": 5324,
+      "sha256": "5afdb168dcd4540e9c9c690bad4a5a9ac93f726f2e8f68e7c96ea9e61551f5b6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/339d6b40f2a83c8c194c.json",
+      "bytes": 7808,
+      "sha256": "b720d9813f97540ee8b72401e38f5bfd98813ef441ecf94256f2ae19dafb2df2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/3ab29ac8fdb3674fc3a6.json",
+      "bytes": 7820,
+      "sha256": "b5c76ae36a83f196910edaaa87ff20eb226770b7f137555478ac1fa78731630c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/41399a346efbaf169bbf.json",
+      "bytes": 7808,
+      "sha256": "d04cb934e349dd9565f24384aef65c9439823cafced30d878134c0ae8ca2d536"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/5f5e014d0ccb4328fe3c.json",
+      "bytes": 7803,
+      "sha256": "5196b1d635d95b0cf746c61fd42052f67ebc04423a029003fc12c582fbda3b76"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/73f59a9fd79403f721e2.json",
+      "bytes": 5803,
+      "sha256": "0585b6f9def25bd7b10a9f9333c76c72159fc96d807279f8727e9e0e1aeb083b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/77b8f7085f2317c0917c.json",
+      "bytes": 7840,
+      "sha256": "10d37b8a81f87552d5a2033cec39d5a96f5bc10c13a00476c156611c6d00c034"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/907aac7daafac802ca5e.json",
+      "bytes": 7812,
+      "sha256": "f5b29d5e2f8ffb379661fc9fe961a912442e366c20c2cd2673d1c10170405638"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/928fb9a93064ea717645.json",
+      "bytes": 4980,
+      "sha256": "c531484fd064b06d5c27828cb896e9f9a7eb68bab2ae27fc939cc7bc795e28d4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/a3393db5ee9d2670a3a4.json",
+      "bytes": 7842,
+      "sha256": "5be166d2242cec82d1309b08cba1d85ad8e8755906f8ceb12b6453ccb045a267"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/b1e69a60fff5cc4ceac9.json",
+      "bytes": 7821,
+      "sha256": "ec13153d32aadada44842803ac3fa794f65e146380d03eb239ec1fd808723d01"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/b34ce7a538388eb235a1.json",
+      "bytes": 5733,
+      "sha256": "d485cc9eadfaeb540ba5219745f08a9bce85406c730c8b88c74c16d45ebdffbd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/c09d5a0b71ce149ca7aa.json",
+      "bytes": 7378,
+      "sha256": "ae420ae7a953e33012e89847edd5b9f766659f23d08e3f3b4f5b171e790609d8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/c19d523b1cf60d46f73f.json",
+      "bytes": 4007,
+      "sha256": "85e96a5649ea1925c93a45a55f27a4780edca230a53a68a85b54dfd95c4dbe67"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/c5a436549874f4fb39bc.json",
+      "bytes": 5398,
+      "sha256": "51bbcd56bfef2fe5c66d4cf942dd872f069e771e991be9427829cb06e522ace4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/d445add80107b4971b4a.json",
+      "bytes": 5856,
+      "sha256": "0a6ca5ef10863db7f6461fa1619c8867fafcb96c8516796556f54ba79267d9b3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/ef6f2a63f2bdb5f7e32a.json",
+      "bytes": 7798,
+      "sha256": "88f573628a277c51a482e491d9580eb786f997795cc49e1d0f817d10367aca68"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/f14334f7d41089aa7487.json",
+      "bytes": 4980,
+      "sha256": "a79909a6624b25fa9a105b078e453d013c6f86196d1a910dbeeca629d467d142"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/artifacts/fd0ba3b93d017bab8277.json",
+      "bytes": 7639,
+      "sha256": "a9330678c15f2501666415afcd8c3cee959e098064873101ee945ee5628ea16f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/0177a81c8d82d1cc562d.json",
+      "bytes": 774,
+      "sha256": "86ed535d9c3f16ad813f5e53e72c2931ff89ebd092153dd0c2552fc34b59a54d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/02f06fa5a4bc0c3892ac.json",
+      "bytes": 774,
+      "sha256": "75bf036d480cbabcdfafa216ecb568dc7a414d7bc55fa9ce7fcb6330f5dbb9a3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/0b7f647aab7004e1bb60.json",
+      "bytes": 774,
+      "sha256": "2b2d608d471c206b8ce44fd3d008da59890eb2e72527d3a3a8542bd23891859b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/1af14609f8b773e50615.json",
+      "bytes": 774,
+      "sha256": "8bb148542aae268323393d4e8f48146cc120f9b6dce2957e0d43f63ad0d5c8bc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/26380fabcd00ad77cfb0.json",
+      "bytes": 774,
+      "sha256": "f0270e85782ebaf756877f701fb22a93ef0d46c0effe3c9731e810252359d167"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/30fad0985dd1346bb460.json",
+      "bytes": 774,
+      "sha256": "526748d5ca4eede410503b93c01c3b2a569867315b5d9dd517bb8533e72dfd09"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/32f985b83d0de806246f.json",
+      "bytes": 774,
+      "sha256": "330a04fa64dd9b3b35b939485ecf37ef7e9ae96b804d471132daca71649b6552"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/339d6b40f2a83c8c194c.json",
+      "bytes": 774,
+      "sha256": "842558253284b941cf2934bf6019fff0eca5d4c8c1b78487b73a3ee2dd40011a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/3ab29ac8fdb3674fc3a6.json",
+      "bytes": 774,
+      "sha256": "add7690b132da7ae9c2ece026e3f8b802326720861a75f7137d47b68ef7c40bf"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/41399a346efbaf169bbf.json",
+      "bytes": 774,
+      "sha256": "5369e7c091bd4b59a177a50947abbd86a5b77932968e7bcde8388499bb98e32b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/5f5e014d0ccb4328fe3c.json",
+      "bytes": 774,
+      "sha256": "c543e2a648cc2fb65fead0d794b400047f9263f3aabf0b1681a9035722d3229d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/73f59a9fd79403f721e2.json",
+      "bytes": 774,
+      "sha256": "90b7ebeb842a50afaa669f3c41b8f911a60d0807f0187344b90a97fbeed94a13"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/77b8f7085f2317c0917c.json",
+      "bytes": 774,
+      "sha256": "f58e6b5186102b444f510f22b24272607f75646f1d3a3b9e48653ab384e9c6f9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/907aac7daafac802ca5e.json",
+      "bytes": 774,
+      "sha256": "15bcece34e7aa82ab321f2518cee84bd83aa003477a73ef782d780d2c9738d0b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/928fb9a93064ea717645.json",
+      "bytes": 774,
+      "sha256": "e8a89717768791a9941189cecfd5b8f7a3dfc215469a378772fa3ad771ed9744"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/a3393db5ee9d2670a3a4.json",
+      "bytes": 774,
+      "sha256": "d83dda3adb9021a89fd620f3ec029da2062934484627f3fec843e6a847226d3e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/b1e69a60fff5cc4ceac9.json",
+      "bytes": 774,
+      "sha256": "db36ffbad2f6dce060e7cdc526750b655d454ef72bfa140634a33ce5a397a748"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/b34ce7a538388eb235a1.json",
+      "bytes": 774,
+      "sha256": "c92521c9595ac7c6d7f7ae67ccb28fd0ef27d7141696c6336eb49702cbe6a2c6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/c09d5a0b71ce149ca7aa.json",
+      "bytes": 774,
+      "sha256": "4263bc1345c2c82e8455de8a4aa768c8b8212c7c1bc5a2cf1012b54d3d2279ac"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/c19d523b1cf60d46f73f.json",
+      "bytes": 774,
+      "sha256": "f063b381463fefa8928345d8a97bd729dac88bbc7fc7f363c0cb57d4eb3bc516"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/c5a436549874f4fb39bc.json",
+      "bytes": 774,
+      "sha256": "392a959286b1155a80f0888590dff283c1a36f61f656be559dcd0eb93111e02c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/d445add80107b4971b4a.json",
+      "bytes": 774,
+      "sha256": "576da2eb6e41ed462cbb4d1b0dff40522b7c7a2c236391231a478af7b0fb0153"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/ef6f2a63f2bdb5f7e32a.json",
+      "bytes": 774,
+      "sha256": "f9554a546496877872b0e3a769200b9ba52a131b0cbbe4f2d0bf2d89aa4e04b7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/f14334f7d41089aa7487.json",
+      "bytes": 774,
+      "sha256": "3eac1816762af7123d2f3420ef12562fb14003b644b1256517d47e25eea7909e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs/fd0ba3b93d017bab8277.json",
+      "bytes": 774,
+      "sha256": "0d872e85410120119049bb106c2ae66a5a21c0a31a051f3929e8d1bc79216e4e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard01.jsonl/jobs.jsonl",
+      "bytes": 16800,
+      "sha256": "5c2e7410c5082915cba28d154d0125f3a35e91dc1a3c7204ba26c771de943e85"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/03f0fc462182f55e07d9.json",
+      "bytes": 6326,
+      "sha256": "258a715e791feef1c623533cf4f82cd35e968037cdc1d3038a3c8985be87b1d9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/1045435787b358ed43f1.json",
+      "bytes": 6155,
+      "sha256": "69f1ece0cf8c8ec992b3fff8920e15c1145fe7b85eda8a59e5fa9e82587adb67"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/1493f18c24d3bb7117ba.json",
+      "bytes": 4052,
+      "sha256": "f2aa3f85efc824759cb1f2372c7e98c7da5edeab8de226d667a6d59698916989"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/2906958c461ae036c51e.json",
+      "bytes": 7832,
+      "sha256": "5f7f6e1865a754b7dd8af379d7281fd80a3f16609c30d210e2940c3fdfd5b87f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/35071bcab1d6eb33e3e5.json",
+      "bytes": 7806,
+      "sha256": "681adef0689ecfb6eeec35fb608fa8b1baf441ab22054889bbf76881dc6b1510"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/3c9cb23a154d3781287a.json",
+      "bytes": 7826,
+      "sha256": "f5d8f9b7ff1714642c6eddbd6ed69fe7d60eafe2ae9327e75c1f477c8a3f44c2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/44eca3965a9014c54a53.json",
+      "bytes": 7641,
+      "sha256": "6832ff1166fbd8df7bb6727147449105da7e29d4fd71fd3effdee3ef163a4931"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/450828954fdab8fa2d12.json",
+      "bytes": 7822,
+      "sha256": "e5bf42174783cf31876ffec8a314705e20ca384d53c7cbb89375e82fe53f6211"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/50e95c46ba9bc67e1235.json",
+      "bytes": 4636,
+      "sha256": "48b564e296bce720df2e750e91dd82f8ce32356db6bcf12a107f8c1141ac15b6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/69b20c4b1624b0bdb6e3.json",
+      "bytes": 7646,
+      "sha256": "4d4cdc13256fa934f734ba728ac15bceca91e6f9751ad3101c0c0acb6ed3e92c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/6c856a8b48d0e3ac8e48.json",
+      "bytes": 7807,
+      "sha256": "4aa27bdf387d2759e0213f3b0198152b1b596398734dc6dee7897bfe04eebcbb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/8014c2c616fa04dac2f7.json",
+      "bytes": 7801,
+      "sha256": "6d1fe15a4a6b5b7fd59ca2f7a5b7e682794a7d2a32cd78cb1baf530bffd7ef63"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/8d2b602d7299ba7607d4.json",
+      "bytes": 7848,
+      "sha256": "84032050e895b3de7128a388edc6d8f795c928103ab50a01c0c909055a4389b5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/91382a6ff750a93d1289.json",
+      "bytes": 7793,
+      "sha256": "8d9914fa4e72ea999086f4d92d1aa98d39787d08abfb23b275439ed76abd8a3c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/93869869e125ca3a823a.json",
+      "bytes": 7639,
+      "sha256": "72ef8c26e911f2c6e317cee68a8703965ce9768b24e7fa28ec7234f456f4197e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/be438db88759e310a2c6.json",
+      "bytes": 7826,
+      "sha256": "74d6023133a698a7de5cf0d3d8575a7c355ad9d17d873ca380b8a4bfb0d2b7f2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/be9c20e26c5ba73d32b3.json",
+      "bytes": 7645,
+      "sha256": "8d59305b319d887cfd3607a6b230fface62169e33925140dabca2fd05bdc9f53"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/c86cc67674ef9fa4f30b.json",
+      "bytes": 4010,
+      "sha256": "cdf7afee7217a7d92254697ae49350d22556559cad4686c4eb5c5ef3e90586e2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/ceb057eb098c68ae411e.json",
+      "bytes": 7801,
+      "sha256": "29e336017197236f78cb4d392433cfd17e7880c6c33532c6f9a190274b751bf1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/d664d2c324c0b8be6b8a.json",
+      "bytes": 7793,
+      "sha256": "f822f6d67c0465666b37f2c9887d8c6d8ed8030c7485b265bfa4854a36df3f56"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/d87102e0784e2d6c2965.json",
+      "bytes": 7836,
+      "sha256": "7e2a79ba4cefc4cb4494d33e59645836cf7c6217b29aee3b9cf261dc039f2d5f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/def5884b16fe88a6f21e.json",
+      "bytes": 4009,
+      "sha256": "88266a7a67290e1874afa076c119c472940fbb81b32cc66847528a4dffd8fe0d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/edf76978e8b05745e9c1.json",
+      "bytes": 7631,
+      "sha256": "909302d900e7977502db3c26b086b289e26d6f7c2b0521654c581da87a7af3b4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/f9a3e96532062a3f13fd.json",
+      "bytes": 7832,
+      "sha256": "19f1a6131e6d6637febd58af4edb800c3508c6448e422fba784c96acf7eba628"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/artifacts/fa50d9d925de0e8c1dd9.json",
+      "bytes": 7824,
+      "sha256": "8f5e2fe33b44021c365cb6077a780e599b09017ecf9a7cf0727c58112a07a809"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/03f0fc462182f55e07d9.json",
+      "bytes": 774,
+      "sha256": "5f0c13a1caec062499206d3a9315bf309a353c60f34d7a8e23cda4bdd6246ff6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/1045435787b358ed43f1.json",
+      "bytes": 774,
+      "sha256": "1fdc4a2f5716c41123b8927c0719af35bff050b177744612337185523075fccb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/1493f18c24d3bb7117ba.json",
+      "bytes": 774,
+      "sha256": "ea922f9f75cff3e010a7e78b68e63f553ee0f4aeccd7d0d25664b0a918586600"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/2906958c461ae036c51e.json",
+      "bytes": 774,
+      "sha256": "835c4e14a453b886b36a2b2ad3f8ae469073894e7895596a603cfccfb13b5fbb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/35071bcab1d6eb33e3e5.json",
+      "bytes": 774,
+      "sha256": "2394d3548d588039ca05ef45c72374e81f4560b3c6c3b90814cedd3d9023b6a8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/3c9cb23a154d3781287a.json",
+      "bytes": 774,
+      "sha256": "52fa2fe27dfa8096711f0b24f6c87ee87975da2da9e0d61ccb6c4f5989bcadd1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/44eca3965a9014c54a53.json",
+      "bytes": 774,
+      "sha256": "5dca8c85307541738dab27486768b6ed642966abc04ea15c1b9da4c8724d1142"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/450828954fdab8fa2d12.json",
+      "bytes": 774,
+      "sha256": "db674bfb39945c2c0514763f4f61f025376717a0a182d534cf2c8a977dfbf1f9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/50e95c46ba9bc67e1235.json",
+      "bytes": 774,
+      "sha256": "70202ffa53d0c5bd0a028ee44a8b83a3f03d6cfb929f16d1418e33a078dbedfe"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/69b20c4b1624b0bdb6e3.json",
+      "bytes": 774,
+      "sha256": "18dee5cfe3f0bef31e7f53ea91d0dccd55390d83a5921a67531e9fb0f0a566c3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/6c856a8b48d0e3ac8e48.json",
+      "bytes": 774,
+      "sha256": "ceaf89e1051b9bf222ce319a5c1a7850f2b06485aa2565a0059cd1c9f1c483f9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/8014c2c616fa04dac2f7.json",
+      "bytes": 774,
+      "sha256": "195795c1c4696210d6ed8783122bac2f3afbf943d726acad514b77ad7a064696"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/8d2b602d7299ba7607d4.json",
+      "bytes": 774,
+      "sha256": "cb9be80c09e403317f53aac351a1da1d75155f5ac8709ae98a80e2ee96512f48"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/91382a6ff750a93d1289.json",
+      "bytes": 774,
+      "sha256": "95deee8794c698da66e8afcd0f741a18f974d34e504789b46618cbda3aee3744"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/93869869e125ca3a823a.json",
+      "bytes": 774,
+      "sha256": "67a26580b05dba6a0c09a08650e6b43a503d748251706f9d77bb7b693e8b9ffb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/be438db88759e310a2c6.json",
+      "bytes": 774,
+      "sha256": "50c443efb0f69694c7db7a0af852b2bfe9e1ec23badb9bf9132b085cef2c45e3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/be9c20e26c5ba73d32b3.json",
+      "bytes": 774,
+      "sha256": "b292770abb96d268c861d45eb8660d4127d09e207b76b6b9a716e2d288930605"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/c86cc67674ef9fa4f30b.json",
+      "bytes": 774,
+      "sha256": "9d2d82e1b87511ecfca047f56cb43adb0d35247d027ecadbc231a274ac804b24"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/ceb057eb098c68ae411e.json",
+      "bytes": 774,
+      "sha256": "386f448f788289e3dcd7942131d74af84f5acb05097c2b8a4713a5ad3fcc0c5a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/d664d2c324c0b8be6b8a.json",
+      "bytes": 774,
+      "sha256": "f339235f7a5bb02db9ae1a560e098e6469477e396823b913f079887d0f4af758"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/d87102e0784e2d6c2965.json",
+      "bytes": 774,
+      "sha256": "5b35ea3cc43fca87a81b79fed7e7ca88f977c1d175853d44098b669d0796aa0c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/def5884b16fe88a6f21e.json",
+      "bytes": 774,
+      "sha256": "ad5410be5a3d0bc1ce76cc8e54dfdc5a1c4ae2bf7d786221825cf8cf20e0712d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/edf76978e8b05745e9c1.json",
+      "bytes": 774,
+      "sha256": "9ecc134388f5539210762f90bac664e7b0ffe8e8a32fbb8cd2f9d9da47b7a1e7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/f9a3e96532062a3f13fd.json",
+      "bytes": 774,
+      "sha256": "ef079c5dac4ff825131afe79c5169db10035361a3940c80fc364832e87d03f58"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs/fa50d9d925de0e8c1dd9.json",
+      "bytes": 774,
+      "sha256": "85af326908a68de0f0630012d80f06d5fe268f504746b9a224b2899d7343fcd8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard02.jsonl/jobs.jsonl",
+      "bytes": 16800,
+      "sha256": "1580ae454b2d3bf90a984d2e0a61d65d7e628a39a46d6e2ae68ca28f72d924bf"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/07f8a80b3818c32b21ae.json",
+      "bytes": 4692,
+      "sha256": "c3a90e69390d89756b25aed170d112087bed80abbf5841b29ba06379729f4a7e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/13ae4a43e0ea79f975d2.json",
+      "bytes": 6521,
+      "sha256": "df6c631d2f2b29ce383f18f5876db46657ce295d4d7e9ff75be471fe68dd282d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/1d1ce1ca7ce65042567a.json",
+      "bytes": 7806,
+      "sha256": "1d21a17bb54510c490b89cbadbb8585bd471f70b442386fcb9204cc6662b1891"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/269c3e0873c8d6c8ee08.json",
+      "bytes": 4206,
+      "sha256": "51b2ce3355f5d54c5a2ae6d8c88dcc3a597590abffafef74987dea880420b090"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/2afd554b774ddc2db38d.json",
+      "bytes": 7594,
+      "sha256": "2e7e296046918236c560268d4aea3eda6c976c9267a5a8cf1f1efb011a350f99"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/2b9a53a3c26b7a4b3151.json",
+      "bytes": 7790,
+      "sha256": "421336648f19affb4aec048fd57077231a012c2d53bf77b6e44cd2274335f143"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/3c581b139766252bfe2b.json",
+      "bytes": 4204,
+      "sha256": "a7c235521de0ccbc06fca176a4805bc5366b5caf2e63bf0c84a011259699ff5f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/4a14eb2b4f5deb567083.json",
+      "bytes": 7841,
+      "sha256": "9f2efe66d6c882f6d593f3ed0200b70e4331094af066874e2cf69862d7df002b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/522574f0979dd29b5fc2.json",
+      "bytes": 7643,
+      "sha256": "79006cacbba21c7781a95272607b7228b652796d9e26f66feffdf13012e68776"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/65a4a12796e78b53a84a.json",
+      "bytes": 7813,
+      "sha256": "435d979e2e8aaa6a95e52a2c3499d0070922ebf207ef56f71f6e2f0e319a1912"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/6ae4b0e96f285213744f.json",
+      "bytes": 7647,
+      "sha256": "61487ad310cb2d160659c93a56145b84dccfeccf04fed2779158a29826c44417"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/6f14e72b8bf98795ccb8.json",
+      "bytes": 7635,
+      "sha256": "20437b6c8b77a1762241dbd35577bfa09eee492947c5ab449c75e3c2ab9fc8e5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/6f346dbdd73cd56b6504.json",
+      "bytes": 7612,
+      "sha256": "94fc7b1490eeec021c09a0ebd09eeaa4ca387c0f2fb3930ee7122079e2ab1ceb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/73257df65fc857966733.json",
+      "bytes": 7663,
+      "sha256": "b09c3176aa1edb283c63b3d43be8343eb3fb1e026692795a58541f3e6a5c0a03"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/734b9227e15ce9b97b25.json",
+      "bytes": 4773,
+      "sha256": "01ca24b86188cd7ac165c63f2ceb4b377351cd224ce656cab14c0e54a569fcb1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/998bf2c334e8f48dd314.json",
+      "bytes": 7607,
+      "sha256": "c0a82ef6afbe2394f07eb000c5b1e75c01553d3ae0150b5e22cc41d4dbea4746"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/aa0ccb7b675bcdefdb48.json",
+      "bytes": 6727,
+      "sha256": "17e00902c8b4a1519d1eb1610551e6f451e9c5c43b1ba7b6531d43382fc8e426"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/abb39bb36fe82407204c.json",
+      "bytes": 6728,
+      "sha256": "27db6d9b876901a9f656736556eeefcba748d309c114018f8f7bce7a840b6e5c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/ade9752c8e8928813d86.json",
+      "bytes": 3972,
+      "sha256": "6a406bb99a54ca48e59596d7c090faee48ff3051fb60cf39b634da7a511baaeb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/b0a7f522043928e4af85.json",
+      "bytes": 7594,
+      "sha256": "6962af58203e7c4935964acd51dd691615f3a7034bd6e7c86a1d0f634524e23a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/b898708abb15d9553df2.json",
+      "bytes": 7671,
+      "sha256": "adc800b0c78231c3035188a8aea3664feb2b0c77657be341580b28e509c0f3d3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/bc61693329075b1f9ac9.json",
+      "bytes": 7636,
+      "sha256": "55a3f52ac88234e798092afc4f4ea3fe77c0e78791fda98aa3ecec4551053d3e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/c8c54c56bf23cde7d82e.json",
+      "bytes": 7657,
+      "sha256": "9bc6c36282f6ce1797802f7aa2185a1321d7aa7f2d71a9cf16800ab7ad0b673d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/d9b41da135c9437b72cc.json",
+      "bytes": 7639,
+      "sha256": "5c1088e5b008b98f32df301dbe5f256f46d80a9b8fa482a6c7a2135132e6ebde"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/artifacts/f1bb2a6e812526243da2.json",
+      "bytes": 7354,
+      "sha256": "c8f0ee99991ab80d8f4ee5d854e942785cc1420804daada7897872a76f01337c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/07f8a80b3818c32b21ae.json",
+      "bytes": 774,
+      "sha256": "6337e1ee929d347ff8717ed3965c3856d7bad88395bb5b26c52eb2db574c1fb1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/13ae4a43e0ea79f975d2.json",
+      "bytes": 774,
+      "sha256": "0263f10362d75be822182fc1a9ef8a804e377e3a01f7e4ae10801a0587f5deb4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/1d1ce1ca7ce65042567a.json",
+      "bytes": 774,
+      "sha256": "e8e039c8de5562b6220174b154871ef09a16b7e4b75841146e4683b831c66ad9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/269c3e0873c8d6c8ee08.json",
+      "bytes": 774,
+      "sha256": "7b212faebd9a24af7ea30779a4cc8bc8652d94f8c4da68d859e0e92abf8cfaf0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/2afd554b774ddc2db38d.json",
+      "bytes": 774,
+      "sha256": "974f5d476f8b11b5e58cd1df1e92e434132546ab00b656afa33edd62b7982a80"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/2b9a53a3c26b7a4b3151.json",
+      "bytes": 774,
+      "sha256": "ed04767b01b3d1e087611340eadfd20e9eba8cc5ec3a92203abb271e4f10cbbd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/3c581b139766252bfe2b.json",
+      "bytes": 774,
+      "sha256": "1872a3ed43fce6d9dca6e5d965c9207baca275680b8acf5a8ba45c62073b8b54"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/4a14eb2b4f5deb567083.json",
+      "bytes": 774,
+      "sha256": "c8bb5fe33dc7cd1a76f9b75b888e3572a53a6798093ae3f6418d3b75c529f6bc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/522574f0979dd29b5fc2.json",
+      "bytes": 774,
+      "sha256": "390b77a50d6b600be7d7800b5c6b83806bb841d6ab3b1ef1ee0dfcfefa73e6ce"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/65a4a12796e78b53a84a.json",
+      "bytes": 774,
+      "sha256": "1c5083bc5c5486371c5ff33612ed98023ce76ef57cef862da01603357910d1ad"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/6ae4b0e96f285213744f.json",
+      "bytes": 774,
+      "sha256": "7ac951951b17d6e9dc86665be95be44591fe768d701a870b6f4bb53e2d088162"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/6f14e72b8bf98795ccb8.json",
+      "bytes": 774,
+      "sha256": "bb71363c3e0e814f55c0c3d49fdc2478361fc1c5cc37c68c4071df53e9888fd8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/6f346dbdd73cd56b6504.json",
+      "bytes": 774,
+      "sha256": "1d9e0ee7e201eca5e15f6b5e404c3a406ae1369a3a38ae994dcc1689db8bb357"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/73257df65fc857966733.json",
+      "bytes": 774,
+      "sha256": "2ca5b5b6ace79af89c64398a502b32466a605e55dd612f22551e3cb7e55e97dd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/734b9227e15ce9b97b25.json",
+      "bytes": 774,
+      "sha256": "c41d97aefb5f381a450db841ce36fe5546e0b6d13fd5e05457037a8b869ab9a6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/998bf2c334e8f48dd314.json",
+      "bytes": 774,
+      "sha256": "610983722623129061d53e677db08e1abc9d77ce7f43fc6866c1aa362b8e1d25"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/aa0ccb7b675bcdefdb48.json",
+      "bytes": 774,
+      "sha256": "661f2cc109d2d1886be9294a6eb3594ec44136d2f05f6db57ddb95660555c035"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/abb39bb36fe82407204c.json",
+      "bytes": 774,
+      "sha256": "5b67a65ae607ce2616bf74a421d292db7873cd2e17d87636062bbbb95e32a124"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/ade9752c8e8928813d86.json",
+      "bytes": 774,
+      "sha256": "9fd0063c65c5e6d77f67d480402075af1e014fb11ad852873af668c913e24db4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/b0a7f522043928e4af85.json",
+      "bytes": 774,
+      "sha256": "771c37aead6946970f150e92cd3c22e155c433649c0ae278d33ebca41ba90e2f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/b898708abb15d9553df2.json",
+      "bytes": 774,
+      "sha256": "3b4cae1366b6de1972415cc9772d9ea734ca34bd9b32d9de188493b74b3eab32"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/bc61693329075b1f9ac9.json",
+      "bytes": 774,
+      "sha256": "f33fd6425be2df1157bae968bb135e04a0dee0d915e175d7be208fb517548101"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/c8c54c56bf23cde7d82e.json",
+      "bytes": 774,
+      "sha256": "353b2f799f62963af54c7d10f54facbd9c2cbcd2005361d963c85ece4924c49e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/d9b41da135c9437b72cc.json",
+      "bytes": 774,
+      "sha256": "221778f9d897eb55b9771362b66e7fd60fd6b4f337a2d62be16af2fc9e5dfcc7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs/f1bb2a6e812526243da2.json",
+      "bytes": 774,
+      "sha256": "f05424f05b2cc776a721a1884f0c8998148352408f985ff00181386007f10f21"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard03.jsonl/jobs.jsonl",
+      "bytes": 16800,
+      "sha256": "3d5efb5381ec910eadbea434c24a57be4eec8ee7b5b932c3a45e67f1bce5784f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/05ec291a1948bd744bad.json",
+      "bytes": 7838,
+      "sha256": "4b5ddc59f97766ed71be829ef4720c5049130e3f4ac2fe01f0934b1a7a4caa50"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/167ec5b3fc0094e50523.json",
+      "bytes": 4052,
+      "sha256": "8b70e5dfaf6d1a25701f88566e9ee57d8babf6988405b3123baa27ae22ec5550"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/244d5331674663f5862e.json",
+      "bytes": 7628,
+      "sha256": "6e67d58e1fb4de07f522b8852be89515dedf4445299c97e4792c43bbb49e5e7d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/2625a97d3043ee91bb35.json",
+      "bytes": 7673,
+      "sha256": "47cc86ee7e4cea38ccf7b888b94641cb4275c1a530127ca7a9448cf29bad7289"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/27571007e0df095b9c5e.json",
+      "bytes": 7839,
+      "sha256": "de923e1bc90cb68d5b014312f6cdad0d7505e21f77e6ba1ca3d2dec089c692f7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/2e0c0d7d5332fc57f2e2.json",
+      "bytes": 3973,
+      "sha256": "95849d2d8b99b96719e178c80b22ae6b942b7f4c7c2ac31049fbc046cb1b8c9a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/4725bfbdfaf254595f45.json",
+      "bytes": 6380,
+      "sha256": "6d0e0c47ac43323cc011e36e9a253e8d32c8fc65655f343aac29a77c51da4129"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/50403403fbb3224cae60.json",
+      "bytes": 7653,
+      "sha256": "7149574e60a798bb81dc780ea53de9a47b244455e4565c58f083745801d6d1c7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/54c48ac1d8cba5d07f57.json",
+      "bytes": 4252,
+      "sha256": "78a06e3d7f040338d4d969999fb6a8d59856cc3ad0f93259b9bc207a4b85d4ee"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/680f78a65b70302c4817.json",
+      "bytes": 4151,
+      "sha256": "5339303bc938d7cd957480e5b639dadef3f7717a0222722aed0ceaf446529aef"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/69119f3d2d0ba7bb37bd.json",
+      "bytes": 5326,
+      "sha256": "4a7c1799e7399ca84fb17b512339bc63d9fc4ff0b506a76c7ef2cf1d976938e4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/6e477cb5a89b2e132efe.json",
+      "bytes": 7842,
+      "sha256": "68e96261f12510b4ac3b7808f22277eccb70d2997a661dd8a5c9892ae5401e73"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/8b1764a88f9da03b73a8.json",
+      "bytes": 7666,
+      "sha256": "55e9a5f035b807274b609842065197603cbe8e66c542c8039c36f3b3e1bf617d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/9328a8ceccbcc7baeec7.json",
+      "bytes": 7627,
+      "sha256": "584144a336121eeeeae9949758ece903407d8cc60e21c0f6b15471a652d3b3fa"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/9c50ab710849672078e9.json",
+      "bytes": 4941,
+      "sha256": "4ab9a4a68ff18c1b21eaecceabb52201fd660f927e535c332a6eff55f787de53"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/a25a96b128d98693bbf8.json",
+      "bytes": 7763,
+      "sha256": "169b2392f30a52d9bc00df7995cfb5f642762b21828a36dfcc1be71b136b6744"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/ac8c25704a05e7e0eb1f.json",
+      "bytes": 7672,
+      "sha256": "ca2fc8b7e3f2818e9284052b125e4d62ee09b52f38ef59826032df3579b21d4c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/b5ce27aba787a6369878.json",
+      "bytes": 7617,
+      "sha256": "e6cd71aaf0619eecc14e228260fd266fcfc1fbb586db7497444b48e58d94f1ab"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/bf8d3634e201ad676ce4.json",
+      "bytes": 7302,
+      "sha256": "bc1808a5601772a07d8806551e1024198f63b874f8ad3b7d0847dce57a55face"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/c0f248020e13292563ed.json",
+      "bytes": 7773,
+      "sha256": "01505628968e5acca4d4a7f5870caf10998f004dffda39d8308b3eb022054632"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/dcb09c17216fd95792dc.json",
+      "bytes": 4664,
+      "sha256": "37eeef8f300950662d74e9f161963fbb36ab372fc19872ab8b3ea1013a836d40"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/df9e59327e0863346856.json",
+      "bytes": 7629,
+      "sha256": "1d2915e32f1eeebb92de1114b44c934a6ebd01cf88d70e1f2d6487c7ff98650a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/e2f3e01652ae03b70483.json",
+      "bytes": 7770,
+      "sha256": "75ac73553920556e9e5ec52727d83c85d1ec1b764791ed18edee39025fc60bd0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/ee61ac2ba12cb7552b11.json",
+      "bytes": 7671,
+      "sha256": "015b2325bf226cab5b1fb166aee93fea89f3fdaaaffcf82ac90df7ee494c9180"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/artifacts/f29c1684978a912095fa.json",
+      "bytes": 4941,
+      "sha256": "af961df210b6b790ff57df48a32a078bc102cf7e352a379d442b8e0aa3099b65"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/05ec291a1948bd744bad.json",
+      "bytes": 774,
+      "sha256": "3c90a0d8e741a2c385f34bae217f4a4ad523345bc05981b2984b24e1e117c4f3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/167ec5b3fc0094e50523.json",
+      "bytes": 774,
+      "sha256": "c5d77cb394c189d6bfb05c9d17807b26165cc34ffb25e1f0951f9578b4f3d243"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/244d5331674663f5862e.json",
+      "bytes": 774,
+      "sha256": "34dcebccda0cb1ba932a793ba494f5b941cd41e77224b2366729bce61578ab90"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/2625a97d3043ee91bb35.json",
+      "bytes": 774,
+      "sha256": "a876f731b34364b2c4f44cc364c40be1a75ff17236f6d93ffa4deb7e8c37771c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/27571007e0df095b9c5e.json",
+      "bytes": 774,
+      "sha256": "fbd5365a0a92f81324cddacf5f4bfe7d0fcbd4baf3ad5958afb2f71afc05b62f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/2e0c0d7d5332fc57f2e2.json",
+      "bytes": 774,
+      "sha256": "3b91820cdacde3f29bddf591a9058b099dcf1b6883a1dd5585811828a3dd6ace"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/4725bfbdfaf254595f45.json",
+      "bytes": 774,
+      "sha256": "7fb1a73519b1c2ef6f9f7d6cfe85f6e0139597053187ee9474b4ac3b77da055a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/50403403fbb3224cae60.json",
+      "bytes": 774,
+      "sha256": "531b025b1113b622bb4eb36f2a756fb2a83e9473a18a0432d92c5bae1617870d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/54c48ac1d8cba5d07f57.json",
+      "bytes": 774,
+      "sha256": "5ba3306f153e910bf1f6024868f21416367431e4164e4243ae7e7729b00c85f8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/680f78a65b70302c4817.json",
+      "bytes": 774,
+      "sha256": "6a9de0a22913da020e7a9ebcc179e50ea07bfe25eae6b4069bdc98548e13cd8c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/69119f3d2d0ba7bb37bd.json",
+      "bytes": 774,
+      "sha256": "f3eefe957330ce66df4b6d23fa48996758895a5e98d88ff77ae0c6f2874ff767"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/6e477cb5a89b2e132efe.json",
+      "bytes": 774,
+      "sha256": "456b88c8dad10e57771741bb905e5c80b5c2cde1f677c17f29a5153e97cd67c4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/8b1764a88f9da03b73a8.json",
+      "bytes": 774,
+      "sha256": "cd2d5ec09d649ba9dac9ee174f36198a8141fb7af476dac346de8142456cb91f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/9328a8ceccbcc7baeec7.json",
+      "bytes": 774,
+      "sha256": "4cba64f3d121d990686319dd96358de5a6f3f3045bf11437652a91e3c2cdba78"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/9c50ab710849672078e9.json",
+      "bytes": 774,
+      "sha256": "dd741b413107b7e26f36f8c2d941064d18e9439f0e63b1c218d4047346a5b56e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/a25a96b128d98693bbf8.json",
+      "bytes": 774,
+      "sha256": "0ba0666557914a8fdad8456a4469598521e1073f0d762cce408122fb1c01e32f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/ac8c25704a05e7e0eb1f.json",
+      "bytes": 774,
+      "sha256": "be6fff309addef3f3e29c4a0e9f8b99dc9e952a03c251ce9a6758b01319c8dd3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/b5ce27aba787a6369878.json",
+      "bytes": 774,
+      "sha256": "7e585e868a68d79cab5ad01856bcbbb9ce57e922bcc77ba41f40424f8ef9c423"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/bf8d3634e201ad676ce4.json",
+      "bytes": 774,
+      "sha256": "53f954e1bae9663e66c4e2a2814cd9df444b9c55cd2c053c7ce2801ca28e7c7f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/c0f248020e13292563ed.json",
+      "bytes": 774,
+      "sha256": "43d89eb878fae4b6f4d32424bee31e4133708a5f96f1a69473122f3b73ef254e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/dcb09c17216fd95792dc.json",
+      "bytes": 774,
+      "sha256": "e95a45553f33151f59bdbef93be5e125d9bf5f9f5f8411fe631e6f1c9ec9e762"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/df9e59327e0863346856.json",
+      "bytes": 774,
+      "sha256": "0371d45ebb43802b73ed625e3e37d5060d45394b802429090ce669b430786eff"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/e2f3e01652ae03b70483.json",
+      "bytes": 774,
+      "sha256": "d1a2a5857fccac36c821a0aebf5f32e48be40e8fc08fbeafa8faf241868cdc3f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/ee61ac2ba12cb7552b11.json",
+      "bytes": 774,
+      "sha256": "30a152935f23132c3c59330b85fced1c0d5f95f8178e0d78a9c9193a40ebbcd2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs/f29c1684978a912095fa.json",
+      "bytes": 774,
+      "sha256": "f67bab3ade88d0716ddabf8aaf4b2e4221c9f57219d7a9b026b0fcf508262330"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard04.jsonl/jobs.jsonl",
+      "bytes": 16800,
+      "sha256": "c124d3f1086b75a14de8cfb3655a3d7b7ce5b186ef725f3dc8da57dbd1ff34b6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/031b0c3e99e266fcc90d.json",
+      "bytes": 7778,
+      "sha256": "4ccb62f6cdde008f17eeff5b29fb1462af5b2479e28b7b7583ec0f5f3053031f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/076981dc7234fd1b5fb3.json",
+      "bytes": 7446,
+      "sha256": "9bf566405c89ff270a63611b071dadae7fbb775449bd214382d50d506ad66386"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/13d82cc583ffbded3b66.json",
+      "bytes": 7839,
+      "sha256": "e63184e58eccb4f8e102a377cfa91945e4d55c1b81c3021bab101fc39f00b302"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/14bbbfc36b372f7ada64.json",
+      "bytes": 7622,
+      "sha256": "9587245d5fab7302b22c0aafa5da41a1554f28c6aa042c3c76d28dedd4d62c76"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/1ae6a4ae1a41c1fe38a6.json",
+      "bytes": 7792,
+      "sha256": "5463f68c5246957238b37c60e12a79494d40b0ef43667938f703f8f6ab7c043d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/1b8477f4969952a12598.json",
+      "bytes": 7621,
+      "sha256": "76b4543333dd410641ba1e20717ee4d5b45bfe83d5ab99b6bd1dff42dfd77217"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/23c4296b75bcc053d1ec.json",
+      "bytes": 3973,
+      "sha256": "8f48bef714b07544bf50000b1aa697fbb44cdd075305ef1aea42a13cb36c951e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/2967c7aba368bcadc9aa.json",
+      "bytes": 7827,
+      "sha256": "f78d2bb610907e868ecf49d96eee750b8eee8ea0786e8d33bbfbc97bf7c1429c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/34cd168b751b591fbdd3.json",
+      "bytes": 7834,
+      "sha256": "50d37569f55b9edc6ed50cb3fb73502b6f876ad5379105d22af67680a8333739"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/38c909c44c9527e46b64.json",
+      "bytes": 4352,
+      "sha256": "c04fac51019ad5b51b53afe919d352fb3db888ced79f2208f0bbeebdaa6a6bff"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/5788610295b1a301651d.json",
+      "bytes": 7624,
+      "sha256": "21edbdedcda13fd2327321c5886bb0812bb34252c9a8c608cba41daa391fbe70"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/6874edad8905a71199c2.json",
+      "bytes": 7611,
+      "sha256": "bb384fe33f2667aab0c8d3b920309ab4fc74b7035ae4cd6d1d8997f64b9917e1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/8b654a5f997ba48a6673.json",
+      "bytes": 4040,
+      "sha256": "ad8e153755cfed85dd78cd539f896c1864d9b638106a0c21fadb5f6659a7c2e4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/8d680fc67f220e38eb56.json",
+      "bytes": 7455,
+      "sha256": "d9980bc944cc94afabadcb2a55fae2e260a94fefb339f45b703e1c29547a2cac"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/9d2c572c821eeb6c2276.json",
+      "bytes": 7626,
+      "sha256": "57753eb5b0430a2383a83919f351d7049f6426aac619f1c0e72693c51b0309ee"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/9d38381db371e3d27431.json",
+      "bytes": 7789,
+      "sha256": "ea7185c5cf34a5799e52982efbb19e1ecfc62dcfcbce20a862bb7920625c9357"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/a4b92e4f5f2c60f41093.json",
+      "bytes": 6991,
+      "sha256": "d61b981bdd397d10a72aeb1d9f5e2fd3ee711f5028457c9ec869423eaa731d5f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/a9aab48d91568fd9bf4a.json",
+      "bytes": 8685,
+      "sha256": "8b6653fa7686ea1d54a0f7a68ff0dafe166a8b50b7d2383b2d7a2de4aeeb876d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/b028c45cb2ea32025e7f.json",
+      "bytes": 7855,
+      "sha256": "907ce54eb5288687c96951fbdf6af804b1ee60609588927c72cdcf4b021e52f6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/b7918da426a520c63dc3.json",
+      "bytes": 6709,
+      "sha256": "f8473693d60bfd312c8b21a11a2f961e4781589c834fa34af7d748df46e0ce5a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/c589f46541a8ad7be328.json",
+      "bytes": 7827,
+      "sha256": "293c8c105369132b5c8947105c554eba070fb9e6394f36ec0e09af52932db1ed"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/cdb9629df2ca71e208e2.json",
+      "bytes": 7787,
+      "sha256": "430383cc31ff4b091640b63c7b87e5313e8a0dd1906f9f557f886c3e9a0dd6da"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/df969dfd547a440d9f74.json",
+      "bytes": 5539,
+      "sha256": "b795ef81dd9c7e74e50ff9377c30666c5b4a9db48c9316e483649e092cf88817"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/e095543ae901c5ffd847.json",
+      "bytes": 7846,
+      "sha256": "ab0d76f63625b126d7e0288eea9819c02d4a5b35959ff791e6612d2a8baf1d52"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/artifacts/fb40fbc1707f302011cf.json",
+      "bytes": 7464,
+      "sha256": "ea5424aa93fe63c0a7ca7a42dd2030e4826448ed3ad3c1b51a2cc10b97ebdaab"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/031b0c3e99e266fcc90d.json",
+      "bytes": 774,
+      "sha256": "f0ce9eb4133e9ec06ee0e1dcce34d5fdc42d8d835c9ad67cd7ce99d57a461cb0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/076981dc7234fd1b5fb3.json",
+      "bytes": 774,
+      "sha256": "db9fa3d1fb995e0e3760be9f4d021844c80be0137ce56577764715a60d9099af"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/13d82cc583ffbded3b66.json",
+      "bytes": 774,
+      "sha256": "3bfb150b43148acb3ff04e6b3ebaa4c3e1dd022865497d93638aac4a368745aa"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/14bbbfc36b372f7ada64.json",
+      "bytes": 774,
+      "sha256": "a16aefadfbe0f3487d75c05c77afe7d2d86ad5d14b53454028624c67dc8485e3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/1ae6a4ae1a41c1fe38a6.json",
+      "bytes": 774,
+      "sha256": "10b439edb3456721f09ead7bd60e002cb12feb004552275464c80edffaaa783a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/1b8477f4969952a12598.json",
+      "bytes": 774,
+      "sha256": "ed30b0c6dedb5b00e5fe6191001ebe600e9b9a45cc5433ba4743efa07fc7250a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/23c4296b75bcc053d1ec.json",
+      "bytes": 774,
+      "sha256": "a120900dc911842e9e51a0dd35950fda542204a7b37bd628816b2ea84b7699bb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/2967c7aba368bcadc9aa.json",
+      "bytes": 774,
+      "sha256": "94048e1aa695a6a2702ec46a521dc3e105956ad4ac5747fd3241b7cde6e02437"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/34cd168b751b591fbdd3.json",
+      "bytes": 774,
+      "sha256": "5d1c433f04505bcf167ec8f6546487c5719144c97ee614e12723c135e0feb772"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/38c909c44c9527e46b64.json",
+      "bytes": 774,
+      "sha256": "5e29107a930427800dac1d76e45144c85b522910828999b4fee25e8370bd7220"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/5788610295b1a301651d.json",
+      "bytes": 774,
+      "sha256": "255ab5d0cd4db217a3e15ddef0cb01e4e693baf808e01eb4eae8643cb43fa6b0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/6874edad8905a71199c2.json",
+      "bytes": 774,
+      "sha256": "de800b7b7357ecff0567d9eb713d0f1e8f36910f5e53d154cf86ca1f7a4ae609"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/8b654a5f997ba48a6673.json",
+      "bytes": 774,
+      "sha256": "2b116f20bae338af1734afdd601e4245e87637fb70aa40659c0f0ba08fc546c1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/8d680fc67f220e38eb56.json",
+      "bytes": 774,
+      "sha256": "b7fb33e938c3bd3fe8299a0fb7b8db7523a31c5d511803752e9bd586726eaccb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/9d2c572c821eeb6c2276.json",
+      "bytes": 774,
+      "sha256": "1ae8f139874e96d6b68025b9112f1e7059fb7cda26ba35141369e74b82888908"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/9d38381db371e3d27431.json",
+      "bytes": 774,
+      "sha256": "f1d77a1a98357f3d2a9661238b652e595293f9976d3d7553399c0313578ecb23"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/a4b92e4f5f2c60f41093.json",
+      "bytes": 774,
+      "sha256": "0ed46b00032cd2dc3a8f27e58353df1e7681eb168c2323f98ba5233e7ea7d2b4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/a9aab48d91568fd9bf4a.json",
+      "bytes": 774,
+      "sha256": "03b76ca8efe8ba0df3d4f2bae73b8248d36cbe2a6d85426b9f81c1704a21749a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/b028c45cb2ea32025e7f.json",
+      "bytes": 774,
+      "sha256": "b810e33982e3ed8436cc39494e04fbc7dab3d6eef9a9ef28442068590da95473"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/b7918da426a520c63dc3.json",
+      "bytes": 774,
+      "sha256": "61a8f36aaf421cef3a835e52f0ef328a37ffc4d94a830aae0b361cd40233bca1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/c589f46541a8ad7be328.json",
+      "bytes": 774,
+      "sha256": "c2ebc0dfa1b158d37bed5055c5aa67ed69ecbc121ff52f1c10257e3570a75008"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/cdb9629df2ca71e208e2.json",
+      "bytes": 774,
+      "sha256": "2d858100d4380307c299672fd82d48ac4c77d1652c0c3bbaf26b2356e976bfb5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/df969dfd547a440d9f74.json",
+      "bytes": 774,
+      "sha256": "6850eb9f02a00046d48381e0f2f9241b67ffa3c7bd76a816f7542bf6a19bc56e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/e095543ae901c5ffd847.json",
+      "bytes": 774,
+      "sha256": "98ab1d9d35abf8b0f8fa5835d1e5bd4e1c99d3d1dd9b09263556b5220946e1d0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs/fb40fbc1707f302011cf.json",
+      "bytes": 774,
+      "sha256": "53da718eb098144baa4214ff05a66797adb95a5d8843e0c2831e911a1f436cfe"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/ledger-cell0-shard05.jsonl/jobs.jsonl",
+      "bytes": 16800,
+      "sha256": "0e6d480e7652a87c2522433aa159be8c10740d7d2bb8540ee477b6118eba7d22"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/039534aad33348908ace.json",
+      "bytes": 6192,
+      "sha256": "f2d277972361741c1dbab4f83b192c33da1af91d3c798e71d22da44be0b3ff86"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/0f6b79722ec5f4e817f3.json",
+      "bytes": 5565,
+      "sha256": "d669b8dbb939843bad2fac9fb102f1739e32d9cc21777121c1f82bf03b0b3d69"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/2f12ea1de20252319241.json",
+      "bytes": 5475,
+      "sha256": "680249b6e7d0c64f056788062cf5609fb9d8ddbba85814a034d8a9f800a21672"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/32b8c8a2d12e314eb252.json",
+      "bytes": 5450,
+      "sha256": "1f4652c11f025ff7db5d4cd063b73eb80a8fab5728412e76dc7923b9680d7e4e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/3a107a034bc74eec9ae8.json",
+      "bytes": 5659,
+      "sha256": "230642f346683e19a0145d731bc82d6fd1dd201feae45027beaee5c272b1e749"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/3cd5d88cb4dda0201600.json",
+      "bytes": 6105,
+      "sha256": "f9040eb999e367e66df20c14435a04f9b2f33db278323c34e8b2ea7096111268"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/4894e626c8d6aaa23081.json",
+      "bytes": 5636,
+      "sha256": "db3ab8967dc85f31f64f7d97c40596c9dc9d2e318e8388bf666bd40e5f2060d1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/4bbc75bc904fb51105a2.json",
+      "bytes": 6168,
+      "sha256": "26b03d09224b4cc8b8158a79a3c005bf8a2ac63194929b4c75855fb6cf3a1719"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/6c5096ba3b75827f77f4.json",
+      "bytes": 5832,
+      "sha256": "b71e0ddf2809f40671f385e444a80903bb1a419a96ba47e0934408479e746700"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/709265cdaa6146fca86d.json",
+      "bytes": 5013,
+      "sha256": "38797584ac29b6e0e4043412a5319deb9c5c82000c8739a9341ced34c3b7bfd8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/84c1bde615a82c39a7b8.json",
+      "bytes": 6242,
+      "sha256": "eac6bd120d3b61fbaa1f5227ffcd604227b96d2adb9969ad86eb84ce82eb7704"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/84f153d77189a43bfd0c.json",
+      "bytes": 5342,
+      "sha256": "31255c9ddd19a5c88dd2b9a3d76a5999b3dcefeaf38c664bfa5923d1d4a7480f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/8ae98aa92cb542b42339.json",
+      "bytes": 5740,
+      "sha256": "fff09bf6c42ac82a3dad868644af78fee603f9f5fa9554f3931c90c1aad84808"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/8f7f93cbc897898372af.json",
+      "bytes": 5356,
+      "sha256": "b596fb4674575fd19c12d37b3515349cd5dfe0e048949eda274a6b6689807d1c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/96918afdffde44e9ae2e.json",
+      "bytes": 5825,
+      "sha256": "f031cb33e6fe93c1f2dd19a0e9db6ca17cf5d0a18e64c5ecbf40866e6a716847"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/a6ec41172231d05b82ab.json",
+      "bytes": 5561,
+      "sha256": "3ce6ce9d25676c2f3055306e4971db27d8c0033b1203db956d37a137fc996e83"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/a8573e70dc8908f66da9.json",
+      "bytes": 4750,
+      "sha256": "4410266e83d60da6dbc942ac1b7b12af21bc7de43a4181f0fb5480f17cad26e7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/afbd10424ed71c647cad.json",
+      "bytes": 6402,
+      "sha256": "c4f5feada92e1018fd7dc8b19a0cf9a21722edac5bde8f94e43cd99775359b46"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/b4da4082203a5dca14ff.json",
+      "bytes": 4556,
+      "sha256": "53680c4837e6b60f252921c7a87dd29660fa5012010fa41146761d0a7c16ec14"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/db2919f97dc4892894e5.json",
+      "bytes": 5010,
+      "sha256": "688f9c96147744251302592dabc6b52a9d7f4fbec7e1c9029556a7cdac4576b8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/e039e2d83ec0e21b9c2a.json",
+      "bytes": 5672,
+      "sha256": "c7b871ae788a60ae697872f88259e0b9ea5b0e2decceb8feb7536b3c63d5edd0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/e9f4c0c624b4f27bc537.json",
+      "bytes": 5209,
+      "sha256": "f6fdc03ea28be14416a64f41c6c237c4909b574f10c5c4362f45891a2ecded22"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/f31a7732a001f848e8a3.json",
+      "bytes": 5445,
+      "sha256": "a2ec889538fee2c544cf828602f215c44720a2d934b6f5abd3ab39740592574c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/f589990cbc7f03141271.json",
+      "bytes": 6096,
+      "sha256": "4726b49412a4c27263b9e2613304c0ffe2de5d67b44f6882f3b1db7fbcedb1fa"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/artifacts/fd457ef9a56628e34246.json",
+      "bytes": 4849,
+      "sha256": "e1aa13b4c899585a90df2cab5349740a3aeae2728c693a5aecd9ff15bf9c1023"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/039534aad33348908ace.json",
+      "bytes": 756,
+      "sha256": "6b40fdf393e5cfedc075369980a1f88c0adb8f624bf0b804c77daa8d134a8d99"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/0f6b79722ec5f4e817f3.json",
+      "bytes": 756,
+      "sha256": "4c541ade318b6a0369d8cd6d775b9c50f82c57b0c580baa7f70f13dc168a0042"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/2f12ea1de20252319241.json",
+      "bytes": 756,
+      "sha256": "64c0157d96ff2358304aedde9525f7f770bd2e8dee503cf63fd2ca0ad9cfa6f9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/32b8c8a2d12e314eb252.json",
+      "bytes": 756,
+      "sha256": "cd2fac168631d2a53d7641c61acaaddbc7210f423c115b9922e513d64be0abbd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/3a107a034bc74eec9ae8.json",
+      "bytes": 756,
+      "sha256": "cec371b5aefeaf03b36910220ebf89edb5cdfb5d0aa12361c857c47df87e3c59"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/3cd5d88cb4dda0201600.json",
+      "bytes": 756,
+      "sha256": "a7c8117636b3a7c4b27c2605cd9c96f5cd618563d5eb0c1f32cb3fd575f7bdb9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/4894e626c8d6aaa23081.json",
+      "bytes": 756,
+      "sha256": "930bde5dc0a51a2b73e90c1a95ba73761c2cf31a3df4306a696729fca99e1060"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/4bbc75bc904fb51105a2.json",
+      "bytes": 756,
+      "sha256": "5d661673f7ccc54b1fdd6bc5f481b7eeb6a35cf8c4cbeb1150c15060aca23523"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/6c5096ba3b75827f77f4.json",
+      "bytes": 756,
+      "sha256": "3f2e4b1ee948731e50dfc2ffe3ead3b71b4a7eeda3e103370a8cad68fa5285f1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/709265cdaa6146fca86d.json",
+      "bytes": 756,
+      "sha256": "a5d16ff67fc4c98bd8ad57efe2d1c625f1d3fb671233f44e0cb9d0494ae92fd6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/84c1bde615a82c39a7b8.json",
+      "bytes": 756,
+      "sha256": "6cd84b1fb90e3f8caede9c7e7f939140e5154d841416a840b0ff37cfeb83c92a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/84f153d77189a43bfd0c.json",
+      "bytes": 756,
+      "sha256": "87c62f09fed740d3c103f65944a4e5e3d224d1688d3b1d2261d7966430655312"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/8ae98aa92cb542b42339.json",
+      "bytes": 756,
+      "sha256": "ebf2feac05bb9cf55aa8d9e3078253daf0b9a93f4e2ed03755ab0bf08658d9fc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/8f7f93cbc897898372af.json",
+      "bytes": 756,
+      "sha256": "4a78f4926ba6f957f51d0266e96ff9da4892df4303a215529a5ba9ea6ea910e4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/96918afdffde44e9ae2e.json",
+      "bytes": 756,
+      "sha256": "5c40f4381434d49e8e938ff8814c50138675c61cc831095e66ed376553d18efd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/a6ec41172231d05b82ab.json",
+      "bytes": 756,
+      "sha256": "6f8d53a7910a4eea1530ca17f2b0d3fbbeb13731d2323ab6ecdb0270435e97eb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/a8573e70dc8908f66da9.json",
+      "bytes": 756,
+      "sha256": "52a7094a68405bf0d563b560f82e97a4cc662bad1ba7fc81841485640418517f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/afbd10424ed71c647cad.json",
+      "bytes": 756,
+      "sha256": "bbc0976744432bee8e042dad021dc3aa75dc0922c9ad6c652c20c11cbce28a26"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/b4da4082203a5dca14ff.json",
+      "bytes": 756,
+      "sha256": "20f2a77933dc989d6c83d4a43f4031219ed4262c0a1e6105551e755574ae6d97"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/db2919f97dc4892894e5.json",
+      "bytes": 756,
+      "sha256": "6f054f0d0fc41a3152f0733c4a2c9035651e34c5187477d2dbc6a4b7bc186094"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/e039e2d83ec0e21b9c2a.json",
+      "bytes": 756,
+      "sha256": "1d78f0861e3a0d331c07167409869419b446468bc7e4472ff4997f00ea6b0b2f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/e9f4c0c624b4f27bc537.json",
+      "bytes": 756,
+      "sha256": "19f5d53dba3eeb053b6cf0329b8aedcdf8df023380c7f6f9d181b1edb2f49cde"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/f31a7732a001f848e8a3.json",
+      "bytes": 756,
+      "sha256": "a5d7bb44149bdad2d71c6c36c1cfeba244967d72782491e14a09329e172ba315"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/f589990cbc7f03141271.json",
+      "bytes": 756,
+      "sha256": "e18d77aa5e93c75fbaf2670247d5ad1eec7ba2fa3f725bb80930ab778afae541"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs/fd457ef9a56628e34246.json",
+      "bytes": 756,
+      "sha256": "7cc0886b0feaa264e601be1992c91ad295724c2c83db81946b666bf64f47d5bc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard00.jsonl/jobs.jsonl",
+      "bytes": 16350,
+      "sha256": "baa4cba70b875c32f9c01ca8449de82ef598d2da02c707c28d5b318f6efaba73"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/091b4eb9acc0677907fa.json",
+      "bytes": 4577,
+      "sha256": "8de5fe2dce61bd175ad243a3dfe6ea4a8d4438265304003dc43e224f9124a272"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/21d638aab30753351764.json",
+      "bytes": 5976,
+      "sha256": "9cb3d08ff45a5d73edaf72fe7f337d82f05721ce8af3fa44832b7bf1260868b9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/317c846d4144ea2caceb.json",
+      "bytes": 5823,
+      "sha256": "a553402cbc3d081df8d9bf012aa5b89c75b24f5c641b89b4fab0f0ecd203b3a9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/3b02ee19ccea4a07e4c5.json",
+      "bytes": 4356,
+      "sha256": "05c43fc1076a0d94a4eb5c1277c04fd8838221dfdaff0940893681a227a0abec"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/4c56876e2341beefc1e4.json",
+      "bytes": 5736,
+      "sha256": "8528c61c58c68298f428e753a5dc2ec7b19d6006429b64f2ebc097b2ee08adb9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/50291c4d1cfc6eb4f523.json",
+      "bytes": 5878,
+      "sha256": "3d86141f5e28edb85bfe61b8f38c0eac7f922027e1edd65b03912508829460eb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/5587f59de806bde66138.json",
+      "bytes": 6118,
+      "sha256": "f2fd145f41f6a43ea6f32058b5f6d3d8f5481aec4949b195616b4ac4ded4363f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/560eb4636c550759ac81.json",
+      "bytes": 6713,
+      "sha256": "0316edd4b00fe54fe831b8772035fabba932eadb4d4a3ae69a920d405ff26a26"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/5f567020a7739711be2f.json",
+      "bytes": 6440,
+      "sha256": "e4f9dae0f21c20c983500f22326667d375e365a38efd7a81e71917ddf8fbbbd6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/71882abe0dae5b6a5be1.json",
+      "bytes": 5749,
+      "sha256": "bb1eae6725c49259b7669845d476e17b80691fcad44ffb81a82792d661a2f15d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/767611424813fbc4e86a.json",
+      "bytes": 5681,
+      "sha256": "709ca1f25440b5b4b7fb2fb3318f0846252ebc1c69fe8ffc5ac76ca12dd87ccc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/7a751da86ac9f47e1298.json",
+      "bytes": 6627,
+      "sha256": "acaf2a931ebce2588817795f8dfd192fc1ffa62828d316d603142e8e982ace7c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/866c0e20ae28cd3b843f.json",
+      "bytes": 6683,
+      "sha256": "0ca517b74764d6481f87d090a4dec7e07005f126bbdb3616c70f845143649b79"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/8b825027d3061f8b75ba.json",
+      "bytes": 4635,
+      "sha256": "7231e2a3de87621731e0e9e64f170e864e88b85214a46d42deb93a977653dede"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/8b9281dbba89d29552dc.json",
+      "bytes": 6235,
+      "sha256": "1c02d971ff05f00e7f2a80186047bed9f9712b81b3579a270200270f17d0b8b3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/8e6b4be3958289feb8b6.json",
+      "bytes": 4265,
+      "sha256": "a436ed602fbec9d4369caaaeba6697e7c9853901b3caba5442ff7934abd4d6e2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/8ef5c7e7fdfe7de19ee1.json",
+      "bytes": 5116,
+      "sha256": "2d8e109f8da83c27e880a70074cd9156fcfd2c48c3c2ad66288627315f7d75fc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/8f2c90b75d99d69f994c.json",
+      "bytes": 5153,
+      "sha256": "27dbf429b51b609281de715b241dff357f048109554419581668e75528300518"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/901a6bfd7d9b6994bbc2.json",
+      "bytes": 6023,
+      "sha256": "3f6184f9653230c8fd035d0ceabec235033ccb476fa199af4e560c23e64260a4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/951f8cac3371160612f3.json",
+      "bytes": 5718,
+      "sha256": "15c30db3b26e2f7deb73f117c1eea95828ac2649df8c8ab8e8d03d9a2bc10aac"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/a2621b1e2e8bd1a77352.json",
+      "bytes": 4985,
+      "sha256": "555999688094c3cb0793fed3afc3b81db748dd16a0d02134ac1964a27c42c1d0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/b87f206adf8e3955763b.json",
+      "bytes": 5865,
+      "sha256": "f6321928f2d0f670dae1efdeffc68cfbc5e63e85903bdf501a8dae03f1bb946f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/cdb694893b53bdd54b03.json",
+      "bytes": 6676,
+      "sha256": "b7cab43d158110c68208fd138f60b1976f89f76d4be4ed3aac35349d83718078"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/f32112e376cea995cb4e.json",
+      "bytes": 5958,
+      "sha256": "3cf07a32bad6954e042f94fff8863225a7c857c705f8df32110bee571bc33338"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/artifacts/f9a1b895d67b47062fae.json",
+      "bytes": 5480,
+      "sha256": "5f1ed2244817485f89b0bccb9ea4f91139ad4f1298ebb69be3e7ddcb0304ab6c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/091b4eb9acc0677907fa.json",
+      "bytes": 756,
+      "sha256": "0931ce6ad569fa00336357d2baeeec1db92b9026af459d5f105de6d3079a38f8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/21d638aab30753351764.json",
+      "bytes": 756,
+      "sha256": "bb409856b168addb5e2d3153be9897eb76e600d202486059bf858ff74482fd46"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/317c846d4144ea2caceb.json",
+      "bytes": 756,
+      "sha256": "36c6d2d7dce19c0b95021c9e182890c0c008d0b961300d275cbcac5143c42175"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/3b02ee19ccea4a07e4c5.json",
+      "bytes": 756,
+      "sha256": "c1b511c9bef9552e21b4fd4323ca575c89d41d196ed873571ff4cfc7b25e900a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/4c56876e2341beefc1e4.json",
+      "bytes": 756,
+      "sha256": "cbe2deb0031674f74bb2b000275ca609ad9b9584f453c1c1c99f90fc1213cbcc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/50291c4d1cfc6eb4f523.json",
+      "bytes": 756,
+      "sha256": "262d9aab50e012f7b28ded3cd5633b5a26fad4483e23adfa33d1011a426d320c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/5587f59de806bde66138.json",
+      "bytes": 756,
+      "sha256": "5cd2ab2c857281d7d3a32c2d7424e0cc5cd60617f212d2a3e41e359929e878d6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/560eb4636c550759ac81.json",
+      "bytes": 756,
+      "sha256": "11515bcb2bdb99fdfe0fd31bea14d6fe42265faeef2328ea80d027aee80fbfe4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/5f567020a7739711be2f.json",
+      "bytes": 756,
+      "sha256": "9be1d1962275d6be04b20e640c13fad46352832150216ef2bb0956c7cb53e268"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/71882abe0dae5b6a5be1.json",
+      "bytes": 756,
+      "sha256": "da8786dc00321632440d20992aa1c0c91222d40b63f94a99466d7860aa1fb1b2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/767611424813fbc4e86a.json",
+      "bytes": 756,
+      "sha256": "971abb3e3c85cd8702e9540035003bd86570a15db1115e4a03b42e737d99abfc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/7a751da86ac9f47e1298.json",
+      "bytes": 756,
+      "sha256": "fd48a7db1aa3df84a2ac7c50cafa55812b17e1168dfd499651917a01d7348076"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/866c0e20ae28cd3b843f.json",
+      "bytes": 756,
+      "sha256": "41c9b08a489a35edb15aa4bfe6b15e47bd412ad4e74da960315f610e23edb980"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/8b825027d3061f8b75ba.json",
+      "bytes": 756,
+      "sha256": "c4f1791d0237acf91e379db66514f83d15d19c74eba29f16ba681a3baa66729e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/8b9281dbba89d29552dc.json",
+      "bytes": 756,
+      "sha256": "563c03dbc6334a7bc234fa562f6ea285ab43642fa4ec0fcfc385a1075df7090e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/8e6b4be3958289feb8b6.json",
+      "bytes": 756,
+      "sha256": "6613ad2433fdae3558ed7167f52f003deae41be46bc4baf603b10adedffc360a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/8ef5c7e7fdfe7de19ee1.json",
+      "bytes": 756,
+      "sha256": "cae0ce8a0103e9317e11839b1a823269849138e2ac132e94548bd49b4136dd5e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/8f2c90b75d99d69f994c.json",
+      "bytes": 756,
+      "sha256": "988e5615de910637f3100df90dadd329642cd0796df0806abfd8126e76d6e41d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/901a6bfd7d9b6994bbc2.json",
+      "bytes": 756,
+      "sha256": "61becec04bb84e0beaa79b0dd55445fcaf138347a42f572b88e1806d036562e3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/951f8cac3371160612f3.json",
+      "bytes": 756,
+      "sha256": "c66818e80c2b14d3835f8b7b585fdc4a4f81d096c54658eba861a53f35013030"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/a2621b1e2e8bd1a77352.json",
+      "bytes": 756,
+      "sha256": "6a813810e318bcc34b8c9b9c144c30a462f5172ed424d6914b55bc2599b27bf7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/b87f206adf8e3955763b.json",
+      "bytes": 756,
+      "sha256": "a920afe4507636dd9b6dcb334941ed4972eb15796cc9a59a1a5eebe324920b9b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/cdb694893b53bdd54b03.json",
+      "bytes": 756,
+      "sha256": "462c29cfb447717e84953bcbf5a7445a3bd6a9f6978e2d8da01b2a507708263f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/f32112e376cea995cb4e.json",
+      "bytes": 756,
+      "sha256": "bd97fb8ebd636cfc300a5630934273f5bba174c504d4bb81afc2ab2860dda47c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs/f9a1b895d67b47062fae.json",
+      "bytes": 756,
+      "sha256": "d51dfc1808b6a588d0f07da808417909157b52c4c9dd24ac06cf32e6d34e066f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard01.jsonl/jobs.jsonl",
+      "bytes": 16350,
+      "sha256": "c09d20040cb620cd2ee2a59b4c825948b82f6a7fb0408056c5fa9ca6f897330c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/027a67cb243613cd2b06.json",
+      "bytes": 5503,
+      "sha256": "ef9c34be56e67109e6482bc9df9bc2ef272baaa7580d38cd2d3c40988e83e4d0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/0d3177d26eb7b1521f77.json",
+      "bytes": 5770,
+      "sha256": "f97274fdd818541a247593dda0b9e66475d854785a25909d7a7d5f9a99a3e9f5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/349c17d517f32b50b3f0.json",
+      "bytes": 6178,
+      "sha256": "4fba077d048f6d614ea12650e2c3bd56cb9358ca9b9e50249b7af252e9748303"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/3572fa564dbc5fe1d5a3.json",
+      "bytes": 6160,
+      "sha256": "34d9f0d51c051828c5ad7faf80b157512d168ac79fdcbf42110c030209a8f218"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/35a785a3dab69b785936.json",
+      "bytes": 5143,
+      "sha256": "0f376ac93a4db8381eaa61858f39fa91f6bf81576c3ff98d39bf4ebf45719006"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/4012a532d7b18e2deb0f.json",
+      "bytes": 6089,
+      "sha256": "f3ba3f47c0bf7f8f859f545433b3974c8b9f58d95836b1455c4fa7fa976bddc4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/4df42af91c73bb105ce3.json",
+      "bytes": 5507,
+      "sha256": "83a2d96d044e3995e513dd9abe430032174b6f322651518f1bc5fae432d489a8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/5e756801b4ea5adca707.json",
+      "bytes": 6505,
+      "sha256": "e5d853b71a35708edbd76bdc0f12b3b62d48c472e915a68cd3992af6dd219288"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/657e72adcd11f1c10c80.json",
+      "bytes": 6530,
+      "sha256": "177d2aea6010c435ed1c1817b94400bbd931069c24a7ede001950dabd9bc270b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/69b127c7d159a0ecca57.json",
+      "bytes": 5292,
+      "sha256": "1197646356603f248f479ec508278698c7ffe873af120d5992bf3f4cbb718af8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/6b928c6473c8b4e8a0b6.json",
+      "bytes": 5875,
+      "sha256": "9af31bae4e11bdfe9cba8888c733f6fff892d19bb6440250cc1190ab1f2337b5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/791611690b50b53fd3eb.json",
+      "bytes": 4509,
+      "sha256": "a92ad3b15516bb75db4a2093cd649560875d698893ad33b440eef8fe650316ad"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/79c4b5f51d3e97671df6.json",
+      "bytes": 4815,
+      "sha256": "82b5d16981f83ee5f7438be201a6e2d96e8f760f152bb859568dc8b18df86034"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/7f05ece2ecb0ecb3c1f0.json",
+      "bytes": 6543,
+      "sha256": "cd248a83d8b00cc78637d24e0898e395716055e4f21428ab31e32eb78a04da95"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/83b6bd84f0251f9d220d.json",
+      "bytes": 5655,
+      "sha256": "4c299c4c03f18d88f78750967a5de304e7008b1786c7c9c48996dd248b786809"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/8644bbfee1f51e5b2cba.json",
+      "bytes": 5292,
+      "sha256": "ebb3aae520123a9206712d157f98f01cc5eae8c0076c4bcabe395f5b07d33eb1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/8b7706c0e7e9db836e1b.json",
+      "bytes": 5337,
+      "sha256": "537b0dbba4143387dd3eaa753a8d385ff03112003dc4b76e77102fba7283efed"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/94e2856ec5767b1ac46e.json",
+      "bytes": 6478,
+      "sha256": "1f82582f4437891d10e1b0c5f31f5599743c72515721bf0125341b09f83846c7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/9c1c492e77dd610e8c6b.json",
+      "bytes": 4577,
+      "sha256": "b333fe1938a2983c06b46dd2a4c8f0d0298aa75edf3f4f4dda990ec1db73a178"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/a37dec46be3455a95d80.json",
+      "bytes": 4466,
+      "sha256": "8aab4eb925329e027ef272a28d45e1d0781a4726775258fb3c2220be2a233a57"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/b64d79c6a66a871833f3.json",
+      "bytes": 5455,
+      "sha256": "87d472e63cfb280a38864f470703fa1cf9705ea3c1cf7a1320f6ea97b3d417d1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/ccae9b8fa0f2ac3b27e7.json",
+      "bytes": 6010,
+      "sha256": "5bab2500fac0d07b9d2b150ed162f5423d125c2647abcc92eb907efbfe53384d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/ce0b5ea14004a9c0f55b.json",
+      "bytes": 6220,
+      "sha256": "611ecc1204d8648372cf5c7d8523f2f866544221d9406a9b6f95e023fb0d46b4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/f0c224a8fbb6347538b4.json",
+      "bytes": 5519,
+      "sha256": "1363743a68502c2ea1919364092829c449d98e0e02db27c07cba66e398f206a4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/artifacts/f75e4dc3f33771c2422e.json",
+      "bytes": 5858,
+      "sha256": "6d7412d8c8ed9b426f664e7fba982ec981c3a8612627d55b61aed93bd05e6e38"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/027a67cb243613cd2b06.json",
+      "bytes": 756,
+      "sha256": "acdb1ceb8f098167f388f9ce85367064dcf68d4cf8dde922f9d3eb9432419cac"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/0d3177d26eb7b1521f77.json",
+      "bytes": 756,
+      "sha256": "df70d40489138aa133a2851f15a93c99aa521c8d1a15b6c6f0d765774c12622e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/349c17d517f32b50b3f0.json",
+      "bytes": 756,
+      "sha256": "dd12a895879262c0ea7d8f30235dbb26f74fb142b00f9c3c0d5345f07785d962"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/3572fa564dbc5fe1d5a3.json",
+      "bytes": 756,
+      "sha256": "cb389ee5ae4a9787ba866a8f290add85a5065d62cc2ebd3f0630cde4a619c557"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/35a785a3dab69b785936.json",
+      "bytes": 756,
+      "sha256": "343b973302a2c3aa2b8cb094cea40d22c9bb7ecd98dd1048a2c5b4d43ad3e83f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/4012a532d7b18e2deb0f.json",
+      "bytes": 756,
+      "sha256": "1adb570a74f884c06c226a1c5ed3619ba900fc6f2faaa1c8c8cfe694d5d072ae"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/4df42af91c73bb105ce3.json",
+      "bytes": 756,
+      "sha256": "5323f1f35d8c25869d96a0ca0a2644a304a45ba43d1e18dea1c809df6f83e2b5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/5e756801b4ea5adca707.json",
+      "bytes": 756,
+      "sha256": "0f531bc92fe6165d7f599d7136017274402aca970ad3364c5c88730145d8654b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/657e72adcd11f1c10c80.json",
+      "bytes": 756,
+      "sha256": "463c71a161e658d7b7abb97e71ccd140a6dd2180a08651251aa1de12cb69154d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/69b127c7d159a0ecca57.json",
+      "bytes": 756,
+      "sha256": "67c0cd421aecfff8b433b1447215de47010209835be3986536211a960f7aa466"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/6b928c6473c8b4e8a0b6.json",
+      "bytes": 756,
+      "sha256": "bfd07ad38d74aeac0efbddf48512eb1e8a4d9f5bc179270f4b3012f3b802b77d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/791611690b50b53fd3eb.json",
+      "bytes": 756,
+      "sha256": "b7cb768b079448c6b5e5e9bb4603d691369f80930acdc57dd526eea2e18effa1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/79c4b5f51d3e97671df6.json",
+      "bytes": 756,
+      "sha256": "16018ba9f626e595410329ee945214f2c4f12f06357435bc7db520243f13bad9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/7f05ece2ecb0ecb3c1f0.json",
+      "bytes": 756,
+      "sha256": "05cd2347050d0b01c7ada8c152384bfccf836f3018854eeddfbf551f8c2a2f6b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/83b6bd84f0251f9d220d.json",
+      "bytes": 756,
+      "sha256": "7a684823807d78abd9d05e69aa5b37fc953e9ac28d6247892ca8f276cd9fb116"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/8644bbfee1f51e5b2cba.json",
+      "bytes": 756,
+      "sha256": "8d3649deb8adc184054065882d23b24d4d74c9ab971990f2b4309df90337c1af"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/8b7706c0e7e9db836e1b.json",
+      "bytes": 756,
+      "sha256": "43d7a213c9fc44b91d7d7994710e5b0b3725975af7028bc0d0e579c4f881489b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/94e2856ec5767b1ac46e.json",
+      "bytes": 756,
+      "sha256": "951ee13ced1c1c672fbb0b9e4f47484a20b304151c2ea4ef3c82ff7d4b1cc3e4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/9c1c492e77dd610e8c6b.json",
+      "bytes": 756,
+      "sha256": "64ec5eb950987d8f6074f4d45981b6fd93623066fd902976e3f1d4972e384ab5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/a37dec46be3455a95d80.json",
+      "bytes": 756,
+      "sha256": "89b8776050541fee3260ec31f8c180a4808892411711347280669658761ba677"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/b64d79c6a66a871833f3.json",
+      "bytes": 756,
+      "sha256": "4e47309dcd4afa003007c34c4897c2c453c61c53af06c1b08cf0f36233ec8376"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/ccae9b8fa0f2ac3b27e7.json",
+      "bytes": 756,
+      "sha256": "64c21506d89d2c3973ad2ab8142464e4f2da55ee5163237c486eb0c009948ee7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/ce0b5ea14004a9c0f55b.json",
+      "bytes": 756,
+      "sha256": "4f740f17a1506fe629a51ebbcc404ef5462dec708408497f01e9e0acabbd15ec"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/f0c224a8fbb6347538b4.json",
+      "bytes": 756,
+      "sha256": "1a1ad633e3ce43566a8d0d71c1be7e19ec52e8c55e64a7bd5fc5ea993e354eea"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs/f75e4dc3f33771c2422e.json",
+      "bytes": 756,
+      "sha256": "d99b27884029a7a390ff223271eb01ac58fa7fba4ac38cc8be9dd3dd6f4330b5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard02.jsonl/jobs.jsonl",
+      "bytes": 16350,
+      "sha256": "e2fe99c6b9e741443edae3ae68823e8d48b73ee19a303c459edec47c383adcbc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/0e2fe8c38a940b4b217c.json",
+      "bytes": 5589,
+      "sha256": "352c1b888f8c0a9212ab9e8a3b2568adeb25b3f4558cc1756dbf6d2c76007287"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/0f48d86dbe6d6b7c8884.json",
+      "bytes": 6244,
+      "sha256": "4fdcb291f28d6b87b9e7936414138f72fcee578d174a333319f53ad2fda12efc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/10cca68b99cf8bc07f2f.json",
+      "bytes": 4558,
+      "sha256": "0622d91f60526924b6718dd450882de347566afe800d62098fe2923200bd5c40"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/1caa7d19336e76fc26df.json",
+      "bytes": 5724,
+      "sha256": "e21e82b9f9645d2477853efcba0ad5617714f7c9e8461f07c6564f9eba74daa8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/25bce7b219c58f391fca.json",
+      "bytes": 6094,
+      "sha256": "6340ce2847fdd13b1b4d2a5c86af118df317df864041ed7ace47e7c3cd9bb4ef"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/2dcf907cfb7179f52a8a.json",
+      "bytes": 5933,
+      "sha256": "3c0485f3caf9972f226e9c23e2d447ab69eb1a3eca7c6f61a1230bf990b9367e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/3a83e996e8461d45b427.json",
+      "bytes": 4194,
+      "sha256": "3efc3961c1bd5a88a038cd323f0f0aaf9ebab8c840ce0b90ce2101b05d2109d3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/41763c75846e7aafee6e.json",
+      "bytes": 5885,
+      "sha256": "442609c80dfb8c23df9e5df2eacb65953b74a84996464bf1d26a2fd15ca5109a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/57d6097f06eabb007595.json",
+      "bytes": 6583,
+      "sha256": "d09a5a75330da975d3efcc78bd0cbaecf6151b597b6d01b912cc3d5f56be1843"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/5b0bff63d4050650d083.json",
+      "bytes": 5577,
+      "sha256": "84ac6adb3c63dc2370356ed5df6201498e921204de826848e53f31a8d236d032"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/61b7169c8c64c2714d15.json",
+      "bytes": 4878,
+      "sha256": "0d1ca704a74882e28974e8d8dc9075125bc16817561e4a0a807cfecfb22d45f8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/6275e609fb92a69674f5.json",
+      "bytes": 6083,
+      "sha256": "4abfebf337b7ede98873978a831ced5cb1327763c4f8f3eccd68d7778d1d668a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/65d6539f413d3df9914f.json",
+      "bytes": 3845,
+      "sha256": "76386a399a9f9cdf5a886346dc34739dfd54dd2301478957514cdb4c6fd849fc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/7af47cc8f6f42198b2a7.json",
+      "bytes": 5101,
+      "sha256": "cef4ff0bdf3ae0f32e6c42c83998541131cf183cb4e8ef2c7b593f55982a3cf8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/811c8321eedb428199ee.json",
+      "bytes": 4707,
+      "sha256": "75fc0fabca260257ebb85098a68782cff24993a91746627ac3d0175fb0e2bd80"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/81f670396aa37d4e3e3a.json",
+      "bytes": 5704,
+      "sha256": "3971bcc3d03af5a23c1933d41048e7c2bf8c4dc941d1f32a1ee3e80412b12255"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/888977659d55bfe70b4f.json",
+      "bytes": 4589,
+      "sha256": "6f2105ee6526880b0de5ed78b17b4bbf816dc97dd627e10394ae4a9199a6c564"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/9a8dd9e3e2b9c72dca9c.json",
+      "bytes": 5300,
+      "sha256": "00dc9ea1fa2841520669ad4f095d86d490197f3ce6aeccf41420a2f0bf6e08d7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/ae727ab9f452cb7ab4ce.json",
+      "bytes": 5655,
+      "sha256": "e8ddb7e98429775c3e94048c1d1ea208684834fb6d93ec6eb3a55a5f9419e41f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/b82dfa5c2e762ae5c81a.json",
+      "bytes": 5196,
+      "sha256": "f02bcc84229081027e61dd0f0df6762a0839437cf8c8ccb0d34e5a50cd852aaa"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/bd200852d5b6848467fa.json",
+      "bytes": 6057,
+      "sha256": "22daffff9b84b33c6e937cf2e97b51595358351be759a49e1531bad8a2cf6383"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/c6927cebd1f7a25051d2.json",
+      "bytes": 6290,
+      "sha256": "19474b067262e55a2a6518b2a709dce58609f9d844a92a8f180d3623c022e17a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/cdb905f743cacd4761e3.json",
+      "bytes": 5538,
+      "sha256": "831e1b5c4895f66bb679e36c79cd026e62a16b571c0b652d3c80d58a26c6b072"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/d27cf4ac5a4f52503f79.json",
+      "bytes": 5719,
+      "sha256": "a23039e4169e2b0379fe7ce499746a4a507f2a7541ad36e6d26ef3a0cf0bd60c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/artifacts/ede99cf8b5b8b097eb16.json",
+      "bytes": 5863,
+      "sha256": "e147737e06fefec4c03aa83bd59500a90c7145ba6b683ab4bd1bfa32967c4d79"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/0e2fe8c38a940b4b217c.json",
+      "bytes": 756,
+      "sha256": "69a89ce01e4278f09b3829105564d9d42702fcabba7fa9a59926197ceee89e52"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/0f48d86dbe6d6b7c8884.json",
+      "bytes": 756,
+      "sha256": "fcccbe4c90e59a0ad2d0d66a9ef6baa33128ea049ae939783a4fc8b0c4cfb233"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/10cca68b99cf8bc07f2f.json",
+      "bytes": 756,
+      "sha256": "184b9e8ede19aa5f399e6ce9e5e206d0706bf409c7b6796f4f54c13c4dfa469f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/1caa7d19336e76fc26df.json",
+      "bytes": 756,
+      "sha256": "a65f4960fdd9fcded0fbc158ac888a2672c5b711d22dac798ff5cbafcc72dee7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/25bce7b219c58f391fca.json",
+      "bytes": 756,
+      "sha256": "ea0c3ff7fce99d909da5bc874f959e03e76b29a047923b154c814b74d82a6352"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/2dcf907cfb7179f52a8a.json",
+      "bytes": 756,
+      "sha256": "73852191db7b0350546a92d72e2f6231d621f38fb39e485f313088cdfaa2de28"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/3a83e996e8461d45b427.json",
+      "bytes": 756,
+      "sha256": "85062e53c20bb6ff737b3f06ec4892424cce588cc772357273fdb134fb9692b3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/41763c75846e7aafee6e.json",
+      "bytes": 756,
+      "sha256": "5a4da07606d84640527a87e137cf649fb50a3a73198dc36668a725057372b7c4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/57d6097f06eabb007595.json",
+      "bytes": 756,
+      "sha256": "dd197c34215a8d66c440f4b5599ea65ba51f411a312598d47aa7f8b41c16fac6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/5b0bff63d4050650d083.json",
+      "bytes": 756,
+      "sha256": "cdeb22f26fce97d1771d43175b3f547910cdf8a00739b0569ed68f4b2415ae13"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/61b7169c8c64c2714d15.json",
+      "bytes": 756,
+      "sha256": "427154a22bd896fdc632485625113da3db4ec05dd4be818e3006a0d78d0e36e6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/6275e609fb92a69674f5.json",
+      "bytes": 756,
+      "sha256": "299a8b194c1313abff67178dd03226d2d928fed934d0cd8ef52f533254bd64b5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/65d6539f413d3df9914f.json",
+      "bytes": 756,
+      "sha256": "45abedb2dbc2ce9d5b38e641d51a3ec514718e6cb5781746f3365dd58f0c0771"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/7af47cc8f6f42198b2a7.json",
+      "bytes": 756,
+      "sha256": "4125b41fa9a2eb64902a9b342344f0ed4af57f99bb4d3105acb0d162f759338d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/811c8321eedb428199ee.json",
+      "bytes": 756,
+      "sha256": "0fdd21b75a254b71e5644b866039384f883d8e1b4c302ae6e452bfd645a1fe17"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/81f670396aa37d4e3e3a.json",
+      "bytes": 756,
+      "sha256": "34f335269ca3739345e274c5213ccfe70fff67cb7ea7980d6bb1a102928fd10c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/888977659d55bfe70b4f.json",
+      "bytes": 756,
+      "sha256": "a121675d815af71f8fd2c86770e850a0a469916e310628d8bfe2c56652fd188e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/9a8dd9e3e2b9c72dca9c.json",
+      "bytes": 756,
+      "sha256": "7885571e7a459e476d40333e70d1eb20cbb79f9a41f704664c945b7dc050387b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/ae727ab9f452cb7ab4ce.json",
+      "bytes": 756,
+      "sha256": "fbbc2e023ba7dfd3280336b52eeb3cbd6318daf85ec3f20fdaef9d88c4080aee"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/b82dfa5c2e762ae5c81a.json",
+      "bytes": 756,
+      "sha256": "479ea17fb326cadb4bd8ad0ebae62d1071b7df9d68df2ba217af7df9e086d504"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/bd200852d5b6848467fa.json",
+      "bytes": 756,
+      "sha256": "170b59f30e44b1b075c711e0bea4befab8b3d48a8ccfd01d160b760c7cbe4bfe"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/c6927cebd1f7a25051d2.json",
+      "bytes": 756,
+      "sha256": "66c941dd8be1efa1dd94d64c34313bd58bf59d6e9c08f79f319a9f37496de0d3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/cdb905f743cacd4761e3.json",
+      "bytes": 756,
+      "sha256": "8c018133741865fdec5b5ba92e229d9666852544c841225d158e4713b2e55e4c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/d27cf4ac5a4f52503f79.json",
+      "bytes": 756,
+      "sha256": "e27f2657a951922356a3ba73857eb52788848f4f4d849b2f3e00d0ada4c59779"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs/ede99cf8b5b8b097eb16.json",
+      "bytes": 756,
+      "sha256": "949a56118d1ccbf276e6503e2406d2b40fba652d37ac10af30d3c556e5348339"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard03.jsonl/jobs.jsonl",
+      "bytes": 16350,
+      "sha256": "c623b29f96d48da8259fd4ea659a8074f4ea6182cd682b5739e12285650433c6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/0472dcb7574b2403fb8d.json",
+      "bytes": 5849,
+      "sha256": "ae91a91f268d9c01516fe532737c159e4250f54fc48c09d4454173fdb4817b0f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/06bb55b1f9103c2bc5ce.json",
+      "bytes": 5407,
+      "sha256": "117ed96c3630405e05a364118c41a5cbc5bee53665365ab8cf17aa37b603e7fa"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/0ce44c3f4930b17fc6d6.json",
+      "bytes": 5864,
+      "sha256": "d0e14d44fe7d18389fecac9b8386c6be437622a5391f7a8a1981a274b7fd7853"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/0d1feca61ab9cb0f7d02.json",
+      "bytes": 5773,
+      "sha256": "0ec375c5ef9d2fc6125c02988f677a1b4d812e09376f2bf869454883a05857c0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/1863c3fd3c899dbdd116.json",
+      "bytes": 5438,
+      "sha256": "38ec955794304e003091b85d8f9b830ac9467b7c804c182632fed4760990a84a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/4cb39f8e34f9488b7cc7.json",
+      "bytes": 5621,
+      "sha256": "92f6e3bfca26449ee204930867a5b53e2142459727fff158b8ae0eacbdb1cf3b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/4ed3f6ce6c602ae24b97.json",
+      "bytes": 5386,
+      "sha256": "74821e2f299dccc430cd6827736a6169223240abd9c8f0fd28bf0a02de87301b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/5750cbfb8204485a6a2a.json",
+      "bytes": 5711,
+      "sha256": "9e8c49b5b02480b7b97bf91ada4f077744d41180ce359a5d36cda9138117e7c5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/678275657457d368fe55.json",
+      "bytes": 5120,
+      "sha256": "11f730654b7991a8a4ef4c16bb44dec6da9f596a48fcafb4a67d61473fd105ec"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/6ce22dd21aaeadd6a48d.json",
+      "bytes": 5284,
+      "sha256": "7170bd0bde218700bc45055c29886f92c9e3810ee83b02f1b7b4e676c873eadc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/7354b6da808b96437a0b.json",
+      "bytes": 5465,
+      "sha256": "9a33bcf8d27731d2f898798dcf15342cc0911827104841756d28cf7ff3cbd3a4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/7b03cc3a1814f9c36458.json",
+      "bytes": 6063,
+      "sha256": "a9290f29ef9949867c5f4007d642c81e199375ac365df824575afb0dfa39d465"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/7f86c55ab0e47373e75d.json",
+      "bytes": 5373,
+      "sha256": "5827e4648ec07fe6c9d65a5acde1d0746f1cdb7c187a783aeb4546ba3cea8936"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/879af934f75f0ee550f3.json",
+      "bytes": 5952,
+      "sha256": "f094eeffd56d12a5d4d976c512420fc82bcc03c41c477f59a82d296c38c16972"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/8eb421d45f5b8f48562c.json",
+      "bytes": 4496,
+      "sha256": "611b06b84840c640c95af44c9dc0713fde369d180be5964facd57208a9ef38e2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/a934a5c1bd10967b7649.json",
+      "bytes": 5624,
+      "sha256": "37ae6f95152a65f3614fdd787b3aee2787e44fdc1ebb102cf2b7cab35c484aa5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/af8c42046ef85b1afbc4.json",
+      "bytes": 5769,
+      "sha256": "781c31d3466199720dbf2689adf8594ef5efb33cc6dfd43ea8114033f5f032be"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/b9bb27cfa84138a8176f.json",
+      "bytes": 5649,
+      "sha256": "bf5d888d0d55b8681a98dfb5f9994d051724803da8dba7402b674b7d2b4b50c8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/c11201962cf4ebf7d7c8.json",
+      "bytes": 6062,
+      "sha256": "cbfd8c4d378c05e6b2c7cb3cba4f5b0afe26b642210daa4fb3675d42666264d5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/cb4363c58e833b4d2c96.json",
+      "bytes": 5935,
+      "sha256": "f6cbf145d619b5ef499cc8bf304161cc06e71e90d8824f3a8104705c83b6984b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/e0309f60e0096b70ffba.json",
+      "bytes": 5385,
+      "sha256": "c5062865110bf4b139711b81624f7e0eebb3029d2336cc1fce079aae038cb4c3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/e16d117568d60373a893.json",
+      "bytes": 6035,
+      "sha256": "ad3c81233cff9805c780f34f5b74f9d53f469a9ba8471c1d1adf9242e57d362d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/ee58431f82f922986582.json",
+      "bytes": 4483,
+      "sha256": "8dafd2d7371547c2d857f0be27ec158a94731d2023a84e59f58f5b4de1e92ea5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/fb56e55d42ca0c3c3e19.json",
+      "bytes": 5562,
+      "sha256": "e61656c722e7f2b4ced32910c83f7a7e2a3b20d90f53997e04900f4d7256b4b5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/artifacts/fbc2c68990509ccaff91.json",
+      "bytes": 5199,
+      "sha256": "8dca6bef8f1d7c15870a49da2a9ec3fc67c7ca9c2695d0e851b3eeca87a7a96b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/0472dcb7574b2403fb8d.json",
+      "bytes": 756,
+      "sha256": "5d64916c4b18d3a4993169145ce7ca6b9e5cdc013dabd393c711e86c9f9f4bea"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/06bb55b1f9103c2bc5ce.json",
+      "bytes": 756,
+      "sha256": "a934b9453bab1954bac0e67ae393e5ea33f8ec0b96908523e7d1e0831585613b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/0ce44c3f4930b17fc6d6.json",
+      "bytes": 756,
+      "sha256": "85e0d0bcc1cdc511b43459cf78391ea3b350aa8045f85b87db20e9be19a0e20a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/0d1feca61ab9cb0f7d02.json",
+      "bytes": 756,
+      "sha256": "7c3b39aee72c7a4c7dd7bc4bc4bdbd5d1c1189501a63b16f7b997c38ce6c8c27"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/1863c3fd3c899dbdd116.json",
+      "bytes": 756,
+      "sha256": "c9c07a25eeed0f63c0ed6fcee314c1f8cbe3ceb9c62b017a6debd52cc7681e41"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/4cb39f8e34f9488b7cc7.json",
+      "bytes": 756,
+      "sha256": "9184204ae0891ae98188a637147885249df26659b06f0220abdc4744950c190c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/4ed3f6ce6c602ae24b97.json",
+      "bytes": 756,
+      "sha256": "a02bc18d5a10406839abaf956059c68ae22a3e895d8fd97ad26385336bb7e4a7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/5750cbfb8204485a6a2a.json",
+      "bytes": 756,
+      "sha256": "a120a631dfcfc5ff7245683a1df6393031224424539084a02ffb2acf92d651f4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/678275657457d368fe55.json",
+      "bytes": 756,
+      "sha256": "2d62fa32f61a7d7fba62dd3587205dab9a871b74b196ef50733c40221c4cdb64"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/6ce22dd21aaeadd6a48d.json",
+      "bytes": 756,
+      "sha256": "f80c8d2750ca2377b0ac6ad82d1d143b1ccb7b4626dc241141da97afea3a666f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/7354b6da808b96437a0b.json",
+      "bytes": 756,
+      "sha256": "44bfa2fa3739ec0bf2474bce35eb0e313f4c9a1fa2fd2888256721fa9eef0fd7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/7b03cc3a1814f9c36458.json",
+      "bytes": 756,
+      "sha256": "46d4264dd679bed31a97fc9f90583e30325ec837b31f4f10c9f4d01b0a0cac15"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/7f86c55ab0e47373e75d.json",
+      "bytes": 756,
+      "sha256": "166178e9d66f68a6d862ffab3a8cd7e1c00a6b92ca3a4bdeaafbae04f7d63d19"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/879af934f75f0ee550f3.json",
+      "bytes": 756,
+      "sha256": "58697c14761382a794a196f8e8b50b266f818c132d0027fb7591518d5d01cb93"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/8eb421d45f5b8f48562c.json",
+      "bytes": 756,
+      "sha256": "72bc3bba535d98f70f9306af7e72d38777fd98d45de835996b7ec41c94244330"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/a934a5c1bd10967b7649.json",
+      "bytes": 756,
+      "sha256": "a7f3e0372ea964edf3546f7952157a04d77b8cfa639555c766c750ef7b2a2e61"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/af8c42046ef85b1afbc4.json",
+      "bytes": 756,
+      "sha256": "21b5646e59d01e13c4f895e329ccd560937c0ce9834619603c6dc6f250264a38"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/b9bb27cfa84138a8176f.json",
+      "bytes": 756,
+      "sha256": "5135c05e27796f8cfd9ec9bd54895f4b8c69a378ebbdda0184c6de9cba4d3d75"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/c11201962cf4ebf7d7c8.json",
+      "bytes": 756,
+      "sha256": "a07f07cd8d0604da3ffb092c22e3f4cc9c764be52a889631654d5ac25dfb69ad"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/cb4363c58e833b4d2c96.json",
+      "bytes": 756,
+      "sha256": "1997f7d1a90f25877a4e384e13256bff52c4b5538c663c0f58f3505b0c08eae4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/e0309f60e0096b70ffba.json",
+      "bytes": 756,
+      "sha256": "a68e00063fdaee9ffb6ddad3d90ff455381df7041d9db2cd6100839f9943fcc4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/e16d117568d60373a893.json",
+      "bytes": 756,
+      "sha256": "7f85adeb57a82e355d7545dbc8e556260013d92c54d4931dea0e40de06fa2dda"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/ee58431f82f922986582.json",
+      "bytes": 756,
+      "sha256": "f5d4af0f05a2f83f384a824a2cd111d76182a2910f07ef2b209b322c86ae7e2c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/fb56e55d42ca0c3c3e19.json",
+      "bytes": 756,
+      "sha256": "979998ecb9b2eb94b5dcd6dd26deec6ec9628d5a78553e0225d7cab73f4d8e5d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs/fbc2c68990509ccaff91.json",
+      "bytes": 756,
+      "sha256": "f0e6715cb21ac7ba266b3d7f952bfba7be9cdbe95096ec22dd2f527a0eb36e56"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard04.jsonl/jobs.jsonl",
+      "bytes": 16350,
+      "sha256": "6a5b1ad6bbffcda38e79e623e297af4c76546447f4e389b9fc7c187703f7dcc9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/16ed5817c3f648e19e91.json",
+      "bytes": 5204,
+      "sha256": "58a2e7aada7bd75467d97a7c6d12505e37e9297059fe697f0738b5c13d510283"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/19203d9bcc081c4f3bb7.json",
+      "bytes": 5365,
+      "sha256": "dcbea37dc1d42281ce1bb393d0a05542d0db99fd3a56e4f2c35886df063a602e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/19eca2869c5d9902b397.json",
+      "bytes": 3824,
+      "sha256": "ad52fa273d8b5a4e4aa0c1e75eac89bcf270e8a7d562c1759d97bc9b1945aa01"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/2c70ff2c2cd6b6bcc76b.json",
+      "bytes": 4399,
+      "sha256": "6350f8afedf6bd3c0c31db3c51f615724af49b921597729c01f82ac2eb6393e2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/2d4e18cb322a0895c9b0.json",
+      "bytes": 3929,
+      "sha256": "593747ba146b6b31a55d76f693b604c96a33e8ce9d6fe57175cab875831a6aa3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/2f0d3701d9cfc32a2cc1.json",
+      "bytes": 4854,
+      "sha256": "c1afc131ac23c5dff0f6dfe3dede847348d3f2f4fbd1e0c79fa0367dfba5fec7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/328313f9ad00421724eb.json",
+      "bytes": 5989,
+      "sha256": "f40c3d91a69630c537736ec8cd235471ee528c5f3b3fda5143f5fc9a8f13ec7c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/3abae633b9f1d4775535.json",
+      "bytes": 5824,
+      "sha256": "032601e8e2adb8c2979369255409ac6dc0fac33da4372fe3cfe8145cd9a9cea8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/425e5f8404c1b02805b4.json",
+      "bytes": 6333,
+      "sha256": "ce445a7d898768911aceb2e09506e40c0923d79c4691d3377ddda581ff7d8daf"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/5065361081ffa547e22e.json",
+      "bytes": 5279,
+      "sha256": "6432db344a9f7f900cd63cedf7c040ba4869470b77f2aaf01f9b73bd67d93ce6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/6189f963a0123250f6d6.json",
+      "bytes": 5259,
+      "sha256": "3eead639ff1ed2fcb0275ae8b897bde1dd6c1b0c475f9827cbadb2d85340a3ec"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/68b5ae2122a57265179e.json",
+      "bytes": 6017,
+      "sha256": "480e589e343204aff5c547aac409227e1149fefe72044f5f73ada0ddddf45f7f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/6c98969fc5b6c80e4e02.json",
+      "bytes": 6446,
+      "sha256": "8f698e6e47f9d283b9a4592a08ea2729b8626eb61c5ca78c84a4156fc2b0578d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/7a6c23c86a2a8a6396f9.json",
+      "bytes": 5464,
+      "sha256": "83f65bc648a0c9974d63b420b30b46db646cc8c5561649ed6c8d70e11a3a11f3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/905d60dd76890c57a0c3.json",
+      "bytes": 5672,
+      "sha256": "57189d240c331ca8508636350ad4647758bd99a09cc167f711ce096b81c04e11"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/a2d6f56862b313ac2893.json",
+      "bytes": 4815,
+      "sha256": "9255af0b3b6bd745137d5994aef4664bd2e6bcc0720085b8e4fbf233299429a6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/ae2afb741879f4f5f74d.json",
+      "bytes": 6177,
+      "sha256": "ea93db83dbbdf71c8de949b0ee668ecec70b772a258734e0dfbced19e7c2a424"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/b9069a277168bdd93de0.json",
+      "bytes": 6076,
+      "sha256": "8b27030296ae38c267f5483752dff454f981ef843149a4816879a5eda9e0fb6e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/c2b21ab5b09ac2b13ef4.json",
+      "bytes": 6182,
+      "sha256": "2543f3dd7e7746d7aab91ba0568f46f72bcc6f2ad235dc7685f5979fb6b6656e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/c33e517a8e6f7606db40.json",
+      "bytes": 5637,
+      "sha256": "59a82cdcef4d39b663679e62eeccaff76312408f203a5688b70ff427e1e24394"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/e51bbba6404b9abc9b10.json",
+      "bytes": 5744,
+      "sha256": "8aec5856ae6ed618bd831f87451e4dbb17a9906dbf5478ee8a75a1e0180a027d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/e5ce48ff3e6452d251de.json",
+      "bytes": 6111,
+      "sha256": "668d81278feef7c4ea70f4e6e71abd32c4cc12987f6d9f5676056c9d0a6a13ab"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/e9b3d6eb49a42c1d8032.json",
+      "bytes": 7038,
+      "sha256": "5dd28f635e402ad45af0d4a45b063ab7eb65464f68dc53edf3388902c218db23"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/ece2c299471733f75dca.json",
+      "bytes": 5470,
+      "sha256": "ca18919174ec2b96de0b455256bd90397edcdfce9d6a701c207f166ad09e1ffa"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/artifacts/fee4565131daef0ae626.json",
+      "bytes": 6183,
+      "sha256": "a73338abed0864874bbfb2e17329c54595bc9110d10456c736a1211bf8e861c9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/16ed5817c3f648e19e91.json",
+      "bytes": 756,
+      "sha256": "51b8a43d441ebc6faa7bf2b1eeaedd7f22b716bb2172a363c6f52437085f623c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/19203d9bcc081c4f3bb7.json",
+      "bytes": 756,
+      "sha256": "26f89f4e562d586e14339244aa138432b2e5da9e9e0abf8830eb1479a54559f5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/19eca2869c5d9902b397.json",
+      "bytes": 756,
+      "sha256": "6e7e83012d06709e9c48236aacbd83aa40780c84bfbec6d893a827190a6fc656"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/2c70ff2c2cd6b6bcc76b.json",
+      "bytes": 756,
+      "sha256": "7da71c37dc1373cc3feb8f901a593f73de21a6a6364b21a65bd4ce4ca08e6b4a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/2d4e18cb322a0895c9b0.json",
+      "bytes": 756,
+      "sha256": "a21adc2205db6fb335211611264cf29738eabcb50f3ab87ae0d0703ca5f0667f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/2f0d3701d9cfc32a2cc1.json",
+      "bytes": 756,
+      "sha256": "99ef343eaf7d2ad299cba18b936502484825ea6d6f4743cc8d76565962a6bb94"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/328313f9ad00421724eb.json",
+      "bytes": 756,
+      "sha256": "9ccfbab5e12cc0303e36e4506a72bd2a1f8f35c50b41b5dedb2d07eeb1a03f69"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/3abae633b9f1d4775535.json",
+      "bytes": 756,
+      "sha256": "fda65f4c20cb1dd6c755626a43fd3228c979f63cb32aacd6ebc35613971ad993"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/425e5f8404c1b02805b4.json",
+      "bytes": 756,
+      "sha256": "ad0eb75eb3ac32a513fc99704c58f06fa402fe6aa464f921b4d0e012f6a5ccfa"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/5065361081ffa547e22e.json",
+      "bytes": 756,
+      "sha256": "3c4d193f27af8095dba37825e7f850d2243245562167ad07a37b20f51df6524f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/6189f963a0123250f6d6.json",
+      "bytes": 756,
+      "sha256": "0d0405514592c32337688b6327e4a4ce34fb66f74b1a64258674a29386b86565"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/68b5ae2122a57265179e.json",
+      "bytes": 756,
+      "sha256": "b548c06d580990fdb58dc5ff616059641f93527d401ae77e1eb5897014b02b06"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/6c98969fc5b6c80e4e02.json",
+      "bytes": 756,
+      "sha256": "1d2680c1ef9a071441749a786ba34a3ad9b3c333948fdbff4751b0b498a27159"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/7a6c23c86a2a8a6396f9.json",
+      "bytes": 756,
+      "sha256": "ada06b6f482b6c32149a89e97c853909c8798a6f2804d005f19e19f20e0e63eb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/905d60dd76890c57a0c3.json",
+      "bytes": 756,
+      "sha256": "0dd3b9aed02c107e0af626ac0b1ff7c7d9ef324c6a1786aee3f6ae4e55a6ed3f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/a2d6f56862b313ac2893.json",
+      "bytes": 756,
+      "sha256": "d38250b9e68feb464c2c67fc27112a8399ef32b53c4b68776f12705ba4fa2f1b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/ae2afb741879f4f5f74d.json",
+      "bytes": 756,
+      "sha256": "8c75ee3b046174fca103dafeb2b49e684e8172feb95e4507060bc91f0c69289d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/b9069a277168bdd93de0.json",
+      "bytes": 756,
+      "sha256": "6f0824d466f60b875ec957191397f36c4cc5350480fa62ab1f5cd5248199dcb7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/c2b21ab5b09ac2b13ef4.json",
+      "bytes": 756,
+      "sha256": "59801fa679d94e891646c8495215a6847bd4383b4d88023c0d068781733942eb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/c33e517a8e6f7606db40.json",
+      "bytes": 756,
+      "sha256": "ba4feb19e735deb7b82c93ef2923fc2270c5bc8e84867614b0a4386261476a11"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/e51bbba6404b9abc9b10.json",
+      "bytes": 756,
+      "sha256": "7810041d635f10f3da6935dc545de41604e73bdc779245b9e2726c657281cac5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/e5ce48ff3e6452d251de.json",
+      "bytes": 756,
+      "sha256": "a6c9a03bc8064ed37fd6e172c386410d56969a114c2a6c7b6a94100991643eea"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/e9b3d6eb49a42c1d8032.json",
+      "bytes": 756,
+      "sha256": "c750fdca2a25058eb32c85c01b0a959fc6f85d2bc33905c5ba7888ec4b7e218a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/ece2c299471733f75dca.json",
+      "bytes": 756,
+      "sha256": "1ac0376f4a7107ddc4c36deba94a07827ccb78dcc459478d6c3013592780ffd2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs/fee4565131daef0ae626.json",
+      "bytes": 756,
+      "sha256": "6d4eb23b303905c79b83107357cdd53110d86ab11477a0cf795d3c439a5d67ce"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/.runstore/weiqi-cell1-shard05.jsonl/jobs.jsonl",
+      "bytes": 16350,
+      "sha256": "8c258be61f6d7776d864b6b5ba58e69c287ac5536c23fe096b3b5c544c701b35"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/ledger-cell0-shard00.jsonl",
+      "bytes": 168921,
+      "sha256": "202662b14a30f9639377fad741b7cd52c8c07fa24920c1ea0a88b3d17a083078"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/ledger-cell0-shard01.jsonl",
+      "bytes": 173675,
+      "sha256": "f8dbca6024dd7161a7d060cfff30fda30306718f147281db329691cdebd50d80"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/ledger-cell0-shard02.jsonl",
+      "bytes": 176837,
+      "sha256": "c13d294d5968efdae61846e4058fa39353307e15cbf434aa5ce64f46970e9152"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/ledger-cell0-shard03.jsonl",
+      "bytes": 172025,
+      "sha256": "6c01823706dce3a9839289ad9cfd8acf6e728a257243bc43d7dd12f43a6d57b1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/ledger-cell0-shard04.jsonl",
+      "bytes": 165643,
+      "sha256": "d4e61fae509af7353e1d12f9995e6f86f0d1d8ba159f4508a20d2b503088823e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/ledger-cell0-shard05.jsonl",
+      "bytes": 178932,
+      "sha256": "2d560cdd1adb0df774c7634c0a2c3b63fa59b31b9b4c7f51578362c79dd8b7e0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/weiqi-cell1-shard00.jsonl",
+      "bytes": 139150,
+      "sha256": "16aaea02020c81ef4538d9d51922bc5e5ea59f919681f3eedbdcd4dd69f82ce3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/weiqi-cell1-shard01.jsonl",
+      "bytes": 142466,
+      "sha256": "30ab37153e8165fd85d0a4c337f913c67a33462b684a60ccd509b9ef5c828efc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/weiqi-cell1-shard02.jsonl",
+      "bytes": 141286,
+      "sha256": "d2af5c241d05e0a7700ee5fe949c91d993c81b4aaae5129b53273bdc7515a2ce"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/weiqi-cell1-shard03.jsonl",
+      "bytes": 136906,
+      "sha256": "0bfbc3cd2911fed5ee0d083393e86dd7a80c033a17087747731e50c96acf0c6b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/weiqi-cell1-shard04.jsonl",
+      "bytes": 138505,
+      "sha256": "b3e6f8894f7e1053c83ce29adcdf432996bed78a6295a501baad3653af877071"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-confirmation-v2/raw/weiqi-cell1-shard05.jsonl",
+      "bytes": 139291,
+      "sha256": "d7b20ecfb8452115415001d1b3fcdaff26f02a982bd710d0d93ef53a16ed5dd7"
+    }
+  ]
+}

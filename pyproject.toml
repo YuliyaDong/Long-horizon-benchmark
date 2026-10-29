@@ -1,0 +1,28 @@
+[project]
+name = "lhef"
+version = "0.1.0"
+description = "Reliable Execution Horizon benchmark research prototype"
+requires-python = ">=3.8"
+dependencies = [
+  "numpy>=1.21",
+]
+
+[project.optional-dependencies]
+clients = [
+  "anthropic>=0.25",
+  "httpx>=0.24",
+  "openai>=1.14",
+  "tiktoken>=0.5",
+]
+analysis = [
+  "matplotlib>=3.5",
+  "scipy>=1.8",
+]
+test = [
+  "pytest>=7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_regression.py"]
+addopts = "-q"

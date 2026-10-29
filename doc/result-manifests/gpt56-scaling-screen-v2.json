@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-scaling-screen-v2-complete",
+  "created_at": "2026-07-30T18:19:00.889942+00:00",
+  "git_commit": "1b63e35fa9fa9d904f2a8a9bbea57e7972ae2a6b",
+  "result_root": "results/experiments/2026-07-30-gpt56-scaling-screen-v2",
+  "file_count": 16,
+  "total_bytes": 1560459,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/logs/codetrace-w6s24.log",
+      "bytes": 26137,
+      "sha256": "447e04d4a09f1392a87d47fc7c37747eb85db1561267605d9e72c7d1423beab6"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/logs/filesys-w5s24.log",
+      "bytes": 3092,
+      "sha256": "54d17c9371a40cc0ffb8fc8567762f7ca984629f71b02eb5a5a4eeff6b1bacd9"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/logs/ledger-w4s24+defer,undo,loop.log",
+      "bytes": 3096,
+      "sha256": "46e2756f7c4c90edc08b81cbad80450b5de405e3a17cd8a4b9dc49e1f75faa59"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/logs/mines-w4s20.log",
+      "bytes": 3064,
+      "sha256": "87b9e85c433b1e01eaf31cf5ba73e9a0b977d983b4b7940c96782c98fff107d1"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/logs/othello-w4s20.log",
+      "bytes": 3088,
+      "sha256": "d0dc4639a316b9e5e47671e5941c4e8eb5c2729f2380f2f1932e9d8ae37e261b"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/logs/s5perm-w5s24@serial.log",
+      "bytes": 3091,
+      "sha256": "4f8d96eef32ac1f75314e8e9785e3aa82245589d180ccffc0808d93baabfb27d"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/logs/weiqi-w4s24.log",
+      "bytes": 3084,
+      "sha256": "87e06e562638a1267ec685ca22fb3f421aae41fdc340d1340820f3abf28a40c5"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/raw/codetrace-w6s24.jsonl",
+      "bytes": 131928,
+      "sha256": "e2ab32012290147048d089e0716496c6848d76a9c9ae81e9cab5b13698571ccb"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/raw/filesys-w5s24.jsonl",
+      "bytes": 631943,
+      "sha256": "ec33dcae526f2bc092fab898ca58d409bfe3221e2b4f78c9dacae9591f420fd6"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/raw/ledger-w4s24+defer,undo,loop.jsonl",
+      "bytes": 218125,
+      "sha256": "3c498d91eeb9ac2a94132d100fdf9e9cadd63287c0865dfe5474c7a63d78daaf"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/raw/mines-w4s20.jsonl",
+      "bytes": 125547,
+      "sha256": "4063ea33743b6000ed9213cab34af6acbc9ea639c71ab8e251cd7f11bd412ddd"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/raw/othello-w4s20.jsonl",
+      "bytes": 99897,
+      "sha256": "b6b2dea8166e909efb1ff81153244e1596ce7ad0f6d1c7404c75bd7ac1ed7ee1"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/raw/s5perm-w5s24@serial.jsonl",
+      "bytes": 170836,
+      "sha256": "25d59ceda1dfca16771c8c7608849161e5f2aef538566c05952db10e2a72a458"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/raw/weiqi-w4s24.jsonl",
+      "bytes": 129150,
+      "sha256": "3423a278fc352977a550005fa1c61ff89bdbe14ec2c4844082565d35608a24dd"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/screening-summary.json",
+      "bytes": 6958,
+      "sha256": "c5b690dbc6f560ba42273c985b4aedc7ca030acdf7c87368969763536af12c7b"
+    },
+    {
+      "path": "results/experiments/2026-07-30-gpt56-scaling-screen-v2/screening-summary.md",
+      "bytes": 1423,
+      "sha256": "b13f0da2c51affb524f08150fccf6a1819cc78e9e108693cd01d9d0c485b2b2f"
+    }
+  ]
+}

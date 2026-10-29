@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-life-w4-screen-v1-complete",
+  "created_at": "2026-07-31T04:45:41.692599+00:00",
+  "git_commit": "2e6ee0262dc919a9e51f77b0cd75ae8c24276808",
+  "result_root": "results/experiments/2026-07-31-gpt56-life-w4-screen-v1",
+  "file_count": 4,
+  "total_bytes": 112340,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-31-gpt56-life-w4-screen-v1/positions.jsonl",
+      "bytes": 108417,
+      "sha256": "b354592a1f5b1e27fcba06e3baf6ba9f0fb0bfe79a070a5413f366a60d77096f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-life-w4-screen-v1/run.log",
+      "bytes": 3132,
+      "sha256": "a0bcfa45eb08a1309fb7aa37aa9e25f595face7cd4f8befe1fff82cbaca235f9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-life-w4-screen-v1/screening-summary.json",
+      "bytes": 453,
+      "sha256": "57547b6d7a3fa4d2d21118eb0d98114c6737b735ea72624ec3beb08a53af105d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-life-w4-screen-v1/screening-summary.md",
+      "bytes": 338,
+      "sha256": "c0548c69e0c278fd69f857ae977b105e23f716ad40691f106b8cbb674a9f36c1"
+    }
+  ]
+}

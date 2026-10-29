@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-hist-s5-cascade-r12-v1-complete",
+  "created_at": "2026-07-31T07:54:42.836273+00:00",
+  "git_commit": "0573ebbc9e0c8743d8b5b486af885f703c41d928",
+  "result_root": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1",
+  "file_count": 32,
+  "total_bytes": 96973,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/logs/s5perm-w8s24@cascade-r12-seed1000-rep0.log",
+      "bytes": 214,
+      "sha256": "f73797a4149995e9e69a34264f02bcd69bfa8a14f3ad2a855ef2008af80c0803"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/logs/s5perm-w8s24@cascade-r12-seed1000-rep1.log",
+      "bytes": 214,
+      "sha256": "025ce0cf852792dda77fa7cf5dde00621862e0625498207f241b5189283ad70c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/logs/s5perm-w8s24@cascade-r12-seed1001-rep0.log",
+      "bytes": 214,
+      "sha256": "4253cd60d3d9f6601e4ca5395fe026ffa46b02fc9aa8d6220e7c404ff1070e3d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/logs/s5perm-w8s24@cascade-r12-seed1001-rep1.log",
+      "bytes": 216,
+      "sha256": "c7b022c07c2894fd26fbe5fdbaad70e66ca2ab6d336a35c8eb26e3b6d801e7f3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/logs/s5perm-w8s24@cascade-r12-seed1002-rep0.log",
+      "bytes": 214,
+      "sha256": "0b620331470f89364e30acaffd494540955eeb575cd97a1c0c8d067191a97a53"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/logs/s5perm-w8s24@cascade-r12-seed1002-rep1.log",
+      "bytes": 214,
+      "sha256": "7cfea44835d5bffe7a548551492236c16dbe44c02d4be0673c30164a4bb285fb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1000-rep0.jsonl/artifacts/5d2dbad5824fea7c7568.json",
+      "bytes": 7383,
+      "sha256": "d5b16a2630efe05ee3a4d50ec30359cf108108e71e8dfcc99b3a36cbf8340dc0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1000-rep0.jsonl/jobs/5d2dbad5824fea7c7568.json",
+      "bytes": 777,
+      "sha256": "359a16e16d5af4afb8fbcc9de38208214401e39b0c78884ab0faa1a89616fdff"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1000-rep0.jsonl/jobs.jsonl",
+      "bytes": 675,
+      "sha256": "a2ddc4cd4eeac9398c6ef3f0935591ce336d47ae5d751070153ca2509efe89a0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1000-rep1.jsonl/artifacts/bc0689ea7b41694e8a7b.json",
+      "bytes": 6875,
+      "sha256": "9ae6d2d17e52a7f0e01cb3eae1e52cb450ba46e4a4a994166e26dbe0fa12e42c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1000-rep1.jsonl/jobs/bc0689ea7b41694e8a7b.json",
+      "bytes": 777,
+      "sha256": "74d306698abaf0b290ed8d9a75db7ae1aeec477783eec2bc844093e656fd4587"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1000-rep1.jsonl/jobs.jsonl",
+      "bytes": 675,
+      "sha256": "319189e5cbab784204b10ce7f22f689fa5b8552070f4d322edb55f8003052d30"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1001-rep0.jsonl/artifacts/62b2e2cfa834535a856a.json",
+      "bytes": 7695,
+      "sha256": "b7aef7caf440fff93a081b57e624f3239fb88b25b676cf88a3ff90d4eb388ca6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1001-rep0.jsonl/jobs/62b2e2cfa834535a856a.json",
+      "bytes": 777,
+      "sha256": "2d8407cc3cfac960025de39186510669299a70e48fced96b5e67670683a9a8ea"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1001-rep0.jsonl/jobs.jsonl",
+      "bytes": 675,
+      "sha256": "0cede468594e74991b2e921c596db4ce5093d69d06157809532fd45938721201"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1001-rep1.jsonl/artifacts/7f03e44924089de5fd96.json",
+      "bytes": 5838,
+      "sha256": "b8d91d17505b66893fa9c43aef696456e72c9225650dcade642c996b3573d105"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1001-rep1.jsonl/jobs/7f03e44924089de5fd96.json",
+      "bytes": 777,
+      "sha256": "93e10ee76c17c73b030c883a8677fcd45d3d8d6ffc9f46d8514447c85cf74017"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1001-rep1.jsonl/jobs.jsonl",
+      "bytes": 675,
+      "sha256": "1bdcfc4d6b7a6b7baeec3512ed5224b9259f64da4b01889308926d139ad910f0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1002-rep0.jsonl/artifacts/f68fbbdea55dc74a0fc0.json",
+      "bytes": 7904,
+      "sha256": "022858fdbae3526e61aa6fece35ce67e92f6f5118ffb4b227999192f76bf9b6e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1002-rep0.jsonl/jobs/f68fbbdea55dc74a0fc0.json",
+      "bytes": 777,
+      "sha256": "9282f62b8047f8894b96d8ef1cc699e61ef2d0f6b5d2be6acf0b7edb4a7be64f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1002-rep0.jsonl/jobs.jsonl",
+      "bytes": 675,
+      "sha256": "c30e5299a042e9be34cc55e044a7aa18db77010544aadbb6a24f2f4d30986e38"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1002-rep1.jsonl/artifacts/cab2c51cc4397b651c9c.json",
+      "bytes": 7397,
+      "sha256": "7331c256e144035d3da8464d9653bb4a8e36f928d488eca63fa3bb8680e84dfc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1002-rep1.jsonl/jobs/cab2c51cc4397b651c9c.json",
+      "bytes": 777,
+      "sha256": "6347b2d53da556222373f6226ef1357d52c64e0a539352200074f6da23f8e424"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/.runstore/s5perm-w8s24@cascade-r12-seed1002-rep1.jsonl/jobs.jsonl",
+      "bytes": 675,
+      "sha256": "6134c7e346c10d60cdaef94822a30a52bca80735925e1d9db9cf302bbfd59ace"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/s5perm-w8s24@cascade-r12-seed1000-rep0.jsonl",
+      "bytes": 7383,
+      "sha256": "d5b16a2630efe05ee3a4d50ec30359cf108108e71e8dfcc99b3a36cbf8340dc0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/s5perm-w8s24@cascade-r12-seed1000-rep1.jsonl",
+      "bytes": 6875,
+      "sha256": "9ae6d2d17e52a7f0e01cb3eae1e52cb450ba46e4a4a994166e26dbe0fa12e42c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/s5perm-w8s24@cascade-r12-seed1001-rep0.jsonl",
+      "bytes": 7695,
+      "sha256": "b7aef7caf440fff93a081b57e624f3239fb88b25b676cf88a3ff90d4eb388ca6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/s5perm-w8s24@cascade-r12-seed1001-rep1.jsonl",
+      "bytes": 5838,
+      "sha256": "b8d91d17505b66893fa9c43aef696456e72c9225650dcade642c996b3573d105"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/s5perm-w8s24@cascade-r12-seed1002-rep0.jsonl",
+      "bytes": 7904,
+      "sha256": "022858fdbae3526e61aa6fece35ce67e92f6f5118ffb4b227999192f76bf9b6e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/raw/s5perm-w8s24@cascade-r12-seed1002-rep1.jsonl",
+      "bytes": 7397,
+      "sha256": "7331c256e144035d3da8464d9653bb4a8e36f928d488eca63fa3bb8680e84dfc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/trajectory-summary.json",
+      "bytes": 437,
+      "sha256": "0fe8aa3bf7d8d4c8b523c1d9b425303afe73f08db3d14753f64aa543c1a0c0de"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-s5-cascade-r12-v1/trajectory-summary.md",
+      "bytes": 354,
+      "sha256": "8f4ddf6bd72ab315c52a0867779577d7b41cbb3d746163e1d8c9794af9464c04"
+    }
+  ]
+}

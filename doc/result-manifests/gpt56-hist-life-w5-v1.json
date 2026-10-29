@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-hist-life-w5-v1-complete",
+  "created_at": "2026-07-31T03:48:34.514300+00:00",
+  "git_commit": "e9b7172ee0c31fb0276461862387c28b0ca904ab",
+  "result_root": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1",
+  "file_count": 12,
+  "total_bytes": 34358,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1/logs/life-w5s24-seed1000-rep0.log",
+      "bytes": 191,
+      "sha256": "1048c8918276986b96c249c12ada7e68c48f0ffdbec3694ef5c93cab21f054ae"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1/logs/life-w5s24-seed1000-rep1.log",
+      "bytes": 191,
+      "sha256": "82c4d2b4b9a6c4269717bc6d0f8d9a64c0a114cba00e08833e452986415125de"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1/logs/life-w5s24-seed1001-rep0.log",
+      "bytes": 191,
+      "sha256": "5cbb0b03e3806b76db6af6815dd23c25ae5baf79fb3a9e3aeaf5ab0bc4b3621f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1/logs/life-w5s24-seed1001-rep1.log",
+      "bytes": 191,
+      "sha256": "210037b41c1f56baf6cf338f85a4dd8e15c4fe16c5457a21ee4a3e3edd595010"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1/logs/life-w5s24-seed1002-rep0.log",
+      "bytes": 191,
+      "sha256": "48043e8507e814d6b204592ca3ad48068c25a8fc00d4fe0d36ee2136e6854ef0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1/logs/life-w5s24-seed1002-rep1.log",
+      "bytes": 191,
+      "sha256": "1fe7f91c1115e2452cd33cf2f780dcc33816f17a0c965a96506a274a0f7f42a3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1/raw/life-w5s24-seed1000-rep0.jsonl",
+      "bytes": 5686,
+      "sha256": "d842e60430429294ec868ec268840307d9d9b909ff5391d11f9e785fa88544b5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1/raw/life-w5s24-seed1000-rep1.jsonl",
+      "bytes": 5628,
+      "sha256": "4e41146629565f512224761c4ca57cca5d7ba0dc2952c889e8e1a72723088e06"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1/raw/life-w5s24-seed1001-rep0.jsonl",
+      "bytes": 5542,
+      "sha256": "2fdccc69f6e0622af5a8cd5935615d580d080a124ddef9c0a55d74217160e0db"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1/raw/life-w5s24-seed1001-rep1.jsonl",
+      "bytes": 5372,
+      "sha256": "6669b0bbee2a3826e6d71ec4fdac0d4dc6d61f575c62891d639cc67e69f59780"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1/raw/life-w5s24-seed1002-rep0.jsonl",
+      "bytes": 5554,
+      "sha256": "9f3d48a2835782aea0c41b58d8e3b2bc78253884334d2efbefbf4e7e746ad393"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-life-w5-v1/raw/life-w5s24-seed1002-rep1.jsonl",
+      "bytes": 5430,
+      "sha256": "2b8141713a6359324ef7e42710573b34c227c0b3b0271f7d5ef9bda8e7611269"
+    }
+  ]
+}

@@ -1,0 +1,629 @@
+"""模型客户端。
+
+- `GLMClient`：走智谱的 Anthropic 兼容端点（默认 glm-5.2），与 forecast_agent 同路径。
+- `AzureResponsesClient`：走本机免 key Azure Responses 代理，用于 GPT-5.6-SOL。
+- `LocalChatClient`：走本机 `:4242` 的 OpenAI Chat Completions 兼容代理。
+- `MockClient`：以 oracle 为基础按给定单步错误率注入错误，用来端到端验证流水线，
+  并作为"已知 p 的合成模型"检验 H@k 拟合与 hazard 估计是否无偏。
+
+成本记账一律从 API 返回的 usage 取；mock 用 tiktoken 估算。
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import time
+from dataclasses import dataclass, field
+
+from task_generator.core.budget import ntok
+from task_generator.core.util import rng_for
+
+# 每百万 token 价格（美元），仅用于报告 CPRS；按需覆盖。
+PRICES = {
+    "glm-5.2": (0.6, 2.2),
+    "glm-4.6": (0.29, 1.14),
+    # 当前通道由 Azure 内部资源提供。费率未对外定义，不伪造美元数。
+    "gpt-5.6-sol": (0.0, 0.0),
+    "mock": (0.0, 0.0),
+}
+
+
+@dataclass
+class Usage:
+    prompt_tok: int = 0
+    completion_tok: int = 0
+    reasoning_tok: int = 0
+    wall_ms: float = 0.0
+    calls: int = 0
+
+    def add(self, o: "Usage") -> None:
+        self.prompt_tok += o.prompt_tok
+        self.completion_tok += o.completion_tok
+        self.reasoning_tok += o.reasoning_tok
+        self.wall_ms += o.wall_ms
+        self.calls += o.calls
+
+    def usd(self, model: str) -> float:
+        pin, pout = PRICES.get(model, (0.0, 0.0))
+        return (self.prompt_tok * pin + (self.completion_tok + self.reasoning_tok) * pout) / 1e6
+
+
+@dataclass
+class Reply:
+    text: str
+    usage: Usage = field(default_factory=Usage)
+    stop_reason: str | None = None  # "max_tokens" ⇒ 预算耗尽，不是执行错误（V2 护栏）
+
+
+class AzureResponsesClient:
+    """GPT-5.6-SOL through the local keyless Azure Responses proxy.
+
+    The proxy owns Azure AD authentication and backend failover.  This client
+    deliberately speaks the Responses wire format directly instead of routing
+    through a Chat Completions compatibility layer: reasoning effort and usage
+    accounting then match the actual deployment, and no API key is required.
+    """
+
+    RETRY_STATUS = (408, 409, 425, 429, 500, 502, 503, 504, 529)
+    # 4xx 一般不该重试（多半是请求写错），但**部署抖动**会以 404 DeploymentNotFound 出现：
+    # 2026-08-11 实测 `gpt-5.4-pro` 连跑 50 步全对，第 51 步 404，而当时手工连测三次都是 200。
+    # 那条 run 被正确标成 infra_status=failed（数据没被污染），但白费了 4,600 秒模型时间。
+    #
+    # ⚠️ 同一个错误文本也表示「从未部署」（`gpt-5` 就是，永久 404）。所以只做**有界**重试：
+    # 抖动能恢复；永久未部署的模型在第 1 步花掉几十秒后清晰失败，冒烟测就能抓到。
+    RETRY_BODY_CODES = ("DeploymentNotFound",)
+    EFFORTS = {"minimal", "low", "medium", "high", "max"}
+
+    def _retryable(self, response) -> bool:
+        """这个响应该不该重试。抽成方法是为了让测试能打**真的**这条路径。
+
+        先前的测试只断言 `RETRY_BODY_CODES` 这个常量存在、然后在测试里自己把判断重写了一遍 ——
+        于是请求循环完全不理这个常量，测试照样通过。又一个不会失败的检查。
+        """
+        if response.status_code in self.RETRY_STATUS:
+            return True
+        return response.status_code == 404 and any(
+            c in response.text for c in self.RETRY_BODY_CODES)
+
+    def __init__(
+        self,
+        model: str = "gpt-5.6-sol",
+        reasoning_effort: str = "high",
+        max_retries: int = 6,
+        retry_base_seconds: float = 2.0,
+        timeout_s: float = 300.0,
+        base_url: str | None = None,
+        service_tier: str | None = "priority",
+    ):
+        import httpx
+
+        # `None` = 该部署不支持推理参数，请求里整个省掉（见 respond() 的说明）
+        if reasoning_effort is not None and reasoning_effort not in self.EFFORTS:
+            raise ValueError(f"unsupported reasoning effort: {reasoning_effort}")
+        self.model = model
+        self.reasoning_effort = reasoning_effort
+        self.service_tier = service_tier
+        self.max_retries = max_retries
+        self.retry_base = retry_base_seconds
+        self.base_url = (
+            base_url or os.environ.get("AZURE_GPT56_BASE_URL", "http://127.0.0.1:9877")
+        ).rstrip("/")
+        self.cli = httpx.Client(timeout=timeout_s, headers={"Authorization": "Bearer dummy"})
+        self.warnings: list[str] = []
+
+    @staticmethod
+    def _output_text(payload: dict) -> str:
+        chunks = []
+        for item in payload.get("output") or []:
+            if item.get("type") != "message":
+                continue
+            for content in item.get("content") or []:
+                if content.get("type") in ("output_text", "text") and content.get("text"):
+                    chunks.append(content["text"])
+        return "".join(chunks)
+
+    @staticmethod
+    def _render_structured(text: str, marker: str) -> str:
+        try:
+            obj = json.loads(text)
+        except (TypeError, ValueError):
+            return text
+        if marker == "SIG" and isinstance(obj, dict) and isinstance(obj.get("sig"), list):
+            return "SIG: " + " ".join(str(int(x)) for x in obj["sig"])
+        if marker == "STATE" and isinstance(obj, dict) and "state" in obj:
+            state = str(obj["state"])
+            if state.lstrip().startswith("STATE:"):
+                state = state[state.find("STATE:") + len("STATE:") :].lstrip("\r\n ")
+            return "STATE:\n" + state
+        return text
+
+    def chat(
+        self,
+        messages: list[dict],
+        max_tokens: int = 4096,
+        oracle: str | None = None,
+        marker: str = "SIG",
+        schema: dict | None = None,
+    ) -> Reply:
+        del oracle  # 真实模型绝不可见 oracle
+        body: dict = {
+            "model": self.model,
+            "input": [
+                {"role": m["role"], "content": str(m.get("content", ""))} for m in messages
+            ],
+            "max_output_tokens": max_tokens,
+            "store": False,
+        }
+        # 非推理型部署（gpt-4o / gpt-4.1 …）会对 `reasoning.effort` 直接返回 HTTP 400
+        # `unsupported_parameter`。要跨模型比断裂曲线就必须能把这个参数**省掉**，
+        # 而不是给每个模型硬编码一张支持表——省掉时同时把档位记为 None，避免
+        # 报表里把「不支持推理」和「推理档位=high」混成一格（那正是 runs-tuzi 作废的原因）。
+        if self.reasoning_effort is not None:
+            body["reasoning"] = {"effort": self.reasoning_effort}
+        if self.service_tier:
+            body["service_tier"] = self.service_tier
+        if schema is not None:
+            body["text"] = {
+                "format": {
+                    "type": "json_schema",
+                    "name": "report_state",
+                    "schema": schema,
+                    "strict": True,
+                }
+            }
+
+        t0 = time.perf_counter()
+        last: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            try:
+                response = self.cli.post(f"{self.base_url}/responses", json=body)
+                if self._retryable(response) and attempt < self.max_retries:
+                    time.sleep(min(self.retry_base * (2**attempt), 45.0))
+                    continue
+                if response.status_code >= 400:
+                    # Preserve validation details in resumable experiment rows.
+                    raise RuntimeError(
+                        f"Azure Responses HTTP {response.status_code}: {response.text[:1000]}"
+                    )
+                payload = response.json()
+                break
+            except Exception as exc:  # httpx exposes several transport subclasses
+                last = exc
+                if isinstance(exc, RuntimeError) and str(exc).startswith("Azure Responses HTTP"):
+                    raise
+                status = getattr(getattr(exc, "response", None), "status_code", None)
+                if (status in self.RETRY_STATUS or status is None) and attempt < self.max_retries:
+                    time.sleep(min(self.retry_base * (2**attempt), 45.0))
+                    continue
+                raise
+        else:  # pragma: no cover
+            raise last if last else RuntimeError("Azure Responses retries exhausted")
+
+        ms = (time.perf_counter() - t0) * 1000
+        text = self._output_text(payload)
+        if schema is not None:
+            text = self._render_structured(text, marker)
+        usage = payload.get("usage") or {}
+        output = int(usage.get("output_tokens") or 0)
+        details = usage.get("output_tokens_details") or {}
+        reasoning = int(details.get("reasoning_tokens") or 0)
+        incomplete = payload.get("incomplete_details") or {}
+        stop = incomplete.get("reason") if payload.get("status") == "incomplete" else None
+        if stop == "max_output_tokens":
+            stop = "max_tokens"
+        return Reply(
+            text=text,
+            usage=Usage(
+                int(usage.get("input_tokens") or 0),
+                max(output - reasoning, 0),
+                reasoning,
+                ms,
+                1,
+            ),
+            stop_reason=stop or payload.get("status"),
+        )
+
+
+class GLMClient:
+    """GLM via 智谱的 **Anthropic 兼容端点**（与 forecast_agent 同一条已验证的路径）。
+
+    要点（全部来自 forecast_agent 的实测教训）：
+    - key 读 `GLM_API_KEY`（兼容 `ZHIPU_API_KEY`）；base_url = /api/anthropic；
+    - **配额与同机其他检出共享**：实测 48 并发 -> 41 次 `429 rate_limit_error 1302`。
+      本 runner 本身是串行的，但仍按 429/5xx 重试并做确定性退避（不用 random，
+      以免破坏可复现性）；
+    - thinking 开关走 extra_body，若端点不接受则自动降级为不带该参数并记一次警告。
+    """
+
+    BASE = "https://open.bigmodel.cn/api/anthropic"
+    RETRY_STATUS = (408, 409, 425, 429, 500, 502, 503, 504, 529)
+
+    def __init__(
+        self,
+        model: str = "glm-5.2",
+        thinking_budget: int | None = None,
+        temperature: float = 0.0,
+        max_retries: int = 6,
+        retry_base_seconds: float = 2.0,
+        timeout_s: float = 1200.0,
+    ):
+        import anthropic
+
+        key = os.environ.get("GLM_API_KEY") or os.environ.get("ZHIPU_API_KEY")
+        if not key:
+            raise RuntimeError("缺少 GLM_API_KEY / ZHIPU_API_KEY")
+        base = os.environ.get("GLM_BASE_URL", self.BASE)
+        self.cli = anthropic.Anthropic(api_key=key, base_url=base, max_retries=0, timeout=timeout_s)
+        self.model, self.b, self.temperature = model, thinking_budget, temperature
+        self.max_retries, self.retry_base = max_retries, retry_base_seconds
+        self._thinking_ok = thinking_budget is not None
+        self.warnings: list[str] = []
+
+    @staticmethod
+    def _status(exc: Exception) -> int | None:
+        for obj in (exc, getattr(exc, "response", None)):
+            c = getattr(obj, "status_code", None) or getattr(obj, "status", None)
+            if isinstance(c, int):
+                return c
+        return None
+
+    def _backoff(self, attempt: int) -> float:
+        """确定性退避：2^attempt * base，加一个由 attempt 派生的固定抖动。"""
+        jitter = (rng_for(attempt, "backoff").random() * 0.5) + 0.75
+        return min(self.retry_base * (2**attempt) * jitter, 60.0)
+
+    def chat(
+        self,
+        messages: list[dict],
+        max_tokens: int = 4096,
+        oracle: str | None = None,
+        marker: str = "SIG",
+        schema: dict | None = None,
+    ) -> Reply:
+        """schema 非空 ⇒ 强制 tool_use 结构化输出：解析失败这一类污染从源头消失。
+
+        返回值仍渲染成 `SIG: ...` / `STATE:\n...` 的文本，判分层无需改动。
+        """
+        del oracle  # 真实模型看不到真值
+        sys_txt = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+        turns = [{"role": m["role"], "content": m["content"]} for m in messages if m["role"] != "system"]
+        kwargs: dict = dict(
+            model=self.model,
+            max_tokens=max_tokens,
+            temperature=self.temperature,
+            messages=turns,
+        )
+        if sys_txt:
+            kwargs["system"] = sys_txt
+        if schema is not None:
+            kwargs["tools"] = [
+                {"name": "report_state", "description": "汇报执行后的状态", "input_schema": schema}
+            ]
+            kwargs["tool_choice"] = {"type": "tool", "name": "report_state"}
+
+        t0 = time.perf_counter()
+        last: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            try:
+                kw = dict(kwargs)
+                if self._thinking_ok:
+                    kw["extra_body"] = {
+                        "thinking": {"type": "enabled" if (self.b or 0) > 0 else "disabled"}
+                    }
+                # 大 max_tokens（thinking 臂必需）下 SDK 强制流式，统一走 stream
+                with self.cli.messages.stream(**kw) as st:
+                    r = st.get_final_message()
+                break
+            except Exception as e:  # noqa: BLE001
+                st = self._status(e)
+                if self._thinking_ok and st == 400:
+                    self._thinking_ok = False  # 端点不接受 thinking 参数：降级重试
+                    self.warnings.append("thinking 参数被拒，已降级为默认模式")
+                    continue
+                last = e
+                if st in self.RETRY_STATUS and attempt < self.max_retries:
+                    time.sleep(self._backoff(attempt))
+                    continue
+                raise
+        else:  # pragma: no cover
+            raise last  # type: ignore[misc]
+
+        ms = (time.perf_counter() - t0) * 1000
+        text = "".join(
+            b.text for b in r.content if getattr(b, "type", "") == "text" and hasattr(b, "text")
+        )
+        if schema is not None:  # 结构化：从 tool_use 取，渲染成判分层认识的格式
+            for b in r.content:
+                if getattr(b, "type", "") == "tool_use":
+                    inp = b.input or {}
+                    if "sig" in inp:
+                        text = "SIG: " + " ".join(str(int(x)) for x in inp["sig"])
+                    elif "state" in inp:
+                        text = "STATE:\n" + str(inp["state"])
+                    break
+        think = "".join(
+            getattr(b, "thinking", "") for b in r.content if getattr(b, "type", "") == "thinking"
+        )
+        u = r.usage
+        out_tok = int(getattr(u, "output_tokens", 0) or 0)
+        # Anthropic 口径把思考计入 output_tokens；按文本比例拆分只为报表可读
+        think_tok = ntok(think) if think else 0
+        return Reply(
+            text,
+            Usage(
+                int(getattr(u, "input_tokens", 0) or 0),
+                max(out_tok - think_tok, 0),
+                think_tok,
+                ms,
+                1,
+            ),
+            stop_reason=getattr(r, "stop_reason", None),
+        )
+
+
+class MockClient:
+    """合成模型：以概率 (1-p) 注入一个**判分可见**的错误。用于验证流水线与拟合器。
+
+    注入必须在判分通道里可见，否则合成自检本身有偏。早先的实现是在渲染文本上做
+    字符级手术，漏洞是域相关的：扫雷每行是无空格串 `??3?`，翻转表把 `?` 映射回
+    `?`（恒等），于是标称 p=0.80 实测 p̂=0.975——**87% 的注入是空操作**，s5perm 偏
+    +0.076。现在改为对**状态结构**做扰动（复用闸门 h 的扰动族），并逐个候选校验
+    "扰动后在当前通道上确实判错"，做不到就换一个候选。
+    """
+
+    model = "mock"
+
+    def __init__(self, p_step: float = 0.9, seed: int = 0, tag: str = ""):
+        # tag 必须随 (实例, 臂, 重复) 变化，否则所有 run 共用同一条随机流
+        self.p, self.seed, self.tag, self.i = p_step, seed, tag, 0
+        self._sys = self._truth = None
+        self._channel = "snapshot"
+        self.invisible_fallbacks = 0  # 结构扰动全都不可见时的兜底次数（应为 0）
+
+    def set_truth(self, system, state, channel: str) -> None:
+        """runner 每步调用（只有 mock 实现）：把结构化真值交给合成模型。"""
+        self._sys, self._truth, self._channel = system, state, channel
+
+    def _structural_error(self, rng) -> str | None:
+        """返回一个在当前通道上必定判错的回复正文；找不到则 None。"""
+        from task_generator.core.perturb import FAMILIES
+        from task_generator.core.util import canon, gradable_of
+
+        sysm, truth = self._sys, self._truth
+        if sysm is None or truth is None:
+            return None
+        base = canon(gradable_of(sysm, truth))
+        names = sorted(FAMILIES)
+        for _ in range(40):
+            # 扰动后的状态可能非法（s5perm 的置换值越界等），域的 render/signature
+            # 会直接抛异常。这个异常若逸出，run_instance 会把它当致命错误并**截断整条
+            # run**——实测让 s5perm 少了 127/1440 步并带来 +0.03 的偏差。一律换候选。
+            try:
+                bad = FAMILIES[rng.choice(names)](truth, rng)
+                if bad is None or canon(gradable_of(sysm, bad)) == base:
+                    continue
+                if self._channel == "signature":
+                    if sysm.signature(bad) == sysm.signature(truth):
+                        continue  # 该通道对此扰动盲：换一个候选
+                    return " ".join(str(x) for x in sysm.signature(bad))
+                text = sysm.render(bad)
+                parsed = sysm.parse_state(text)  # 必须仍可解析，否则注入的是格式失败
+            except Exception:  # noqa: BLE001
+                continue
+            if parsed is None or canon(gradable_of(sysm, parsed)) == base:
+                continue
+            return text
+        return None
+
+    @staticmethod
+    def _text_surgery(text: str, rng) -> str:
+        """兜底：旧的字符级手术。可能不可见，所以只在结构扰动失败时使用。"""
+        lines = text.split("\n")
+        li = rng.randrange(len(lines) - 1, len(lines)) if len(lines) == 1 else rng.randrange(1, len(lines))
+        toks = lines[li].split()
+        if not toks:
+            return text
+        j = rng.randrange(len(toks))
+        try:
+            toks[j] = str(int(toks[j]) + rng.choice([-1, 1]))
+        except ValueError:  # 非数字：翻一个字符（棋盘/网格类）
+            t = toks[j]
+            c = rng.randrange(len(t))
+            flip = {".": "#", "#": ".", "X": "O", "O": "X"}.get(t[c], "?")
+            toks[j] = t[:c] + flip + t[c + 1 :]
+        lines[li] = " ".join(toks)
+        return "\n".join(lines)
+
+    def chat(
+        self,
+        messages: list[dict],
+        max_tokens: int = 4096,
+        oracle: str | None = None,
+        marker: str = "SIG",
+        schema: dict | None = None,
+    ) -> Reply:
+        del schema
+        self.i += 1
+        truth = oracle or ""  # 仅 mock 可见的真值
+        rng = rng_for(self.seed, "mock", self.tag, str(self.i))
+        body = truth
+        if rng.random() > self.p and truth:
+            bad = self._structural_error(rng)
+            if bad is not None:
+                body = bad
+            else:
+                self.invisible_fallbacks += 1
+                body = self._text_surgery(truth, rng)
+        text = (f"{marker}: " + body) if marker == "SIG" else (f"{marker}:\n" + body)
+        pt = sum(ntok(str(m.get("content", ""))) for m in messages)
+        return Reply(text, Usage(pt, ntok(text), 0, 1.0, 1))
+
+
+class OAIClient:
+    """OpenAI 兼容端点（tu-zi 聚合器等）。用于跨模型区分度对比。
+
+    与 GLMClient 相同的重试/退避口径；usage 里的 reasoning_tokens 单独记账，
+    这样"模型"与"思考量"这两个自变量不会在事后被混在一起。
+    """
+
+    RETRY_STATUS = (408, 409, 425, 429, 500, 502, 503, 504, 529)
+
+    def __init__(
+        self,
+        model: str,
+        thinking_budget: int | None = None,
+        temperature: float = 0.0,
+        max_retries: int = 5,
+        retry_base_seconds: float = 2.0,
+        timeout_s: float = 900.0,
+        api_key: str | None = None,
+        base_url: str | None = None,
+    ):
+        from openai import OpenAI
+
+        key = api_key or os.environ.get("TUZI_KEY") or os.environ.get("OPENAI_API_KEY")
+        if not key:
+            raise RuntimeError("缺少 TUZI_KEY / OPENAI_API_KEY")
+        base = base_url or os.environ.get("TUZI_BASE_URL", "https://api.tu-zi.com/v1")
+        self.cli = OpenAI(api_key=key, base_url=base, max_retries=0, timeout=timeout_s)
+        self.model, self.b, self.temperature = model, thinking_budget, temperature
+        self.max_retries, self.retry_base = max_retries, retry_base_seconds
+        self.warnings: list[str] = []
+        self._no_temp = False  # 部分推理模型不接受 temperature
+
+    @staticmethod
+    def _status(exc: Exception) -> int | None:
+        for obj in (exc, getattr(exc, "response", None)):
+            c = getattr(obj, "status_code", None) or getattr(obj, "status", None)
+            if isinstance(c, int):
+                return c
+        return None
+
+    def chat(
+        self,
+        messages: list[dict],
+        max_tokens: int = 4096,
+        oracle: str | None = None,
+        marker: str = "SIG",
+        schema: dict | None = None,
+    ) -> Reply:
+        del oracle, marker
+        msgs = [{"role": m["role"], "content": m["content"]} for m in messages]
+        t0 = time.perf_counter()
+        last: Exception | None = None
+        attempt = 0
+        while attempt <= self.max_retries:
+            kw: dict = {"model": self.model, "messages": msgs, "max_tokens": max_tokens}
+            if not self._no_temp:
+                kw["temperature"] = self.temperature
+            if self.b is not None:
+                # 串行预算必须显式控制：同一模型默认模式可能 0 reasoning token，
+                # 与另一模型的高 effort 相比就不是"模型差异"而是"预算差异"。
+                kw["extra_body"] = {
+                    "reasoning_effort": {0: "minimal", 1: "low", 2: "medium", 3: "high"}.get(
+                        int(self.b), "high"
+                    )
+                }
+            if schema is not None:
+                kw["tools"] = [
+                    {
+                        "type": "function",
+                        "function": {
+                            "name": "report_state",
+                            "description": "汇报执行后的状态",
+                            "parameters": schema,
+                        },
+                    }
+                ]
+                kw["tool_choice"] = {"type": "function", "function": {"name": "report_state"}}
+            try:
+                r = self.cli.chat.completions.create(**kw)
+                break
+            except Exception as e:  # noqa: BLE001
+                last = e
+                st, msg = self._status(e), str(e)
+                # 参数不被接受时的降级**不消耗重试次数**，否则会把 attempt 用光后
+                # 带着未绑定的 r 掉出循环（曾表现为 UnboundLocalError 掩盖真实错误）
+                if st == 400 and "reasoning_effort" in msg and self.b is not None:
+                    self.b = None  # 端点不接受 effort：降级并记录，不静默混淆
+                    self.warnings.append("该模型不接受 reasoning_effort，已去掉")
+                    continue
+                if st == 400 and ("temperature" in msg or "max_tokens" in msg) and not self._no_temp:
+                    self._no_temp = True
+                    self.warnings.append("该模型不接受 temperature，已去掉")
+                    continue
+                if st in self.RETRY_STATUS and attempt < self.max_retries:
+                    time.sleep(min(self.retry_base * (2**attempt), 45.0))
+                    attempt += 1
+                    continue
+                raise
+        else:
+            raise last if last else RuntimeError("重试次数耗尽且无异常记录")
+        ms = (time.perf_counter() - t0) * 1000
+        ch = r.choices[0].message
+        text = ch.content or ""
+        if schema is not None and getattr(ch, "tool_calls", None):
+            import json as _json
+
+            try:
+                inp = _json.loads(ch.tool_calls[0].function.arguments or "{}")
+                if "sig" in inp:
+                    text = "SIG: " + " ".join(str(int(x)) for x in inp["sig"])
+                elif "state" in inp:
+                    text = "STATE:\n" + str(inp["state"])
+            except Exception:  # noqa: BLE001
+                pass
+        if not text:
+            text = getattr(ch, "reasoning_content", "") or ""
+        u = r.usage
+        det = getattr(u, "completion_tokens_details", None)
+        # OpenAI exposes this inside completion_tokens_details; several local
+        # compatibility proxies expose the same count directly on usage.
+        reasoning = int(
+            (getattr(det, "reasoning_tokens", 0) if det else 0)
+            or getattr(u, "reasoning_tokens", 0)
+            or 0
+        )
+        return Reply(
+            text,
+            Usage(
+                int(u.prompt_tokens or 0),
+                max(int(u.completion_tokens or 0) - reasoning, 0),
+                reasoning,
+                ms,
+                1,
+            ),
+            stop_reason=r.choices[0].finish_reason,
+        )
+
+
+class LocalChatClient(OAIClient):
+    """Keyless client for the workspace-local Chat Completions proxy.
+
+    Keeping this endpoint separate from ``tuzi`` prevents an ambient API key or
+    base-URL environment variable from silently changing an experiment route.
+    The proxy ignores the dummy credential and owns upstream authentication.
+    """
+
+    BASE = "http://127.0.0.1:4242/v1"
+
+    def __init__(
+        self,
+        model: str,
+        thinking_budget: int | None = None,
+        temperature: float = 0.0,
+        max_retries: int = 5,
+        retry_base_seconds: float = 2.0,
+        timeout_s: float = 900.0,
+    ):
+        super().__init__(
+            model=model,
+            thinking_budget=thinking_budget,
+            temperature=temperature,
+            max_retries=max_retries,
+            retry_base_seconds=retry_base_seconds,
+            timeout_s=timeout_s,
+            api_key="local",
+            base_url=self.BASE,
+        )

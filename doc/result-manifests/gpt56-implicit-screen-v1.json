@@ -1,0 +1,1011 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-implicit-screen-v1-complete",
+  "created_at": "2026-07-31T05:00:29.887226+00:00",
+  "git_commit": "6edb876fc6d058874820c76acb3edff6cc5273f9",
+  "result_root": "results/experiments/2026-07-31-gpt56-implicit-screen-v1",
+  "file_count": 200,
+  "total_bytes": 1707027,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/logs/filesys-w6s24@acl.log",
+      "bytes": 3097,
+      "sha256": "e84438bce99404df0b56f086fdf14e0d3a256fb65fb2f28b00fc706ce4d2cbaf"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/logs/s5perm-w8s24@cascade.log",
+      "bytes": 3101,
+      "sha256": "625f1a973487cac7772266782d2e4d768041654e684c0cbcf29138db2e9da453"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/082f81e92a49e203f428.json",
+      "bytes": 13097,
+      "sha256": "afd241a1afc20480640a14b24e8e9e4da72f3aa7ae5f9e1d58c501166682983f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/0e78d50b30b772a2a4a7.json",
+      "bytes": 13099,
+      "sha256": "3004f93f5180f357343eb818406eab5d28ad00ff846605f2df56c9f286754a8c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/12d9868da9723968d511.json",
+      "bytes": 13114,
+      "sha256": "4c5c717a708a45c83e5d8cbee3278e4a96ef8dbab16a5f71e0f380cf8a4213fe"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/14356f84626a7e215f1d.json",
+      "bytes": 13077,
+      "sha256": "0b416b45e2b9545ed1ae73a6e4d5a8dda04d01ed6262111a05947f8c2ada6115"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/14d63f5bf3a18089fe39.json",
+      "bytes": 13114,
+      "sha256": "15e54eb595420e8857a0df38fc9a044b188671a18fdf244ef0c2e3bc9ed85db1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/1a11e29f6513f99f64d1.json",
+      "bytes": 13114,
+      "sha256": "ae621ab37e67e71f27c4d954b990099f8224ff028c6a94a134b9aaf1a28813ab"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/1d8efc9aa43f7d7abfcc.json",
+      "bytes": 13098,
+      "sha256": "6d38abbd234cfb58bba671853b744d3ea628d72ddef51d26b5d78d0782381407"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/1e4666a0a9ff14ed2dd0.json",
+      "bytes": 13078,
+      "sha256": "11a79f59f96401e4d887227435e8fa4057704127059c85d2377b3ff74f3e632c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/1f6a544e8444a38acc20.json",
+      "bytes": 13079,
+      "sha256": "ffe6d31f9488d3a50d4b191000fcee1a1bf3b50c6f959e9028c8499313c96b4e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/291f690f1487e7f9e4bf.json",
+      "bytes": 13077,
+      "sha256": "287eaffcf4ac0cef05708589e7ff4c39e3dcf499ecdcf5929c7428c6b14e23b3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/36d20713a605c05c78c6.json",
+      "bytes": 13112,
+      "sha256": "f364186d05838e31c5406d4c092a46fc307039a2a435c268c6d7385b4fc1453b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/40d043211afeae48d2c1.json",
+      "bytes": 13114,
+      "sha256": "1ad2a68d8c2736268b61aa6211dae264680e94104a3cc6d442e27ec270ebf324"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/541e35427f4440d31b8e.json",
+      "bytes": 13114,
+      "sha256": "73a22221fd5875dbc96e891075429efb17fe61b5d085fd258212c41a89641050"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/59c4e3d6a11b9945aa91.json",
+      "bytes": 13112,
+      "sha256": "f127891136cca542dd0fdeb750dd2f6e70cb50bacfc747203f46daf3fa385906"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/5f244ac54e767d051499.json",
+      "bytes": 13113,
+      "sha256": "a1427fc739075a839e461d05021350ca30411da2110a00ac5b6c4a2ec8d11927"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/6103791a021e9c8eac3d.json",
+      "bytes": 13098,
+      "sha256": "a762166dc26f728a6f4add1efb997ca0a531cb8f7c0ed150a78d0705df6b423a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/6142ca6a40092b524721.json",
+      "bytes": 13114,
+      "sha256": "18a144021f86b97ab73153f07f236721d881bd527cc83aa976209726a6d7bf57"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/7023dde14e894c34aa84.json",
+      "bytes": 13113,
+      "sha256": "55ecb24a72b19cdaec8f5b95b61df90a648ed50d630c28d92a8cf8f4eb8823c0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/73a7137058988d957ec4.json",
+      "bytes": 13078,
+      "sha256": "28e48e06fcf847e87c0860b428876889ecffdfd5fe867c3dfe93b786abc41510"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/778124a221938150a79f.json",
+      "bytes": 13113,
+      "sha256": "f53270301778c574a2197f9f5f769465db1f47ed569c363547ce001f4a8c6588"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/873656e965d3fff34a22.json",
+      "bytes": 13113,
+      "sha256": "926cf851c90da76b382c12f3b880d094b318534983a01d70d7fcf0278f027a88"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/8924172fef72ca47c588.json",
+      "bytes": 13115,
+      "sha256": "9230f517a80cf616ad15f1fc26bc9fe877de8f4a93ac4965e2b23b5a478549a5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/8ac0494d3ca481e307ff.json",
+      "bytes": 13114,
+      "sha256": "07b4771fa6ea8967a2fdd7d5eea9ce912962a4e079004b9679833541235394e3"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/9386aac9af2df21715b3.json",
+      "bytes": 13113,
+      "sha256": "6cca04d01a65076d05ed6e54cab154545349be03df0c3e62a91c052fd148386e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/9e04a681963bdc8c69b6.json",
+      "bytes": 13079,
+      "sha256": "4d798366fedf77d82c0857e01e9f3990a783d62692357777e27ee0b5a201374b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/9e0603a3c958371f5ffb.json",
+      "bytes": 13114,
+      "sha256": "447c1f5f908b811986ec38b6bf9f173aa4af5a889d8f4676752e34528ea7ee97"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/a57a91d01376366e9b6c.json",
+      "bytes": 13114,
+      "sha256": "9acbef877f19dad74c440333dd8a11c233fcd70a58ecfa0930328f4eb733b76e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/a9f10e326ca791a10a97.json",
+      "bytes": 13078,
+      "sha256": "083778e9edd4237a7d69e4d304c586a6fae02b3a86b249789c2c2b312e805050"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/b00b4414ff7618cb7679.json",
+      "bytes": 13113,
+      "sha256": "bc789bdfa6b681179057c5f6ce22c62a1ace6f86e267c7a6cc5695e266d8864d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/b6082e09b780970846eb.json",
+      "bytes": 13098,
+      "sha256": "a673c471399e0628c32d0707d3211e2cb86952daab5ac9bacdd4f95733a45a11"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/b6f8b634a93d8f117126.json",
+      "bytes": 13114,
+      "sha256": "3bee428c7225f26ce01f1ce276c290ceba6b3dfd0cfddb52f8f647d9a46fa566"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/bf42896a821b48145b7f.json",
+      "bytes": 13096,
+      "sha256": "125aa36360a19d00634cb0bf2ee33c07fa86e5a85536544c14c233bd7ef246d5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/c68be58d61477a2a5663.json",
+      "bytes": 13097,
+      "sha256": "4d44b0b8dd050cfb1f0d4d0393a18cb8547ab20d39d40afc9ed1e610a503c84a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/c816dfd646dd021bd09d.json",
+      "bytes": 13077,
+      "sha256": "d386e4734ef61fa1b41fd300fbb79cdcd5c40b8f82e173760184b3c22182618a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/c88bc0e773e4027f3dba.json",
+      "bytes": 13114,
+      "sha256": "db5566f5a2ffd0188caf1bd27c6a3490ad691dec9416febda036087be895b9f0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/ca05af4e13fe9c662f43.json",
+      "bytes": 13062,
+      "sha256": "4ed3b489ecdf8e6bc5ec15aaca6faf1d27d5d51c3210477dfa4657ac3bec2983"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/cb0ae3686965f82fe029.json",
+      "bytes": 13063,
+      "sha256": "939a7b7e95027701f8ef5f6fb36423796808aa5e3e3cfe078b78a46b82d44f21"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/d044b918711c1407c16e.json",
+      "bytes": 13060,
+      "sha256": "9b7aef6b770b4773cc781b31865de540d3aea31e1d1efdce3d22c1cf3470b830"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/d17ea1802c72242b48e3.json",
+      "bytes": 13113,
+      "sha256": "8d8e6b5355bf3953d5b9518adf9fdcf7a3d44ee15c75d480cb8b324c5cfad2b6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/d8f4d979d5476e6c3df4.json",
+      "bytes": 13078,
+      "sha256": "f59cdf121071b06a495fe2c0b02aa37fb922939559c48df20898c630e83f6606"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/db562487a836ba4d1718.json",
+      "bytes": 13061,
+      "sha256": "ba62ff3f716ebca7d6618224f5bcc9ed46615b7d5550d406c11d5e37405ba294"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/e47937c35c419130338a.json",
+      "bytes": 13078,
+      "sha256": "9d87e1d5939ec99d8fc2a382db668ce5378b6e83f001591539a6d628f5bc7b61"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/e525cc548d16e8acea53.json",
+      "bytes": 13077,
+      "sha256": "76c2ff3ce39d5a18c086506f9cbcdd864f931b5d8032b0a44d697676100001ce"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/e91bd4ac0fe502f0308e.json",
+      "bytes": 13078,
+      "sha256": "bbdf348256a80facccc43879592db3968584b8dfac763f4dc87f4a2cbfb391e6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/f1361508e7a18b86b174.json",
+      "bytes": 13115,
+      "sha256": "351deaf5bc9d897dc7984add28e810dec39d4f9c9e51862b0236adb9e039792d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/f7127719e919771483f0.json",
+      "bytes": 13113,
+      "sha256": "c33530ab91f188a5e9c06dfad394c5ddc05c834525f23b773d8e5e49b9979b2d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/fafbeb10c7c7bf327b23.json",
+      "bytes": 13097,
+      "sha256": "0713050f54d26ed0a3cd2cce1bd113d07a300d140e465dc0f3002a9e06137709"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/artifacts/fd41b32fb3bbb5a5eb49.json",
+      "bytes": 13115,
+      "sha256": "3aaf3aaeb8b83eb821ad58f233206b70ef827f07c331235134390d2bd1a3bc17"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/082f81e92a49e203f428.json",
+      "bytes": 756,
+      "sha256": "c30741b2aa14c6a992a7f7ad78443dbbd2e4b32eefb631ecc62132f31dd3f992"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/0e78d50b30b772a2a4a7.json",
+      "bytes": 757,
+      "sha256": "a32088a2e5398bf08fe0f6477b66cba5eb4aaaa4106a7a63622bb144f3410027"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/12d9868da9723968d511.json",
+      "bytes": 757,
+      "sha256": "fdf854cdb75a13307ab434661e757bb393ce6d3f6c39c7c3509a6555cdb6c178"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/14356f84626a7e215f1d.json",
+      "bytes": 757,
+      "sha256": "1b7043913eec3a18248f3f0db3fdeaad9ffe9c81fc90bcb0b38ef8ce1c19720c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/14d63f5bf3a18089fe39.json",
+      "bytes": 756,
+      "sha256": "2c6e972edc1a0d04e3edf9034e07c88fd3f5bcd5770d14625c568788aa405a16"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/1a11e29f6513f99f64d1.json",
+      "bytes": 757,
+      "sha256": "3f02efb0fadbd8c5e2c19d9ac90c2f3d8be0d984741eec951473e40aff4749a8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/1d8efc9aa43f7d7abfcc.json",
+      "bytes": 757,
+      "sha256": "cc551037e8345eb5e75e950ea0f8d7b2e48e68f4dec378082dddfd952a5e82e5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/1e4666a0a9ff14ed2dd0.json",
+      "bytes": 756,
+      "sha256": "0761dccaf1106add944c03db46f263b5d9ba3b65e922346dbfdef2ab32197836"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/1f6a544e8444a38acc20.json",
+      "bytes": 757,
+      "sha256": "e56893140b2be566fce8876b2a72989bbd03ecc8e71587e9e0b9a089530ee326"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/291f690f1487e7f9e4bf.json",
+      "bytes": 756,
+      "sha256": "c70dca878e743b4d74c8b28b2a25eb150cf65a33f643bb660acfb25365ba34d7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/36d20713a605c05c78c6.json",
+      "bytes": 756,
+      "sha256": "abae37d0f32ca5927469271a795c14c7c400ffa5a906b0a27ab37d208c3ca3f8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/40d043211afeae48d2c1.json",
+      "bytes": 756,
+      "sha256": "64bc715b8846dc72a98df8d8cd20ceb445a694373f37b819cae0333f2a646395"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/541e35427f4440d31b8e.json",
+      "bytes": 757,
+      "sha256": "2bbe174b66d0e405a9b596c5a88f9c6e16d380f1fc2c13f78688f233791bb25b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/59c4e3d6a11b9945aa91.json",
+      "bytes": 756,
+      "sha256": "9ffce053e08a27b2282877a980306ac0aa1626005e5254c5aa04455bd4690b68"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/5f244ac54e767d051499.json",
+      "bytes": 757,
+      "sha256": "d98acb254e4bd3df5c6aef6012958d54b3338dda21e3091756844181446f107f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/6103791a021e9c8eac3d.json",
+      "bytes": 757,
+      "sha256": "96ce46deec1fd9e8020f63331a8dc5a1dbc48c85053e640e5d61a964ccbf1e87"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/6142ca6a40092b524721.json",
+      "bytes": 757,
+      "sha256": "09023301dbb62422f981442a1588020fcd142331c591b22cf26140aa6e1d8ea5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/7023dde14e894c34aa84.json",
+      "bytes": 756,
+      "sha256": "9a571f33fbfb48ce053db2c327dfaad3ca0501beb2e1eb28f7bc8aa79a0743aa"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/73a7137058988d957ec4.json",
+      "bytes": 757,
+      "sha256": "21ce6b512b6ace3b9e4cc6d02bf0a81b325315d356c149a3ad2959b359f6e08d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/778124a221938150a79f.json",
+      "bytes": 757,
+      "sha256": "50ae89f6c90192e74a11252d50039630d7e5e04a28a1ce9a828b7e8f6754ecc2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/873656e965d3fff34a22.json",
+      "bytes": 757,
+      "sha256": "a245a43d876623f6b2bbca8f92c0f33863d27759d6a2126f72b4bdeccbd1af9d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/8924172fef72ca47c588.json",
+      "bytes": 757,
+      "sha256": "9ea244d524443fddfc502e1e1ecd49a4ad30f27cb863a5ef2adf58575a6cfe4a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/8ac0494d3ca481e307ff.json",
+      "bytes": 757,
+      "sha256": "de75e37f4bbcf576fb415d3106ffb1eaa00a49ddd6c5f9ed13d71acb9d6c8d43"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/9386aac9af2df21715b3.json",
+      "bytes": 757,
+      "sha256": "0f460756f36168faea042b8c590b806268c15a2a3495daca92961d5cd3b230f4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/9e04a681963bdc8c69b6.json",
+      "bytes": 757,
+      "sha256": "ed20d921ba2d998f7292793199a4836e2f98fdcc63960066a2948f95d4f76413"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/9e0603a3c958371f5ffb.json",
+      "bytes": 757,
+      "sha256": "b9c2e252fcce21e4b86315653be496f96806b5e706620a7261140be725428c4b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/a57a91d01376366e9b6c.json",
+      "bytes": 756,
+      "sha256": "05ce06fff78149dfb9737e21d66dc34d48ea27990055b2e1ffdabf4f80e23f81"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/a9f10e326ca791a10a97.json",
+      "bytes": 757,
+      "sha256": "b4ae69bb1303f8b7ce4051250f7fafb2d4ec881841d1f757eed6e71d579735ee"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/b00b4414ff7618cb7679.json",
+      "bytes": 757,
+      "sha256": "e073e8188c5fa1d1148aa7fda3341bd54c541ccfdfd39d76dc924126033c6246"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/b6082e09b780970846eb.json",
+      "bytes": 757,
+      "sha256": "4ee44e9e55134fd8bc75bc5d33de2315ccb59ddaec03096906f53da4bd1a7c63"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/b6f8b634a93d8f117126.json",
+      "bytes": 757,
+      "sha256": "4e258296ff77a51725d1c7787f64e9821c5c7caba01727f7721025a76077aad7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/bf42896a821b48145b7f.json",
+      "bytes": 756,
+      "sha256": "b3c579b8d66c1fae41fd3eda2e50682ab413162b7c46ec7b685518a0fef715a2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/c68be58d61477a2a5663.json",
+      "bytes": 756,
+      "sha256": "742a930a7bf7f1742afb97a9b9ae5062752fbdf92468e92300c91891ccfeda7f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/c816dfd646dd021bd09d.json",
+      "bytes": 756,
+      "sha256": "dd69780ef0e8b2e04448d985344e165a24fd83d4da895e48c07d3839b89f081b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/c88bc0e773e4027f3dba.json",
+      "bytes": 756,
+      "sha256": "2bab1ee657c7129645c603baecb908eb947258be31916192bc655551de15b031"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/ca05af4e13fe9c662f43.json",
+      "bytes": 757,
+      "sha256": "526252d94483b0570e00c0f9e00a3bab99abf1dc15190a7029cfc8772131ad74"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/cb0ae3686965f82fe029.json",
+      "bytes": 757,
+      "sha256": "68802623deef874a1d084d80eb700e9f380be0862fb61566120672e32a0d959c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/d044b918711c1407c16e.json",
+      "bytes": 756,
+      "sha256": "be3cef49e142ee4648a0417631f62f378c414012f8b84b0d1fc65c25f42fdbb9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/d17ea1802c72242b48e3.json",
+      "bytes": 757,
+      "sha256": "60b9f5b1210a9081f20541586479d0347bc745de7d137911d8c51f77b037e253"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/d8f4d979d5476e6c3df4.json",
+      "bytes": 756,
+      "sha256": "7b3f9918d6348bc6c6298cde73de0f6e5a4108f7ca3429269cd1ae06af183e96"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/db562487a836ba4d1718.json",
+      "bytes": 756,
+      "sha256": "cc104cf2b96fef0a048ee0c36459b9b040db1b13687efb2e6ee907e32c85a991"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/e47937c35c419130338a.json",
+      "bytes": 757,
+      "sha256": "fbf21b5b7c6af8a3692def05fd920f8ce86d4ebba555b4f88be42f4a97068324"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/e525cc548d16e8acea53.json",
+      "bytes": 757,
+      "sha256": "8f59809c29fde8dcab9932f259b581779549082e02ca368912c228ff7d755021"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/e91bd4ac0fe502f0308e.json",
+      "bytes": 757,
+      "sha256": "24f77002c5e9f3cd7bbac1abf8c13deea38e8c8cbd948aad0df1e9286f715761"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/f1361508e7a18b86b174.json",
+      "bytes": 757,
+      "sha256": "b7edf8559083dbffaa0ad9b805322bbebfd937f0f02cf6904810a0b46d009e67"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/f7127719e919771483f0.json",
+      "bytes": 756,
+      "sha256": "02d104de58fa13a85a1da58d49a3849751d2aad5f7679168a8830769ce097b12"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/fafbeb10c7c7bf327b23.json",
+      "bytes": 756,
+      "sha256": "59fb4ab8f57824c6cf478264efa01c90aace13a8e69e5c5d4d0ad33a92fc4424"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs/fd41b32fb3bbb5a5eb49.json",
+      "bytes": 757,
+      "sha256": "1a3914965e88454a2e94e529f00b056eca6f64aadad301bc68bb222fa01a079c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/filesys-w6s24@acl.jsonl/jobs.jsonl",
+      "bytes": 31422,
+      "sha256": "c09c3fe5e5fd3505e2d2cc4d0342646c3e389037e9a36f45fe307707ad58b502"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/0194c72b0500a85e6c74.json",
+      "bytes": 3180,
+      "sha256": "dbcc5f2e52531ed0fa388c7e9d0909eca86f1c959e7c9ac49017a1e0282e67e1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/13e244895946b181e124.json",
+      "bytes": 3184,
+      "sha256": "c45a9535946f5eebe9fc0c12f1de916e3c993fa765547bbf598533a98d2a9e2e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/1bf4f9663f810af33db4.json",
+      "bytes": 3185,
+      "sha256": "aeb4d5b117e0acea89df103a543e9fbd891c204e70edc53a6bf4b8439d979df1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/22e04db37314656a1015.json",
+      "bytes": 3196,
+      "sha256": "903cb374c451f750449739f8529b9fb2c101c55cd0d3e31258a2ebfc73d65265"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/2eab9d7e462e60f1da7d.json",
+      "bytes": 3197,
+      "sha256": "7b3a996703b37e1437aa797a0ad31d1ae5ce156ac10b7afed2f125b95eb6beca"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/30ef7391fce71551d49b.json",
+      "bytes": 3196,
+      "sha256": "d27bc74f5c92d6b07ebe33adc599759c38997f9e30bf0e305336732de105df18"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/35950242f0d37f40afc3.json",
+      "bytes": 3180,
+      "sha256": "b43f62ef34869e1d4c8e9715ef63fc3c63af1d7aa6a080b29527a9d7e318ed90"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/391b82fecdf033575f62.json",
+      "bytes": 3196,
+      "sha256": "b34a36e1fc0a18fe648c1fef8f5945b3a67579fdacf610e1c5fdefa86a085553"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/3c895988332ef86bbef5.json",
+      "bytes": 3181,
+      "sha256": "16c9d4febfb32682fac1d2e8bfffdf7fa85780cc850713f6adaf4ee3b8c88832"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/3e70e348d476e2a128fd.json",
+      "bytes": 3196,
+      "sha256": "84284b3d82bbce2c34f2f5eb4fa8414d514b03345a603582522a5f9bd935f2ad"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/3f0149b5e7d147693a8b.json",
+      "bytes": 3197,
+      "sha256": "ab53d2e1b4c54e0a810e65365efa52e87e02defd4817023ed04949754731d83a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/4484546f4852eccdcc8e.json",
+      "bytes": 3181,
+      "sha256": "a1e89c2a53959e93154a854deb2788bad8776461d1460d90d8dddb6d646000e4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/461c73bdf129f8c857d9.json",
+      "bytes": 3181,
+      "sha256": "ce882e310aef88cc41b46b6f8a95ddd35101798ce1258cbf38500f7f9bc13e2a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/4ffdb76a6c8b764e7daa.json",
+      "bytes": 3184,
+      "sha256": "30d1462573e81a4042691a071de7d715cbd24402f06f4b118f2c13a341ea6dcc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/53d94d0fe54e918db43e.json",
+      "bytes": 3184,
+      "sha256": "ac866f028f6aa7a91a328089c7a72619b123a4dd2a8f4dc7e8f39ed0daa47909"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/53dc49c65a74eed0850f.json",
+      "bytes": 3196,
+      "sha256": "46ae05197cfc468fe8eed14bbfa28de390b11b2b7eab7c8092def025eafaca95"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/5e9e9fbac92d45939c16.json",
+      "bytes": 3196,
+      "sha256": "49494f0438a33b985a83854c1c36ebbbf6679c1926c990d75c86e7120e62201a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/5f238bdc1a4ac10e6e58.json",
+      "bytes": 3169,
+      "sha256": "3839bd2c2220aa2e565cf1b785252b4d180beea4cfb43a1953ea928f37228896"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/5fabdb786ea1345eb236.json",
+      "bytes": 3197,
+      "sha256": "dd23691382c61c1e44252c7c2bb5071b909e5cfda29f514550af3cd204cdbfc1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/726bc2847074855cd510.json",
+      "bytes": 3196,
+      "sha256": "71c383da604d088ecce7497a992274046822c28e1a02bf29d41199c73f675fea"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/7514cb840442699aa806.json",
+      "bytes": 3169,
+      "sha256": "14f515a634d623542cf8b8d9f3779123d1ca36421a164c0a7f9f5ee46d1362be"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/8bb9a9cc9995f774e871.json",
+      "bytes": 3196,
+      "sha256": "7e270d89e58d24e5a6c19432435bade44cde947152e790b2aa57607b44767e48"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/90c644dd0dfce8e30c7b.json",
+      "bytes": 3196,
+      "sha256": "cf76332deeaf7b06b481f1eec984c757befd8c8cd6c2f3e4515b1ee48c5d0a08"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/92b550d82faf4f7f6918.json",
+      "bytes": 3184,
+      "sha256": "94be6bafc7eeb95be3fc257b16e532956a623abd2a702f910397c62376cd56bb"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/93d99e30a5b7dc5024ce.json",
+      "bytes": 3197,
+      "sha256": "46fa08762159fadff4b7315057a266ae900df17ea18c306979f67b6fd79607fe"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/9aedf65a1c8993d0370d.json",
+      "bytes": 3184,
+      "sha256": "1961855b1445023fbed2b555d75beba195a3e32fdde15879e3ac25d5a6b59f59"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/9e3fbdc20793ff03590e.json",
+      "bytes": 3184,
+      "sha256": "e4566f608bcc603237c01705fb725d8fdb99ea51846e3057056a28faea47c692"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/a6128e673549a36c9f19.json",
+      "bytes": 3196,
+      "sha256": "d2264374872c9ce0a32b09d2d0b820af5be4ef1b9a5e2dc657e9cd8294ed8b5a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/a64298b6a54c1f9ef957.json",
+      "bytes": 3169,
+      "sha256": "82f3d1202c81082aa2b891c663c8ee8fe1dc9a3c4e88477ffa279a88c9eb5d69"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/b15c97d8ddd6f21605a2.json",
+      "bytes": 3182,
+      "sha256": "65f2782c074059c85043811a50a7858096e013f49a5cca6cf2dc50e02f327aab"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/b4dfa065ca2bfa3253de.json",
+      "bytes": 3184,
+      "sha256": "efb58afe829b2c9b7392d3ab22260ef030fa5e2a2e5870e3a48ed0638401ff1a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/b5f21f9e0a6c09c4ccf4.json",
+      "bytes": 3196,
+      "sha256": "0a03ff2c7390f76b716acd22419be0b6c54fc70e9b6158c48d90686c0258987b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/b7a539c832807590bf3a.json",
+      "bytes": 3367,
+      "sha256": "a8b586d078929587c7f63be1f5e6547d9ff530222faaddd617fb4dcd23a1bdae"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/bbdf97749c2534c407a8.json",
+      "bytes": 3185,
+      "sha256": "f2c68ebe4b2dbcad7c9ddbb48e9ff955e4aa7826a1922aa75cca32c5d96f7f8a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/c17a126fabaa2a0c07ad.json",
+      "bytes": 3196,
+      "sha256": "9ef2b68e16e62e6811fc02b197bd229b012ed9d9c5992f02fa74fcf0d7c46df2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/c351ac932fabd797be48.json",
+      "bytes": 3184,
+      "sha256": "7ecb156156c82f5e9ca24ff3a30761ac92338be54b0575e6daac5332e8665483"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/ccff7362c1183b113ec8.json",
+      "bytes": 3197,
+      "sha256": "7a17a4dd0bec267ba05da89765f3c88fc273af3fe1f3e4d17975e3c6f7eaa472"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/d668ed18df649f6df225.json",
+      "bytes": 3196,
+      "sha256": "f74c436dd4fefd4ce377ca287075b6fddbf5cd9331d1581ff768c3a6ab214a35"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/d732f964fa73c4bbc6f6.json",
+      "bytes": 3196,
+      "sha256": "056043030ff920124bdf903bf5e240d2e7093d3e8c01bc1a33237066d5266cac"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/d77e56564421180351ca.json",
+      "bytes": 3185,
+      "sha256": "f68de3fb5b516d7fd194d101e4e0b1f11c4581934ef55264a45b7a9c7f8eea58"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/d87bdd943a3da47224e8.json",
+      "bytes": 3197,
+      "sha256": "54302b4a44e54e04c10be45c7827d0e6516b2ad6a21383de310efcbb5eba340c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/dbd225074aed591fe48e.json",
+      "bytes": 3179,
+      "sha256": "b9d2773d022237f171d3fb2a79bea5f814af8600860a62780c337644be60531e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/dbf5f46240e3cc454ee5.json",
+      "bytes": 3168,
+      "sha256": "e572fb78ceb5feafde6738f329fdd1c6e962636173d8d3ad95c1548f1fe53843"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/de390d15230611156dbe.json",
+      "bytes": 3196,
+      "sha256": "11f28f939042a04bf094cded193f1d1d7180ff301bfb1c1b465b2b52d3e126b5"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/e14b4d05bf0fa11ff1a4.json",
+      "bytes": 3180,
+      "sha256": "713ad7a9a14a6fc85ce43d497edc75fdcde8952aca82e573364fb37fd1f59435"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/f237a7d59de120424553.json",
+      "bytes": 3196,
+      "sha256": "e3826515e264af40e562e96f27bda618be48d5f3ed17857df40d40d5e1e11616"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/f3aa24f3fa04a159cd43.json",
+      "bytes": 3184,
+      "sha256": "9575f6d9312a9ca7e1c8b8e7e89136c4fbab593d081f6163a251a14ffbc31be1"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/artifacts/ffeb3eb0ea9d84d2357e.json",
+      "bytes": 3196,
+      "sha256": "6187a628014cc3f7699ee43365390ab70f9154ad29fc1054188b04a9acbb2126"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/0194c72b0500a85e6c74.json",
+      "bytes": 758,
+      "sha256": "aee64c8996efcd50f4e2b8e1da0fc80a2c791ef479b67552155c4a188a95f9a4"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/13e244895946b181e124.json",
+      "bytes": 759,
+      "sha256": "040b4ab4240e1a5f09aa976cc468e46b4b6910ad56c261e8e639a9eb56dd8251"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/1bf4f9663f810af33db4.json",
+      "bytes": 759,
+      "sha256": "1801ccbba59652a894be43d2c80f0311fb61c1be0a78d0e11988e394ed31f729"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/22e04db37314656a1015.json",
+      "bytes": 759,
+      "sha256": "91b7cffb56f1b72f281466da9b5a8c2b43078317257bebcf4be68f78c84129ab"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/2eab9d7e462e60f1da7d.json",
+      "bytes": 758,
+      "sha256": "2e87e56c404519aa5b4e107a1b7b8e4819f857e482e2277e5911bd5e20b8295e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/30ef7391fce71551d49b.json",
+      "bytes": 759,
+      "sha256": "854b72e58433804876657fdd13086512a5d065d84f089823bd47011025314b35"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/35950242f0d37f40afc3.json",
+      "bytes": 758,
+      "sha256": "ffd823a2aa44ec856f24b908992fb07bcc6a08e485a0a5fa3ec18ac13cdfe113"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/391b82fecdf033575f62.json",
+      "bytes": 758,
+      "sha256": "9624ff6eebf07c3e89e5e834d7e8dd37f10a74be8f0d320eb8aafdb3d7709072"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/3c895988332ef86bbef5.json",
+      "bytes": 759,
+      "sha256": "906753c06a6fc46a9ebd1fee61fba028a11d7c53a64cb8c2a9e324a2362750c7"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/3e70e348d476e2a128fd.json",
+      "bytes": 759,
+      "sha256": "74d89fe4d32795ce7d8b4880d54d282c485f606fabc1442daf6b2aff6a21753f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/3f0149b5e7d147693a8b.json",
+      "bytes": 758,
+      "sha256": "35ca8629204bf3cdaa5b1da3107b6ceef30a4d6d06452246cb0a41ac7a64cb64"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/4484546f4852eccdcc8e.json",
+      "bytes": 759,
+      "sha256": "3d02e8c94941abc54f9c9633ac675022ef78f1a1e7544f02e30782842b34a296"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/461c73bdf129f8c857d9.json",
+      "bytes": 759,
+      "sha256": "f8aa7add1dd9680df019bce2fd1ac16a5d9b1239dc2f3475f615ec2ffad37895"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/4ffdb76a6c8b764e7daa.json",
+      "bytes": 758,
+      "sha256": "d72b3558fb70ba1bc2fa5d08e372e798c727e5c199fbf6e21db63ec1e044665b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/53d94d0fe54e918db43e.json",
+      "bytes": 759,
+      "sha256": "6b5aeb08ba8527980262ab26cb7bc2f14d872de719f18f8bc76cb5c44e480301"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/53dc49c65a74eed0850f.json",
+      "bytes": 759,
+      "sha256": "500a82145b92a5d39c944b04d3074dbb73e04fba1a8ecb637b190cb3bf884d5d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/5e9e9fbac92d45939c16.json",
+      "bytes": 759,
+      "sha256": "76ef6627950284336a4807fe77202ebe56417001b8cd577b722a21349f4665e8"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/5f238bdc1a4ac10e6e58.json",
+      "bytes": 759,
+      "sha256": "f0d4ab0e8d2752c4a2f2c24ecc0d2b6ddbc27ccc0b8fccbdce9feaca3273049d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/5fabdb786ea1345eb236.json",
+      "bytes": 759,
+      "sha256": "845a467e485172f1fc6e437afd9c89e2743f84c560e8af7f0a83ec9390a4de4d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/726bc2847074855cd510.json",
+      "bytes": 759,
+      "sha256": "1471c9e15de7cd4231cedd31de9204b0016324535f2caac556307b5c3f95f341"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/7514cb840442699aa806.json",
+      "bytes": 758,
+      "sha256": "83b85bdb46b3824a8651705062d99d49d5b38ce87e4610d140d9246ac72f7007"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/8bb9a9cc9995f774e871.json",
+      "bytes": 758,
+      "sha256": "7c1c699ed131ad10e881dd8d047d37a72d7280f1380d0adabdb03aada100bd52"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/90c644dd0dfce8e30c7b.json",
+      "bytes": 759,
+      "sha256": "a2b8a9b5f8bd5573342e7c9e5224648363827e0e96387ee5cbdb032351b048db"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/92b550d82faf4f7f6918.json",
+      "bytes": 758,
+      "sha256": "09e5aeb4c7aa90bceae2d740eae5d9ac543a724e9f7d0e9fa307e1f7cafa97ba"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/93d99e30a5b7dc5024ce.json",
+      "bytes": 759,
+      "sha256": "371324d46ad62a7960aaa03f95f335613249ca013e798f3c237847ac6669156c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/9aedf65a1c8993d0370d.json",
+      "bytes": 759,
+      "sha256": "b8931a11f33c7c4fe5840b8a54918055952dd8f4dfd73d14385f79a0d67b3057"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/9e3fbdc20793ff03590e.json",
+      "bytes": 759,
+      "sha256": "130570b135a7f609adb9228098b953c5d0683cc1d6f3614252d4fe589648e2e2"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/a6128e673549a36c9f19.json",
+      "bytes": 758,
+      "sha256": "e02ff96b40544411a3f58d31b5f55e923634be64ec9ac9afad3e2b9d5598bd76"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/a64298b6a54c1f9ef957.json",
+      "bytes": 759,
+      "sha256": "9d425df4630ffc0eef077a3bcb711832a513ce3e7fd29062c81fd54e4f897671"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/b15c97d8ddd6f21605a2.json",
+      "bytes": 759,
+      "sha256": "ae213a4e5fe21169ee13037ca9416f7b823bac13681c0914b6b2bf205eba237a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/b4dfa065ca2bfa3253de.json",
+      "bytes": 758,
+      "sha256": "cbe44190a0bd11a11a6f7f75bac4928e8720e0de4187ac23596f5a4681c1e565"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/b5f21f9e0a6c09c4ccf4.json",
+      "bytes": 758,
+      "sha256": "9fbb23d3b50f712642c0952235767806ed7d86a0c2eabb337bc8fd570496ea74"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/b7a539c832807590bf3a.json",
+      "bytes": 759,
+      "sha256": "b6c529952ebb825570f1095bb39dc3791395ff7a1542d40dd108170c97e81e6a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/bbdf97749c2534c407a8.json",
+      "bytes": 759,
+      "sha256": "7eac5b711894dc44fd1d14587bc7742e48e5fc81dd0edb11a6825adbb96d9270"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/c17a126fabaa2a0c07ad.json",
+      "bytes": 759,
+      "sha256": "83cfb6f213795c1b934ea18d6d824b24c84c5c26df3d41a8c18c3a432abb7c43"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/c351ac932fabd797be48.json",
+      "bytes": 758,
+      "sha256": "ce527255663c6ca4fd6b74e0d4f342a72a7bcd605aa1ec28dfa0062e068b0fab"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/ccff7362c1183b113ec8.json",
+      "bytes": 759,
+      "sha256": "94c68e6544290f23fd0431363440c5e1042b71463ccd0e003f74f2766033bd9f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/d668ed18df649f6df225.json",
+      "bytes": 759,
+      "sha256": "437c08d0a74a3f2a16b72cda96b9b2a62e6408b0f79e17fee6e20983127859ea"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/d732f964fa73c4bbc6f6.json",
+      "bytes": 759,
+      "sha256": "ad190fe2cd33d1937aa2a215dfc035da58ad8f9749b1019173ce4429bf4c59d9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/d77e56564421180351ca.json",
+      "bytes": 759,
+      "sha256": "da2e966005521651a867bd52c623fabe447d8bcf4cc2ae219e6a376ba324cfd9"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/d87bdd943a3da47224e8.json",
+      "bytes": 759,
+      "sha256": "f6b1fb7cf0b77e7d56947b58ebff1aeb1ae36f9c200acdd97c8b37a5f524b16a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/dbd225074aed591fe48e.json",
+      "bytes": 758,
+      "sha256": "86395ad8e8c1db250c2a9a02836007b2312a0c56e8a893234af18c4a21e69ffd"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/dbf5f46240e3cc454ee5.json",
+      "bytes": 758,
+      "sha256": "8e5fd828781b697ce97f4010e46c247c1df66a382e7b5ca8e93f020d6d8c5115"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/de390d15230611156dbe.json",
+      "bytes": 758,
+      "sha256": "445ed311962490f14fbd99b1b50ec4989de0fdcef84ac29756908f85fb5eaf7e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/e14b4d05bf0fa11ff1a4.json",
+      "bytes": 758,
+      "sha256": "bb2529fd360bcfd77f810f3f558d512d0eb7ced673d24a448030ee319ed3aa54"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/f237a7d59de120424553.json",
+      "bytes": 758,
+      "sha256": "0722708063afe70b72194c59694d8ee71ad73bdfa8833bee52e5fd145bbfaa01"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/f3aa24f3fa04a159cd43.json",
+      "bytes": 759,
+      "sha256": "5432d5e214c09d94753053377e3af993e979487b7cd75a61890f085f26bdf593"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs/ffeb3eb0ea9d84d2357e.json",
+      "bytes": 759,
+      "sha256": "06f5b6fbb283aff0ade7802b1e7aaeb8525fd0184c7989666dffea8e723b511f"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/.runstore/s5perm-w8s24@cascade.jsonl/jobs.jsonl",
+      "bytes": 31518,
+      "sha256": "fe712f2ca4aae0dc51018119a9d1a09d2657f106a8f6a9b62a7fb0b143140136"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/filesys-w6s24@acl.jsonl",
+      "bytes": 628687,
+      "sha256": "22d97730e1fe30583dcb1319e8eb03a63e1f310ed1aa77e2ff08cf13156e2f9b"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/raw/s5perm-w8s24@cascade.jsonl",
+      "bytes": 153211,
+      "sha256": "efc4c90c4ea637f81fb82f5617be776c04cd8e88a1127499279003ec2115307e"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/screening-summary.json",
+      "bytes": 941,
+      "sha256": "0f36e45e99f83dd783195e8e43ceb5112d53339b4dec4aaaacc5d71fcc29a635"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-implicit-screen-v1/screening-summary.md",
+      "bytes": 420,
+      "sha256": "d0c2d9aac6ab9a1b61319f3138606340481a119b4198cb76fec802ed6ff96613"
+    }
+  ]
+}

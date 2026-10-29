@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "label": "power-ledger-v1-report",
+  "created_at": "2026-07-31T04:45:41.885203+00:00",
+  "git_commit": "2e6ee0262dc919a9e51f77b0cd75ae8c24276808",
+  "result_root": "results/experiments/2026-07-31-power-ledger-v1.md",
+  "file_count": 1,
+  "total_bytes": 608,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-31-power-ledger-v1.md",
+      "bytes": 608,
+      "sha256": "d99da7ac81996b8dc31e9a2e1f7a019563b6b9effbe0c6ab1720ec872b38da06"
+    }
+  ]
+}

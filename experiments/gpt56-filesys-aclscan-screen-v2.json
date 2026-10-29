@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_model_calls",
+  "batch_id": "2026-07-31-gpt56-filesys-aclscan-screen-v2",
+  "provider": "azure56",
+  "model": "gpt-5.6-sol",
+  "cells": {
+    "lower": "w9s24@aclscan-r4n64",
+    "interpolation": "w10s24@aclscan-r5n64",
+    "upper": "w11s24@aclscan-r6n64"
+  },
+  "difficulty_spec_ids": {
+    "w9s24@aclscan-r4n64": "e6f4f142e992",
+    "w10s24@aclscan-r5n64": "c3606c8ff28e",
+    "w11s24@aclscan-r6n64": "c4d660685fbf"
+  },
+  "screening": {
+    "seed_start": 1000,
+    "instances": 3,
+    "positions": [1, 4, 8, 11, 14, 17, 21, 24],
+    "reps": 2,
+    "channel": "snapshot",
+    "effort": "high",
+    "temperature": 0.0,
+    "max_tokens": 32768,
+    "timeout": 1200,
+    "structured": true,
+    "derive": false,
+    "probe": false
+  },
+  "decision_rule": {
+    "valid_calls_min": 24,
+    "candidate_band_percent": [65.0, 90.0],
+    "sequence": ["lower", "upper"],
+    "after_lower": {
+      "below_65": "stop_too_hard",
+      "between_65_and_90_inclusive": "run_hist_lower",
+      "above_90": "screen_upper"
+    },
+    "after_upper": {
+      "below_65": "screen_interpolation",
+      "between_65_and_90_inclusive": "run_hist_upper",
+      "above_90": "stop_bracket_too_easy"
+    },
+    "after_interpolation": {
+      "between_65_and_90_inclusive": "run_hist_interpolation",
+      "otherwise": "stop_without_hist"
+    }
+  },
+  "hist": {
+    "seed_start": 1000,
+    "instances": 3,
+    "reps": 2,
+    "arm": "hist",
+    "effort": "high",
+    "temperature": 0.0,
+    "max_tokens": 131072,
+    "timeout": 1200,
+    "structured": true,
+    "probe": false,
+    "format_retries": 0,
+    "save_transcript": true
+  }
+}

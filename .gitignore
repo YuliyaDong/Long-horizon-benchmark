@@ -1,0 +1,12 @@
+# 运行产物
+results/
+# oracle 轨迹：由 (generator_version, seed, knobs) 逐位重放，不入库
+benchmark/*/traces/
+# 私有留出内核与规则族，永不公开
+heldout/*
+!heldout/README.md
+# 语料原始文件（许可受限），只入库筛选脚本与 MANIFEST
+corpora/**/raw/
+__pycache__/
+*.py[cod]
+.venv/

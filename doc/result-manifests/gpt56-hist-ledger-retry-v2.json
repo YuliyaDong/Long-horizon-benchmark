@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "label": "gpt56-hist-ledger-retry-v2-complete",
+  "created_at": "2026-07-31T03:48:34.470654+00:00",
+  "git_commit": "e9b7172ee0c31fb0276461862387c28b0ca904ab",
+  "result_root": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2",
+  "file_count": 12,
+  "total_bytes": 33593,
+  "files": [
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2/logs/ledger-w4s24+defer,undo,loop-seed1000-rep0.log",
+      "bytes": 215,
+      "sha256": "3f984cb8d399ad9be4865e2648e83a0e401811294256831693efce2618d3f105"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2/logs/ledger-w4s24+defer,undo,loop-seed1000-rep1.log",
+      "bytes": 215,
+      "sha256": "eac7f0284541b4ea7261938f17195753332e5bb9355f1f648329364cf3969ecc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2/logs/ledger-w4s24+defer,undo,loop-seed1001-rep0.log",
+      "bytes": 215,
+      "sha256": "652ab77830bc9c52e1d340370c57ee0b19899f388c33f5ae396aa83190bf4b6d"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2/logs/ledger-w4s24+defer,undo,loop-seed1001-rep1.log",
+      "bytes": 217,
+      "sha256": "266320db53c3eab548d6f8cc7fbcfef43003e634341862e47d23d61fa21972a6"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2/logs/ledger-w4s24+defer,undo,loop-seed1002-rep0.log",
+      "bytes": 217,
+      "sha256": "691cca4dfcfb5b412668fbfd1fdc042e6cbf3d24adb96c22d56bdd741d7ecd9c"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2/logs/ledger-w4s24+defer,undo,loop-seed1002-rep1.log",
+      "bytes": 215,
+      "sha256": "76b6cf8f440402f1a9dd58fe1b56825a2e7d085f6e781c37bbbb7a1935f3ccf0"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2/raw/ledger-w4s24+defer,undo,loop-seed1000-rep0.jsonl",
+      "bytes": 6304,
+      "sha256": "6ec47b2960177f4452e3755066d7c17890985aabb511207c74a31cb1475ef7ba"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2/raw/ledger-w4s24+defer,undo,loop-seed1000-rep1.jsonl",
+      "bytes": 6289,
+      "sha256": "0f6eebb57bda79a611451eeac015be38b021310a8b2036cb691dae3133b518ef"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2/raw/ledger-w4s24+defer,undo,loop-seed1001-rep0.jsonl",
+      "bytes": 6440,
+      "sha256": "18470af17176c491361553a56b2066ab26b52a1374b850a8a720d5592a4d7d80"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2/raw/ledger-w4s24+defer,undo,loop-seed1001-rep1.jsonl",
+      "bytes": 3225,
+      "sha256": "e9496a88d5ebe60e15bb984ff706ad41dac62c8837dad09096b5f114c3e176dc"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2/raw/ledger-w4s24+defer,undo,loop-seed1002-rep0.jsonl",
+      "bytes": 3607,
+      "sha256": "155ec0ce676042a848306b5747c30438e263f4786017247863990fcd909f8d7a"
+    },
+    {
+      "path": "results/experiments/2026-07-31-gpt56-hist-ledger-retry-v2/raw/ledger-w4s24+defer,undo,loop-seed1002-rep1.jsonl",
+      "bytes": 6434,
+      "sha256": "0ec46409441708d6485399f3530f3a3688cfdf54d9b7e75d689c99b7215a98c8"
+    }
+  ]
+}
