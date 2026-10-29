@@ -322,7 +322,9 @@ def main():
                             td = transcript_dir(a.batch_id)
                             td.mkdir(parents=True, exist_ok=True)
                             short = d["instance_id"].split("/")[-1]
-                            (td / f"{cat}-{short}-{arm.name}-rep{rep}.jsonl").write_text(
+                            # 文件名带模型：同一批次多个模型跑同一实例时，否则会互相覆盖
+                            mtag = a.model.replace("/", "_")
+                            (td / f"{cat}-{short}-{mtag}-{arm.name}-rep{rep}.jsonl").write_text(
                                 "\n".join(json.dumps(x, ensure_ascii=False) for x in trs),
                                 encoding="utf-8",
                             )

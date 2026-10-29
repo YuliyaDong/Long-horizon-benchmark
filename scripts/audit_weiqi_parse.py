@@ -141,6 +141,11 @@ def classify_parse_failure(reply: str, board_size: int) -> tuple[str, dict[str, 
 def transcript_name(row: dict) -> str:
     short = str(row["instance_id"]).split("/")[-1]
     domain = str(row.get("category") or row.get("domain"))
+    # 带 `served_models` 的行来自 2026-10-29 之后的 runner，文件名里多了模型名
+    # （否则同批多个模型跑同一实例会互相覆盖）。老批次仍按旧名读。
+    if "served_models" in row and row.get("model"):
+        mtag = str(row["model"]).replace("/", "_")
+        return f"{domain}-{short}-{mtag}-{row['arm']}-rep{int(row['rep'])}.jsonl"
     return f"{domain}-{short}-{row['arm']}-rep{int(row['rep'])}.jsonl"
 
 

@@ -502,6 +502,7 @@ class OAIClient:
         self.max_retries, self.retry_base = max_retries, retry_base_seconds
         self.warnings: list[str] = []
         self._no_temp = False  # 部分推理模型不接受 temperature
+        self._mct = False  # 部分推理模型只接受 max_completion_tokens（如 gpt-6.1-sol）
         self.extra_body: dict = {}  # 子类追加的端点专用参数
         self.served_models: set[str] = set()  # API 回报的实际模型版本
 
@@ -531,7 +532,8 @@ class OAIClient:
         last: Exception | None = None
         attempt = 0
         while attempt <= self.max_retries:
-            kw: dict = {"model": self.model, "messages": msgs, "max_tokens": max_tokens}
+            kw: dict = {"model": self.model, "messages": msgs}
+            kw["max_completion_tokens" if self._mct else "max_tokens"] = max_tokens
             if not self._no_temp:
                 kw["temperature"] = self.temperature
             eb = dict(self.extra_body)
@@ -566,6 +568,12 @@ class OAIClient:
                 if st == 400 and "reasoning_effort" in msg and self.b is not None:
                     self.b = None  # 端点不接受 effort：降级并记录，不静默混淆
                     self.warnings.append("该模型不接受 reasoning_effort，已去掉")
+                    continue
+                if st == 400 and "max_completion_tokens" in msg and not self._mct:
+                    # 同一个上限换参数名，不改数值；放在 temperature 分支之前，
+                    # 因为这条报错里也含 "max_tokens"，会被下面误判成温度问题。
+                    self._mct = True
+                    self.warnings.append("该模型要求 max_completion_tokens，已改用")
                     continue
                 if st == 400 and ("temperature" in msg or "max_tokens" in msg) and not self._no_temp:
                     self._no_temp = True
