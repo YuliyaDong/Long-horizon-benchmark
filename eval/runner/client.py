@@ -3,6 +3,8 @@
 - `GLMClient`：走智谱的 Anthropic 兼容端点（默认 glm-5.2），与 forecast_agent 同路径。
 - `AzureResponsesClient`：走本机免 key Azure Responses 代理，用于 GPT-5.6-SOL。
 - `LocalChatClient`：走本机 `:4242` 的 OpenAI Chat Completions 兼容代理。
+- `LiteLLMClient`：走公司 LiteLLM 网关（OpenAI 兼容），跨厂商面板用；费用取网关返回的
+  `x-litellm-response-cost`，并记录实际服务的模型版本号。
 - `MockClient`：以 oracle 为基础按给定单步错误率注入错误，用来端到端验证流水线，
   并作为"已知 p 的合成模型"检验 H@k 拟合与 hazard 估计是否无偏。
 
@@ -36,6 +38,11 @@ class Usage:
     reasoning_tok: int = 0
     wall_ms: float = 0.0
     calls: int = 0
+    # 命中提示缓存的输入 token（OpenAI 口径 prompt_tokens_details.cached_tokens）
+    cached_tok: int = 0
+    # 网关报的实际费用（美元）。跨厂商时 reasoning token 口径不一致（Gemini 不返回），
+    # 所以成本单位用网关账单，不用 token × 价目表。
+    cost_usd: float = 0.0
 
     def add(self, o: "Usage") -> None:
         self.prompt_tok += o.prompt_tok
@@ -43,8 +50,12 @@ class Usage:
         self.reasoning_tok += o.reasoning_tok
         self.wall_ms += o.wall_ms
         self.calls += o.calls
+        self.cached_tok += o.cached_tok
+        self.cost_usd += o.cost_usd
 
     def usd(self, model: str) -> float:
+        if self.cost_usd:
+            return self.cost_usd
         pin, pout = PRICES.get(model, (0.0, 0.0))
         return (self.prompt_tok * pin + (self.completion_tok + self.reasoning_tok) * pout) / 1e6
 
@@ -491,6 +502,12 @@ class OAIClient:
         self.max_retries, self.retry_base = max_retries, retry_base_seconds
         self.warnings: list[str] = []
         self._no_temp = False  # 部分推理模型不接受 temperature
+        self.extra_body: dict = {}  # 子类追加的端点专用参数
+        self.served_models: set[str] = set()  # API 回报的实际模型版本
+
+    def _create(self, kw: dict):
+        """发一次请求，返回 (completion, 响应头)。子类可改成取原始响应。"""
+        return self.cli.chat.completions.create(**kw), None
 
     @staticmethod
     def _status(exc: Exception) -> int | None:
@@ -517,14 +534,15 @@ class OAIClient:
             kw: dict = {"model": self.model, "messages": msgs, "max_tokens": max_tokens}
             if not self._no_temp:
                 kw["temperature"] = self.temperature
+            eb = dict(self.extra_body)
             if self.b is not None:
                 # 串行预算必须显式控制：同一模型默认模式可能 0 reasoning token，
                 # 与另一模型的高 effort 相比就不是"模型差异"而是"预算差异"。
-                kw["extra_body"] = {
-                    "reasoning_effort": {0: "minimal", 1: "low", 2: "medium", 3: "high"}.get(
-                        int(self.b), "high"
-                    )
-                }
+                eb["reasoning_effort"] = {0: "minimal", 1: "low", 2: "medium", 3: "high"}.get(
+                    int(self.b), "high"
+                )
+            if eb:
+                kw["extra_body"] = eb
             if schema is not None:
                 kw["tools"] = [
                     {
@@ -538,7 +556,7 @@ class OAIClient:
                 ]
                 kw["tool_choice"] = {"type": "function", "function": {"name": "report_state"}}
             try:
-                r = self.cli.chat.completions.create(**kw)
+                r, headers = self._create(kw)
                 break
             except Exception as e:  # noqa: BLE001
                 last = e
@@ -585,6 +603,16 @@ class OAIClient:
             or getattr(u, "reasoning_tokens", 0)
             or 0
         )
+        pdet = getattr(u, "prompt_tokens_details", None)
+        cached = int((getattr(pdet, "cached_tokens", 0) if pdet else 0) or 0)
+        cost = 0.0
+        if headers is not None:
+            try:
+                cost = float(headers.get("x-litellm-response-cost") or 0.0)
+            except ValueError:
+                cost = 0.0
+        if getattr(r, "model", None):
+            self.served_models.add(str(r.model))
         return Reply(
             text,
             Usage(
@@ -593,6 +621,8 @@ class OAIClient:
                 reasoning,
                 ms,
                 1,
+                cached,
+                cost,
             ),
             stop_reason=r.choices[0].finish_reason,
         )
@@ -627,3 +657,49 @@ class LocalChatClient(OAIClient):
             api_key="local",
             base_url=self.BASE,
         )
+
+
+class LiteLLMClient(OAIClient):
+    """公司 LiteLLM 网关（OpenAI Chat Completions 兼容）。
+
+    凭证读 `LITELLM_API_BASE` / `LITELLM_API_KEY`，没有则退回
+    `LITELLM_PROD_API_BASE` / `LITELLM_PROD_API_KEY`（与 npc 数据链路的 .env 同名）。
+
+    - 2026-10-29 实测：claude-opus-5-5 与 deepseek-v4-pro 不接受强制 tool_choice，
+      所以跨厂商实验不要开 `--structured`，统一用文本协议。
+    - Claude 的提示缓存要显式打 cache_control；全历史臂的提示只追加，
+      在 system 与最后一条消息上打断点即可让下一步命中前缀。
+    """
+
+    def __init__(
+        self,
+        model: str,
+        thinking_budget: int | None = None,
+        temperature: float = 0.0,
+        max_retries: int = 5,
+        retry_base_seconds: float = 2.0,
+        timeout_s: float = 900.0,
+    ):
+        base = os.environ.get("LITELLM_API_BASE") or os.environ.get("LITELLM_PROD_API_BASE")
+        key = os.environ.get("LITELLM_API_KEY") or os.environ.get("LITELLM_PROD_API_KEY")
+        if not base or not key:
+            raise RuntimeError("缺少 LITELLM_API_BASE/LITELLM_API_KEY（或 LITELLM_PROD_*）")
+        super().__init__(
+            model=model,
+            thinking_budget=thinking_budget,
+            temperature=temperature,
+            max_retries=max_retries,
+            retry_base_seconds=retry_base_seconds,
+            timeout_s=timeout_s,
+            api_key=key,
+            base_url=base.rstrip("/") + "/v1",
+        )
+        if "claude" in model.lower():
+            self.extra_body["cache_control_injection_points"] = [
+                {"location": "message", "role": "system"},
+                {"location": "message", "index": -1},
+            ]
+
+    def _create(self, kw: dict):
+        raw = self.cli.chat.completions.with_raw_response.create(**kw)
+        return raw.parse(), raw.headers
