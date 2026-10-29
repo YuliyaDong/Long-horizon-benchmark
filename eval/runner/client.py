@@ -511,6 +511,13 @@ class OAIClient:
         return self.cli.chat.completions.create(**kw), None
 
     @staticmethod
+    def _transient(exc: Exception) -> bool:
+        """连接断开 / 读超时 / 流中断：没有 HTTP 状态码，但同样该重试。"""
+        import openai
+
+        return isinstance(exc, (openai.APIConnectionError, openai.APITimeoutError))
+
+    @staticmethod
     def _status(exc: Exception) -> int | None:
         for obj in (exc, getattr(exc, "response", None)):
             c = getattr(obj, "status_code", None) or getattr(obj, "status", None)
@@ -579,7 +586,7 @@ class OAIClient:
                     self._no_temp = True
                     self.warnings.append("该模型不接受 temperature，已去掉")
                     continue
-                if st in self.RETRY_STATUS and attempt < self.max_retries:
+                if (st in self.RETRY_STATUS or self._transient(e)) and attempt < self.max_retries:
                     time.sleep(min(self.retry_base * (2**attempt), 45.0))
                     attempt += 1
                     continue
@@ -613,8 +620,8 @@ class OAIClient:
         )
         pdet = getattr(u, "prompt_tokens_details", None)
         cached = int((getattr(pdet, "cached_tokens", 0) if pdet else 0) or 0)
-        cost = 0.0
-        if headers is not None:
+        cost = float(getattr(u, "cost", 0.0) or 0.0)
+        if not cost and headers is not None:
             try:
                 cost = float(headers.get("x-litellm-response-cost") or 0.0)
             except ValueError:
@@ -718,5 +725,45 @@ class LiteLLMClient(OAIClient):
             ]
 
     def _create(self, kw: dict):
+        """流式请求，拼回一个与非流式同形的 completion。
+
+        2026-10-29 实测：deepseek-v4-pro 在 high 推理下单步 318 秒，非流式请求在网关层
+        504 超时（重试 5 次全失败）；流式时连接一直有数据，不会被当成空闲断开。
+        网关在流式最后一块的 usage 里给 `cost`，费用照样按账单记。
+        """
+        from types import SimpleNamespace
+
+        kw = dict(kw, stream=True, stream_options={"include_usage": True})
         raw = self.cli.chat.completions.with_raw_response.create(**kw)
-        return raw.parse(), raw.headers
+        content: list[str] = []
+        tool_args: list[str] = []
+        finish, usage, served = None, None, None
+        for ch in raw.parse():
+            served = getattr(ch, "model", None) or served
+            if getattr(ch, "usage", None) is not None:
+                usage = ch.usage
+            if not ch.choices:
+                continue
+            c0 = ch.choices[0]
+            if c0.finish_reason:
+                finish = c0.finish_reason
+            delta = c0.delta
+            if getattr(delta, "content", None):
+                content.append(delta.content)
+            for tc in getattr(delta, "tool_calls", None) or []:
+                fn = getattr(tc, "function", None)
+                if fn is not None and getattr(fn, "arguments", None):
+                    tool_args.append(fn.arguments)
+        if usage is None:
+            # 流里没有 usage 块：记成 0 并留警告，不能当成没花钱而不声张
+            self.warnings.append("流式响应缺 usage，本次 token/费用记为 0")
+            usage = SimpleNamespace(prompt_tokens=0, completion_tokens=0)
+        tool_calls = (
+            [SimpleNamespace(function=SimpleNamespace(arguments="".join(tool_args)))]
+            if tool_args else None
+        )
+        msg = SimpleNamespace(content="".join(content), tool_calls=tool_calls, reasoning_content=None)
+        r = SimpleNamespace(
+            choices=[SimpleNamespace(message=msg, finish_reason=finish)], usage=usage, model=served
+        )
+        return r, raw.headers

@@ -369,6 +369,9 @@ def main():
                             ),
                             infra_status="failed" if rec.error else "ok",
                             served_models=sorted(getattr(client, "served_models", ()) or ()),
+                            # 客户端自动降级（去掉 temperature、换参数名等）必须落盘：
+                            # 论文要报每个模型实际用了什么采样设置
+                            client_warnings=sorted(set(getattr(client, "warnings", []) or [])),
                         )
                         job_status = (
                             "terminal_model_filter"
