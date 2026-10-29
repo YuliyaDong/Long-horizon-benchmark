@@ -124,6 +124,11 @@ def main():
                     help="推理预算档位：minimal/low/medium/high/max，或整数 0..4；`none` = 该部署不支持推理参数，请求里省掉")
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--max-tokens", type=int, default=8192)
+    ap.add_argument("--api-max-tokens", type=int, default=None,
+                    help="单次调用的输出上限（传给 API 的 max_tokens）。不给则等于 --max-tokens。"
+                         "--max-tokens 同时用作格声明的 output_budget 门槛，而那是按整条轨迹的"
+                         "快照总量算的（闸门 d）；逐步协议每次调用只输出一步，各家 API 的单次"
+                         "上限又不同，所以两者要能分开设。写进 config，不在客户端里悄悄截断。")
     ap.add_argument("--timeout", type=float, default=1200.0, help="单次调用超时秒数")
     ap.add_argument("--format-retries", type=int, default=1, help="格式不合规时带提醒重问几次")
     ap.add_argument("--structured", action="store_true", help="强制 tool_use 结构化输出（消除解析失败）")
@@ -228,6 +233,7 @@ def main():
                             ),
                             "temperature": a.temperature,
                             "max_tokens": a.max_tokens,
+                            **({"api_max_tokens": a.api_max_tokens} if a.api_max_tokens else {}),
                             "structured": a.structured,
                             "derive": a.derive,
                             "probe": not a.no_probe,
@@ -304,7 +310,7 @@ def main():
                         rec = run_instance(
                             system, tr, arm, client, probe=not a.no_probe,
                             probe_at=probe_at, heartbeat=a.heartbeat,
-                            seed=rep, max_tokens=a.max_tokens,
+                            seed=rep, max_tokens=a.api_max_tokens or a.max_tokens,
                             transcript=trs, format_retries=a.format_retries,
                             structured=a.structured, derive=a.derive,
                             stop_at_first_dev=a.stop_at_first_dev,
