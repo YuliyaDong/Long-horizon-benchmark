@@ -632,7 +632,11 @@ class OAIClient:
                 cached,
                 cost,
             ),
-            stop_reason=r.choices[0].finish_reason,
+            # Chat Completions 截断时报 "length"；协议层只认 "max_tokens"，
+            # 不映射的话截断会被当成普通执行错误，budget_exhausted 永远是 0。
+            stop_reason=(
+                "max_tokens" if r.choices[0].finish_reason == "length" else r.choices[0].finish_reason
+            ),
         )
 
 
@@ -702,6 +706,11 @@ class LiteLLMClient(OAIClient):
             api_key=key,
             base_url=base.rstrip("/") + "/v1",
         )
+        if model.lower().startswith(("gpt", "o1", "o3", "o4")):
+            # 网关给部分 GPT 部署配了固定的 max_completion_tokens（gpt-5.5 是 4096），
+            # 只传 max_tokens 时会被它覆盖，推理没写完就截断成空回复（2026-10-29 实测）。
+            # 显式传 max_completion_tokens 才以请求为准。
+            self._mct = True
         if "claude" in model.lower():
             self.extra_body["cache_control_injection_points"] = [
                 {"location": "message", "role": "system"},
