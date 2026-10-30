@@ -5,6 +5,7 @@
 - `LocalChatClient`：走本机 `:4242` 的 OpenAI Chat Completions 兼容代理。
 - `LiteLLMClient`：走公司 LiteLLM 网关（OpenAI 兼容），跨厂商面板用；费用取网关返回的
   `x-litellm-response-cost`，并记录实际服务的模型版本号。
+- `ZhipuClient`：智谱官方 OpenAI 兼容端点（glm-5.3 等），费用按官方价目表算。
 - `MockClient`：以 oracle 为基础按给定单步错误率注入错误，用来端到端验证流水线，
   并作为"已知 p 的合成模型"检验 H@k 拟合与 hazard 估计是否无偏。
 
@@ -21,9 +22,12 @@ from dataclasses import dataclass, field
 from task_generator.core.budget import ntok
 from task_generator.core.util import rng_for
 
-# 每百万 token 价格（美元），仅用于报告 CPRS；按需覆盖。
+# 每百万 token 价格（美元）：(输入, 输出) 或 (输入, 输出, 缓存命中的输入)。
+# 只在 API 不回报费用时使用（官方端点）；网关的费用以账单为准。
 PRICES = {
-    "glm-5.2": (0.6, 2.2),
+    # z.ai 官方价目表，2026-10-30 查询（docs.z.ai/guides/overview/pricing）
+    "glm-5.3": (1.40, 4.40, 0.26),
+    "glm-5.2": (1.40, 4.40, 0.26),
     "glm-4.6": (0.29, 1.14),
     # 当前通道由 Azure 内部资源提供。费率未对外定义，不伪造美元数。
     "gpt-5.6-sol": (0.0, 0.0),
@@ -56,8 +60,11 @@ class Usage:
     def usd(self, model: str) -> float:
         if self.cost_usd:
             return self.cost_usd
-        pin, pout = PRICES.get(model, (0.0, 0.0))
-        return (self.prompt_tok * pin + (self.completion_tok + self.reasoning_tok) * pout) / 1e6
+        pin, pout, *rest = PRICES.get(model, (0.0, 0.0))
+        pcache = rest[0] if rest else pin
+        fresh = self.prompt_tok - self.cached_tok
+        out = self.completion_tok + self.reasoning_tok
+        return (fresh * pin + self.cached_tok * pcache + out * pout) / 1e6
 
 
 @dataclass
@@ -505,10 +512,57 @@ class OAIClient:
         self._mct = False  # 部分推理模型只接受 max_completion_tokens（如 gpt-6.1-sol）
         self.extra_body: dict = {}  # 子类追加的端点专用参数
         self.served_models: set[str] = set()  # API 回报的实际模型版本
+        self.stream = False  # 长推理步需要流式，否则网关/端点会按空闲超时断开
+
+    @staticmethod
+    def _effort(level: int) -> str:
+        return {0: "minimal", 1: "low", 2: "medium", 3: "high"}.get(level, "high")
 
     def _create(self, kw: dict):
-        """发一次请求，返回 (completion, 响应头)。子类可改成取原始响应。"""
-        return self.cli.chat.completions.create(**kw), None
+        """发一次请求，返回 (completion, 响应头)。
+
+        流式时拼回一个与非流式同形的 completion。2026-10-29 实测：deepseek-v4-pro 在
+        high 推理下单步 318 秒，非流式请求在网关层 504 超时（重试 5 次全失败）；流式时
+        连接一直有数据，不会被当成空闲断开。
+        """
+        if not self.stream:
+            return self.cli.chat.completions.create(**kw), None
+        from types import SimpleNamespace
+
+        kw = dict(kw, stream=True, stream_options={"include_usage": True})
+        raw = self.cli.chat.completions.with_raw_response.create(**kw)
+        content: list[str] = []
+        tool_args: list[str] = []
+        finish, usage, served = None, None, None
+        for ch in raw.parse():
+            served = getattr(ch, "model", None) or served
+            if getattr(ch, "usage", None) is not None:
+                usage = ch.usage
+            if not ch.choices:
+                continue
+            c0 = ch.choices[0]
+            if c0.finish_reason:
+                finish = c0.finish_reason
+            delta = c0.delta
+            if getattr(delta, "content", None):
+                content.append(delta.content)
+            for tc in getattr(delta, "tool_calls", None) or []:
+                fn = getattr(tc, "function", None)
+                if fn is not None and getattr(fn, "arguments", None):
+                    tool_args.append(fn.arguments)
+        if usage is None:
+            # 流里没有 usage 块：记成 0 并留警告，不能当成没花钱而不声张
+            self.warnings.append("流式响应缺 usage，本次 token/费用记为 0")
+            usage = SimpleNamespace(prompt_tokens=0, completion_tokens=0)
+        tool_calls = (
+            [SimpleNamespace(function=SimpleNamespace(arguments="".join(tool_args)))]
+            if tool_args else None
+        )
+        msg = SimpleNamespace(content="".join(content), tool_calls=tool_calls, reasoning_content=None)
+        r = SimpleNamespace(
+            choices=[SimpleNamespace(message=msg, finish_reason=finish)], usage=usage, model=served
+        )
+        return r, raw.headers
 
     @staticmethod
     def _transient(exc: Exception) -> bool:
@@ -547,9 +601,7 @@ class OAIClient:
             if self.b is not None:
                 # 串行预算必须显式控制：同一模型默认模式可能 0 reasoning token，
                 # 与另一模型的高 effort 相比就不是"模型差异"而是"预算差异"。
-                eb["reasoning_effort"] = {0: "minimal", 1: "low", 2: "medium", 3: "high"}.get(
-                    int(self.b), "high"
-                )
+                eb["reasoning_effort"] = self._effort(int(self.b))
             if eb:
                 kw["extra_body"] = eb
             if schema is not None:
@@ -716,6 +768,7 @@ class LiteLLMClient(OAIClient):
             api_key=key,
             base_url=base.rstrip("/") + "/v1",
         )
+        self.stream = True
         self.extra_body["cache"] = {"no-cache": True}
         if model.lower().startswith(("gpt", "o1", "o3", "o4")):
             # 网关给部分 GPT 部署配了固定的 max_completion_tokens（gpt-5.5 是 4096），
@@ -729,47 +782,50 @@ class LiteLLMClient(OAIClient):
             ]
 
     def _create(self, kw: dict):
-        """流式请求，拼回一个与非流式同形的 completion。
-
-        2026-10-29 实测：deepseek-v4-pro 在 high 推理下单步 318 秒，非流式请求在网关层
-        504 超时（重试 5 次全失败）；流式时连接一直有数据，不会被当成空闲断开。
-        网关在流式最后一块的 usage 里给 `cost`，费用照样按账单记。
-        """
-        from types import SimpleNamespace
-
-        kw = dict(kw, stream=True, stream_options={"include_usage": True})
-        raw = self.cli.chat.completions.with_raw_response.create(**kw)
-        if raw.headers.get("x-litellm-cache-key"):
+        r, headers = super()._create(kw)
+        if headers is not None and headers.get("x-litellm-cache-key"):
             self.warnings.append("网关返回了缓存的回复（x-litellm-cache-key），本步不是新采样")
-        content: list[str] = []
-        tool_args: list[str] = []
-        finish, usage, served = None, None, None
-        for ch in raw.parse():
-            served = getattr(ch, "model", None) or served
-            if getattr(ch, "usage", None) is not None:
-                usage = ch.usage
-            if not ch.choices:
-                continue
-            c0 = ch.choices[0]
-            if c0.finish_reason:
-                finish = c0.finish_reason
-            delta = c0.delta
-            if getattr(delta, "content", None):
-                content.append(delta.content)
-            for tc in getattr(delta, "tool_calls", None) or []:
-                fn = getattr(tc, "function", None)
-                if fn is not None and getattr(fn, "arguments", None):
-                    tool_args.append(fn.arguments)
-        if usage is None:
-            # 流里没有 usage 块：记成 0 并留警告，不能当成没花钱而不声张
-            self.warnings.append("流式响应缺 usage，本次 token/费用记为 0")
-            usage = SimpleNamespace(prompt_tokens=0, completion_tokens=0)
-        tool_calls = (
-            [SimpleNamespace(function=SimpleNamespace(arguments="".join(tool_args)))]
-            if tool_args else None
+        return r, headers
+
+
+class ZhipuClient(OAIClient):
+    """智谱官方 OpenAI 兼容端点（/api/paas/v4）。
+
+    key 读 `GLM_API_KEY`（兼容 `ZHIPU_API_KEY`），base 默认 open.bigmodel.cn，可用
+    `ZHIPU_API_BASE` 换成 api.z.ai。2026-10-30 实测（glm-5.3）：
+    - 始终思考，不能关；`reasoning_effort` 只接受 low / high / max，不传时推理量最大；
+    - 接受 temperature=0 和 max_tokens=131072；不传 high 时单步可达 2 分钟，所以走流式；
+    - usage 报 reasoning_tokens 与 cached_tokens，不报费用 ⇒ 费用按 PRICES 价目表算。
+    旧的 `GLMClient`（Anthropic 兼容端点）在 anthropic SDK 1.13 下因 temperature 参数报错。
+    """
+
+    BASE = "https://open.bigmodel.cn/api/paas/v4"
+
+    def __init__(
+        self,
+        model: str = "glm-5.3",
+        thinking_budget: int | None = None,
+        temperature: float = 0.0,
+        max_retries: int = 5,
+        retry_base_seconds: float = 2.0,
+        timeout_s: float = 1200.0,
+    ):
+        key = os.environ.get("GLM_API_KEY") or os.environ.get("ZHIPU_API_KEY")
+        if not key:
+            raise RuntimeError("缺少 GLM_API_KEY / ZHIPU_API_KEY")
+        super().__init__(
+            model=model,
+            thinking_budget=thinking_budget,
+            temperature=temperature,
+            max_retries=max_retries,
+            retry_base_seconds=retry_base_seconds,
+            timeout_s=timeout_s,
+            api_key=key,
+            base_url=os.environ.get("ZHIPU_API_BASE", self.BASE),
         )
-        msg = SimpleNamespace(content="".join(content), tool_calls=tool_calls, reasoning_content=None)
-        r = SimpleNamespace(
-            choices=[SimpleNamespace(message=msg, finish_reason=finish)], usage=usage, model=served
-        )
-        return r, raw.headers
+        self.stream = True
+
+    @staticmethod
+    def _effort(level: int) -> str:
+        # 不把 minimal/medium 悄悄换成相邻档：端点拒绝时报错，由调用方决定
+        return {0: "minimal", 1: "low", 2: "medium", 3: "high", 4: "max"}.get(level, "high")
