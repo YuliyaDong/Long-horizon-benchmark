@@ -688,6 +688,9 @@ class LiteLLMClient(OAIClient):
       所以跨厂商实验不要开 `--structured`，统一用文本协议。
     - Claude 的提示缓存要显式打 cache_control；全历史臂的提示只追加，
       在 system 与最后一条消息上打断点即可让下一步命中前缀。
+    - 网关默认开着 redis 响应缓存：请求完全相同就直接回放旧回复（2026-10-30 实测，
+      第二次 1 秒返回同一个 id，响应头带 x-litellm-cache-key）。同一实例的重复采样、
+      以及前几步提示相同的 hist/win8 会因此变成同一条回复，所以每次请求都关掉。
     """
 
     def __init__(
@@ -713,6 +716,7 @@ class LiteLLMClient(OAIClient):
             api_key=key,
             base_url=base.rstrip("/") + "/v1",
         )
+        self.extra_body["cache"] = {"no-cache": True}
         if model.lower().startswith(("gpt", "o1", "o3", "o4")):
             # 网关给部分 GPT 部署配了固定的 max_completion_tokens（gpt-5.5 是 4096），
             # 只传 max_tokens 时会被它覆盖，推理没写完就截断成空回复（2026-10-29 实测）。
@@ -735,6 +739,8 @@ class LiteLLMClient(OAIClient):
 
         kw = dict(kw, stream=True, stream_options={"include_usage": True})
         raw = self.cli.chat.completions.with_raw_response.create(**kw)
+        if raw.headers.get("x-litellm-cache-key"):
+            self.warnings.append("网关返回了缓存的回复（x-litellm-cache-key），本步不是新采样")
         content: list[str] = []
         tool_args: list[str] = []
         finish, usage, served = None, None, None
