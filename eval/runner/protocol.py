@@ -307,6 +307,11 @@ def _truth_report(system, state, arm: Arm) -> str:
     return system.render(state)
 
 
+def _assistant(text: str, meta: dict | None) -> dict:
+    """放回历史的助手消息；meta 是端点要求原样传回的字段（如 Gemini 的 thought signature）。"""
+    return {"role": "assistant", "content": text, **(meta or {})}
+
+
 def run_instance(
     system,
     trace,
@@ -402,7 +407,9 @@ def run_instance(
 
         # ---- k 次独立采样 + 多数票 ----
         replies, sample_ok = [], []
+        metas: list = []  # 每个采样随回复放回历史的端点字段（Gemini thought signature）
         step_info: dict = {}
+        step_use: list[dict] = []  # 每次采样的用量：查"这一步到底推理没有"要靠它
         for j in range(arm.k):
             try:
                 rp = client.chat(
@@ -417,11 +424,23 @@ def run_instance(
                 rec.usage = total.__dict__
                 return rec
             total.add(rp.usage)
+            step_use.append(
+                {
+                    "in": rp.usage.prompt_tok,
+                    "out": rp.usage.completion_tok,
+                    "reason": rp.usage.reasoning_tok,
+                    "cached": rp.usage.cached_tok,
+                    "usd": round(rp.usage.cost_usd, 6),
+                    "ms": round(rp.usage.wall_ms),
+                    "stop": getattr(rp, "stop_reason", None),
+                }
+            )
             if getattr(rp, "stop_reason", None) == "max_tokens":
                 rec.budget_exhausted += 1
             if not rp.text.strip():
                 rec.empty_reply += 1
             replies.append(rp.text)
+            metas.append(getattr(rp, "meta", None))
             if arm.r == "signature":
                 sample_ok.append(grade_signature(rp.text, system.signature(truth_state)))
             else:
@@ -465,7 +484,7 @@ def run_instance(
             }
             try:
                 rp = client.chat(
-                    msgs + [{"role": "assistant", "content": replies[pick]}, reminder],
+                    msgs + [_assistant(replies[pick], metas[pick]), reminder],
                     max_tokens=max_tokens,
                     oracle=truth_rep,
                     marker="SIG" if arm.r == "signature" else "STATE",
@@ -479,6 +498,7 @@ def run_instance(
                 break
             total.add(rp.usage)
             replies[pick] = rp.text
+            metas[pick] = getattr(rp, "meta", None)
             sample_ok[pick] = (
                 grade_signature(rp.text, system.signature(truth_state))
                 if arm.r == "signature"
@@ -521,6 +541,7 @@ def run_instance(
                     "reply": replies[pick],
                     "ok": ok,
                     "samples": sample_ok if arm.k > 1 else None,
+                    "usage": step_use,
                 }
             )
 
@@ -543,7 +564,7 @@ def run_instance(
         if arm.oracle_correct:
             carried = system.render(truth_state)
             if arm.window != 0:
-                history.append({"role": "assistant", "content": replies[pick]})
+                history.append(_assistant(replies[pick], metas[pick]))
                 history.append(
                     {"role": "user", "content": f"Correction: the true resulting state is\n{system.render(truth_state)}"}
                 )
@@ -553,7 +574,7 @@ def run_instance(
                 got = extract_state(replies[pick])
                 carried = got if got else carried  # 空回复则沿用旧寄存器
             else:
-                history.append({"role": "assistant", "content": replies[pick]})
+                history.append(_assistant(replies[pick], metas[pick]))
 
     rec.usage = dict(total.__dict__)
     rec.usd = total.usd(rec.model)

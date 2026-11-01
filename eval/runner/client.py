@@ -72,6 +72,9 @@ class Reply:
     text: str
     usage: Usage = field(default_factory=Usage)
     stop_reason: str | None = None  # "max_tokens" ⇒ 预算耗尽，不是执行错误（V2 护栏）
+    # 要随这条回复一起放回历史的端点专用字段（Gemini 的 thought signature），协议层原样附在
+    # 助手消息上；不进 transcript。
+    meta: dict | None = None
 
 
 class AzureResponsesClient:
@@ -537,6 +540,7 @@ class OAIClient:
         raw = self.cli.chat.completions.with_raw_response.create(**kw)
         content: list[str] = []
         tool_args: list[str] = []
+        sigs: list = []
         finish, usage, served = None, None, None
         for ch in raw.parse():
             served = getattr(ch, "model", None) or served
@@ -550,6 +554,8 @@ class OAIClient:
             delta = c0.delta
             if getattr(delta, "content", None):
                 content.append(delta.content)
+            psf = (getattr(delta, "model_extra", None) or {}).get("provider_specific_fields") or {}
+            sigs.extend(psf.get("thought_signatures") or [])
             for tc in getattr(delta, "tool_calls", None) or []:
                 fn = getattr(tc, "function", None)
                 if fn is not None and getattr(fn, "arguments", None):
@@ -562,7 +568,12 @@ class OAIClient:
             [SimpleNamespace(function=SimpleNamespace(arguments="".join(tool_args)))]
             if tool_args else None
         )
-        msg = SimpleNamespace(content="".join(content), tool_calls=tool_calls, reasoning_content=None)
+        msg = SimpleNamespace(
+            content="".join(content),
+            tool_calls=tool_calls,
+            reasoning_content=None,
+            provider_specific_fields={"thought_signatures": sigs} if sigs else None,
+        )
         r = SimpleNamespace(
             choices=[SimpleNamespace(message=msg, finish_reason=finish)], usage=usage, model=served
         )
@@ -592,7 +603,12 @@ class OAIClient:
         schema: dict | None = None,
     ) -> Reply:
         del oracle, marker
-        msgs = [{"role": m["role"], "content": m["content"]} for m in messages]
+        msgs = [
+            {"role": m["role"], "content": m["content"],
+             **({"provider_specific_fields": m["provider_specific_fields"]}
+                if m.get("provider_specific_fields") else {})}
+            for m in messages
+        ]
         t0 = time.perf_counter()
         last: Exception | None = None
         attempt = 0
@@ -684,6 +700,13 @@ class OAIClient:
                 cost = 0.0
         if getattr(r, "model", None):
             self.served_models.add(str(r.model))
+        psf = getattr(ch, "provider_specific_fields", None)
+        if psf is None:
+            psf = (getattr(ch, "model_extra", None) or {}).get("provider_specific_fields")
+        meta = (
+            {"provider_specific_fields": {"thought_signatures": psf["thought_signatures"]}}
+            if psf and psf.get("thought_signatures") else None
+        )
         if r.choices[0].finish_reason == "content_filter":
             # 2026-11-01 实测：claude-opus-5-5 对 s5perm 的 cascade 提示稳定拒答（0 输出 token）。
             # 判分层只看到空回复；这里记下来，输出失败才能把"拒答"和"格式错"分开报。
@@ -704,6 +727,7 @@ class OAIClient:
             stop_reason=(
                 "max_tokens" if r.choices[0].finish_reason == "length" else r.choices[0].finish_reason
             ),
+            meta=meta,
         )
 
 
@@ -792,6 +816,8 @@ class LiteLLMClient(OAIClient):
 
     def _reasoning_params(self, level: int) -> dict:
         if self._gemini:
+            # thought signature 由 _create 收集、协议层随助手消息传回：2026-11-01 实测只传文本历史时
+            # 16 步里 3 步 0 推理且全错，传回 signature 后 16/16 推理并答对（Google 对 Gemini 3+ 多轮的要求）。
             # 2026-11-01 实测（gemini-4-argon）：经网关传 reasoning_effort 时模型常常完全不推理
             # （s5perm cascade 6 次里 5 次 0 推理 token、同一个错答案）；传原生 thinkingConfig
             # 后 6/6 推理 1–1.5 万 token 并答对。不开 includeThoughts，正文里没有思考内容。
