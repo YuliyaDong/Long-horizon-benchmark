@@ -584,7 +584,17 @@ class OAIClient:
         """连接断开 / 读超时 / 流中断：没有 HTTP 状态码，但同样该重试。"""
         import openai
 
-        return isinstance(exc, (openai.APIConnectionError, openai.APITimeoutError))
+        if isinstance(exc, (openai.APIConnectionError, openai.APITimeoutError)):
+            return True
+        # 流读到一半上游断开时，SDK 抛的是不带状态码的 APIError，原因只在消息里
+        # （2026-11-01：Vertex 'Connection closed' / 'Connection reset by peer'，三条轨迹因此中止）
+        msg = str(exc)
+        return (
+            isinstance(exc, openai.APIError)
+            and getattr(exc, "status_code", None) is None
+            and any(k in msg for k in ("APIConnectionError", "Connection closed", "Connection reset",
+                                       "TransferEncodingError"))
+        )
 
     @staticmethod
     def _status(exc: Exception) -> int | None:
