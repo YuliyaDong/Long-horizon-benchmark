@@ -518,6 +518,10 @@ class OAIClient:
     def _effort(level: int) -> str:
         return {0: "minimal", 1: "low", 2: "medium", 3: "high"}.get(level, "high")
 
+    def _reasoning_params(self, level: int) -> dict:
+        """推理强度在请求体里的写法；个别端点（网关上的 Gemini）要换成原生参数。"""
+        return {"reasoning_effort": self._effort(level)}
+
     def _create(self, kw: dict):
         """发一次请求，返回 (completion, 响应头)。
 
@@ -601,7 +605,7 @@ class OAIClient:
             if self.b is not None:
                 # 串行预算必须显式控制：同一模型默认模式可能 0 reasoning token，
                 # 与另一模型的高 effort 相比就不是"模型差异"而是"预算差异"。
-                eb["reasoning_effort"] = self._effort(int(self.b))
+                eb.update(self._reasoning_params(int(self.b)))
             if eb:
                 kw["extra_body"] = eb
             if schema is not None:
@@ -680,6 +684,10 @@ class OAIClient:
                 cost = 0.0
         if getattr(r, "model", None):
             self.served_models.add(str(r.model))
+        if r.choices[0].finish_reason == "content_filter":
+            # 2026-11-01 实测：claude-opus-5-5 对 s5perm 的 cascade 提示稳定拒答（0 输出 token）。
+            # 判分层只看到空回复；这里记下来，输出失败才能把"拒答"和"格式错"分开报。
+            self.warnings.append("模型拒答（finish_reason=content_filter）")
         return Reply(
             text,
             Usage(
@@ -770,6 +778,7 @@ class LiteLLMClient(OAIClient):
         )
         self.stream = True
         self.extra_body["cache"] = {"no-cache": True}
+        self._gemini = "gemini" in model.lower()
         if model.lower().startswith(("gpt", "o1", "o3", "o4")):
             # 网关给部分 GPT 部署配了固定的 max_completion_tokens（gpt-5.5 是 4096），
             # 只传 max_tokens 时会被它覆盖，推理没写完就截断成空回复（2026-10-29 实测）。
@@ -780,6 +789,14 @@ class LiteLLMClient(OAIClient):
                 {"location": "message", "role": "system"},
                 {"location": "message", "index": -1},
             ]
+
+    def _reasoning_params(self, level: int) -> dict:
+        if self._gemini:
+            # 2026-11-01 实测（gemini-4-argon）：经网关传 reasoning_effort 时模型常常完全不推理
+            # （s5perm cascade 6 次里 5 次 0 推理 token、同一个错答案）；传原生 thinkingConfig
+            # 后 6/6 推理 1–1.5 万 token 并答对。不开 includeThoughts，正文里没有思考内容。
+            return {"thinkingConfig": {"thinkingLevel": self._effort(level).upper()}}
+        return super()._reasoning_params(level)
 
     def _create(self, kw: dict):
         r, headers = super()._create(kw)
