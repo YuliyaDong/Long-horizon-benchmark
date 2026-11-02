@@ -456,7 +456,11 @@ def run_instance(
                 )
             except Exception as e:
                 rec.error = f"step{t}: {e!r}"
-                rec.usage = total.__dict__
+                # 出错前已经花掉的费用也要记：否则接口失败的轨迹在结果行里是 $0
+                # （2026-11-02：6 条 Gemini 级联档超出上下文上限，实际花了 $213，结果行全是 0）
+                rec.usage = dict(total.__dict__)
+                rec.usd = total.usd(rec.model)
+                rec.wall_s = round(time.monotonic() - _t0, 2)
                 return rec
             total.add(rp.usage)
             step_use.append(

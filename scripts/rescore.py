@@ -14,7 +14,10 @@
   这些轨迹**不能**当作跑满，要从该步之后接着跑（scripts/run.py --resume-transcript）。
 - 每条轨迹记一个 `failure_cause`（首次失败那一步）：
   refusal（content_filter）/ truncated（单次输出达到上限）/ format_final（格式重问后仍无法解析）/
-  multi_state（多个 STATE 块，规则 g2）/ execution（解析成功但与参考不同）/ none。
+  multi_state（多个 STATE 块，规则 g2）/ execution（解析成功但与参考不同）/
+  context_limit（下一步的请求超出模型的上下文上限，没有回复；记为在那一步没有完成）/ none。
+- 普通接口失败（断线、重试用尽）的结果行跳过（这些轨迹要重跑替换）；超出上下文上限的不跳过，
+  因为重跑会在同一处再次失败。
   另记 `format_retry_recovered_steps`：首次失败之前、格式重问后成功的步。
 
 用法：
@@ -43,9 +46,20 @@ SEED_START = 1000
 REPO = Path(__file__).resolve().parents[1]
 
 
+CONTEXT_LIMIT = re.compile(r"input token count exceeds the maximum|maximum context length|context[_ ]length[_ ]exceeded",
+                           re.IGNORECASE)
+
+
+def context_limited(row: dict) -> bool:
+    """接口失败里的一种：请求的输入超出模型的上下文上限（全历史协议下历史越来越长）。
+    它不是随机的断线，重跑会在同一处再次失败，所以不能像断线那样丢掉重跑。"""
+    return row.get("model_status") == "not_scored" and bool(CONTEXT_LIMIT.search(row.get("error") or ""))
+
+
 def scored_row(path: Path) -> dict | None:
+    """最后一条判过分的结果行；超出上下文上限而停下的也算（按停下那一步记，见 rescore_file）。"""
     rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
-    scored = [r for r in rows if r.get("model_status") != "not_scored"]
+    scored = [r for r in rows if r.get("model_status") != "not_scored" or context_limited(r)]
     return scored[-1] if scored else None
 
 
@@ -106,6 +120,10 @@ def rescore_file(path: Path, tx_root: Path, resumed: Path | None = None) -> dict
         diag.append({"t": t, **info})
         if not ok and first is None:
             first, cause = t, failure_cause(row, s, info)
+    hit_limit = context_limited(row)
+    if hit_limit and first is None:
+        # 下一步的请求超出上下文上限，没有得到回复：按「当前调用设置下在这一步没有完成」记
+        first, cause = len(steps) + 1, "context_limit"
     if rrow is not None:
         old_first = (row.get("resume_source") or {}).get("first_dev")
         orig_contract = (row.get("resume_source") or {}).get("parser_contract")
@@ -120,6 +138,9 @@ def rescore_file(path: Path, tx_root: Path, resumed: Path | None = None) -> dict
         old_first = row.get("first_dev")
         orig_contract = row.get("parser_contract")
         cost = {}
+        if hit_limit and not row.get("usd"):
+            # 旧代码在接口失败时没把费用写进 usd（提交 6cd3c57 之后已修），从逐步记录补上
+            cost = dict(usd=sum(u.get("usd") or 0 for s in steps for u in (s.get("usage") or [])))
     L = int(row.get("steps_requested") or row.get("cell_steps") or len(states) - 1)
     out = dict(row)
     out.update(cost)
@@ -144,7 +165,7 @@ def rescore_file(path: Path, tx_root: Path, resumed: Path | None = None) -> dict
     elif first is None:
         out.update(model_status="correct")
     else:
-        out.update(model_status={"format_final": "unparseable"}.get(cause, "incorrect"))
+        out.update(model_status={"format_final": "unparseable", "context_limit": "context_limit"}.get(cause, "incorrect"))
     out["all_correct_prefix"] = (first - 1) if first is not None else len(steps)
     if first is None and len(steps) < L and out["model_status"] != "untested_after":
         raise ValueError(f"{path}: 没有失败却只有 {len(steps)}/{L} 步的逐步记录")
@@ -173,7 +194,7 @@ def main() -> None:
     a = ap.parse_args()
     runs, tx, out = Path(a.runs), Path(a.transcripts_root), Path(a.out)
     resumed = Path(a.resumed) if a.resumed else None
-    changed, pending = [], []
+    changed, pending, limited = [], [], []
     n = 0
     for path in sorted(runs.glob("*/*.jsonl")):
         r = rescore_file(path, tx, resumed)
@@ -184,13 +205,17 @@ def main() -> None:
         dest = out / path.parent.name / path.name
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(json.dumps(r, ensure_ascii=False) + "\n", encoding="utf-8")
-        if r["first_dev"] != r["first_dev_original"] or r["model_status"] == "untested_after":
+        if r["failure_cause"] == "context_limit":
+            limited.append(f"{path.parent.name}/{path.name}（前 {r['first_dev'] - 1} 步全对）")
+        elif r["first_dev"] != r["first_dev_original"] or r["model_status"] == "untested_after":
             changed.append((path.parent.name, path.name, r["first_dev_original"], r["first_dev"],
                             r["model_status"], r["needs_continuation_from"],
                             f"续跑自第 {r['resumed_from']} 步" if r.get("resumed_from") else ""))
     print(f"重评分 {n} 条轨迹（规则 {GRADING_RULES}，代码 {_commit()}），结果写到 {out}")
     if pending:
         print(f"没有判过分的结果行（还在跑或接口失败未重跑）{len(pending)} 条：", *pending)
+    if limited:
+        print(f"超出上下文上限而停下的 {len(limited)} 条：", *limited)
     print(f"首次失败步有变化的 {len(changed)} 条：")
     for c in changed:
         print("  ", *c)

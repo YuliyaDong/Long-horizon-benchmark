@@ -2966,3 +2966,30 @@ def test_replay_resumes_with_identical_history_and_no_model_calls() -> None:
     bad[3]["reply"] = "STATE:\nnonsense"
     with pytest.raises(ValueError, match="判错"):
         run_instance(system, tr, arm, Truth(), probe=False, replay=bad)
+
+
+def test_error_path_records_cost_spent_before_the_failure() -> None:
+    """接口失败（重试用尽、超出上下文上限等）时，结果行仍要记下此前各步的费用。"""
+    from eval.runner.cases import cases_for_cell
+    from eval.runner.protocol import Arm, run_instance
+
+    arm = Arm(m="inf", k=1, r="snapshot")
+    _, system, tr = cases_for_cell("ledger", "w2s48", 1, 1000)[0]
+
+    class FailsAtStep3:
+        model = "x"
+
+        def __init__(self):
+            self.n = 0
+
+        def chat(self, msgs, **kw):
+            self.n += 1
+            if self.n == 3:
+                raise RuntimeError("input token count exceeds the maximum")
+            return Reply(text="STATE:\n" + kw["oracle"],
+                         usage=Usage(prompt_tok=10, completion_tok=5, calls=1, cost_usd=0.25))
+
+    rec = run_instance(system, tr, arm, FailsAtStep3(), probe=False)
+    assert rec.error and rec.error.startswith("step3")
+    assert rec.usd == 0.5
+    assert rec.usage["calls"] == 2 and rec.usage["cost_usd"] == 0.5
