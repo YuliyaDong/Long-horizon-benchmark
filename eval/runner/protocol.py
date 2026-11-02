@@ -93,6 +93,8 @@ class RunRecord:
     # 这条 run 是否在首偏处主动停止（`--stop-at-first-dev`）。**必须写进结果行**：
     # 否则下游会把「主动停在第 k 步」误读成基础设施删失，从而把它当成右删失处理。
     stopped_at_first_dev: bool = False
+    # 续跑（`replay`）：前多少步用原轨迹记录的回复重放、没有调用模型。None = 普通运行。
+    resumed_from: int | None = None
 
     @property
     def observed_steps(self) -> int:
@@ -328,12 +330,29 @@ def run_instance(
     structured: bool = False,
     derive: bool = False,
     stop_at_first_dev: bool = False,
+    replay: list[dict] | None = None,
 ) -> RunRecord:
+    """逐步运行一条轨迹。
+
+    `replay`：原轨迹的逐步记录（transcript 行）。前 len(replay) 步不调用模型，把记录里的
+    回复原样放回历史并用当前判分器重判；之后的步正常调用。用于判分规则修正后，从原来
+    首错即停的位置接着跑（scripts/run.py --resume-transcript）。要求：重放的每一步动作、
+    参考状态与记录一致，且在当前判分器下都判对；只支持 k=1、无 probe、
+    回复不带端点字段（Gemini 的 thought signature 记录里没有，不能重放）。
+    """
     _t0 = time.monotonic()
     states, actions = trace.states, trace.actions
     steps = len(states) - 1
     rec = RunRecord(trace.instance_id, system.domain, arm.name, getattr(client, "model", "?"), steps)
     rec.stopped_at_first_dev = stop_at_first_dev
+    if replay:
+        if arm.k != 1 or arm.oracle_correct or arm.window == 0 or arm.r == "signature":
+            raise ValueError("replay 只支持 k=1、全历史/滑窗的快照臂")
+        if probe or probe_at:
+            raise ValueError("replay 不支持 probe")
+        if len(replay) >= steps:
+            raise ValueError(f"replay 有 {len(replay)} 步，轨迹只有 {steps} 步：没有可续跑的步")
+        rec.resumed_from = len(replay)
     total = Usage()
     # probe = 在某一步额外问一个**单字段读取**问题（它和这一步的动作合并在同一条消息里，
     # 不额外加轮次）。默认随机挑一步；`probe_at` 指定深度是为了做「同一上下文深度上，
@@ -404,6 +423,22 @@ def run_instance(
             msgs = msgs[:-1] + [
                 {"role": "user", "content": msgs[-1]["content"] + f"\nAlso answer: {q}\nGive ANS: <answer> on a separate line."}
             ]
+
+        if replay and t <= len(replay):
+            # ---- 重放：用记录的回复，不调用模型 ----
+            r0 = replay[t - 1]
+            if r0.get("t") != t or r0.get("action") != act_txt or r0.get("truth") != truth_rep:
+                raise ValueError(f"replay 第 {t} 步与重建的实例不一致（步号、动作或参考状态）")
+            ok, step_info = grade_state(r0["reply"], system, truth_state, prev_state)
+            if not ok:
+                raise ValueError(f"replay 第 {t} 步在当前判分器下判错，不能从它之后续跑")
+            rec.step_ok.append(ok)
+            if step_info:
+                rec.step_diag.append({"t": t, **step_info})
+            if transcript is not None:
+                transcript.append({**r0, "ok": ok, "ok_original": r0.get("ok"), "replayed": True})
+            history.append(_assistant(r0["reply"], None))
+            continue
 
         # ---- k 次独立采样 + 多数票 ----
         replies, sample_ok = [], []

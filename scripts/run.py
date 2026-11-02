@@ -149,7 +149,31 @@ def main():
                          "调用）。代价是放弃恢复率与吸收态例外分析，故默认关闭；"
                          "该开关会写进结果行 stopped_at_first_dev。")
     ap.add_argument("--batch-id", default=None, help="实验批次标签，写入每条原始记录")
+    ap.add_argument("--resume-transcript", default=None,
+                    help="续跑：原轨迹的逐步记录（transcript jsonl）。记录里的步不调用模型，回复原样"
+                         "放回历史并用当前判分器重判，之后的步正常调用。用于判分规则修正后，从原来"
+                         "首错即停的位置接着跑。须与 --resume-row 同用，且 --batch-id 与原批次不同"
+                         "（否则新的逐步记录会覆盖原记录）。")
+    ap.add_argument("--resume-row", default=None,
+                    help="续跑：原轨迹的结果文件（取其中最后一条判过分的结果行），用于核对实例、"
+                         "沿用重放步的格式重问记录和费用。")
     a = ap.parse_args()
+    resume = None
+    if a.resume_transcript or a.resume_row:
+        if not (a.resume_transcript and a.resume_row):
+            ap.error("--resume-transcript 与 --resume-row 须同时给出")
+        if a.instances != 1 or a.reps != 1 or "," in (a.cells or "") or "," in a.arms:
+            ap.error("续跑一次只能跑一条轨迹（--instances 1 --reps 1，单个档、单个臂）")
+        _rows = [json.loads(x) for x in Path(a.resume_row).read_text(encoding="utf-8").splitlines() if x.strip()]
+        _rows = [r for r in _rows if r.get("model_status") != "not_scored"]
+        if not _rows:
+            ap.error(f"{a.resume_row} 里没有判过分的结果行")
+        resume = {
+            "row": _rows[-1],
+            "steps": [json.loads(x) for x in Path(a.resume_transcript).read_text(encoding="utf-8").splitlines() if x.strip()],
+        }
+        if resume["row"].get("batch_id") == a.batch_id:
+            ap.error("续跑须用新的 --batch-id，否则逐步记录会覆盖原批次的记录")
 
     eval_commit = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=REPO, text=True
@@ -326,6 +350,12 @@ def main():
                                 timeout_s=a.timeout,
                             ))
                         trs: list | None = [] if a.save_transcript else None
+                        if resume is not None:
+                            r0 = resume["row"]
+                            for key, val in (("instance_id", d["instance_id"]), ("trace_sha256", d["trace_sha256"]),
+                                             ("model", a.model), ("arm", arm.name), ("rep", rep)):
+                                if r0.get(key) != val:
+                                    raise SystemExit(f"续跑：原结果行的 {key}={r0.get(key)!r} 与本次 {val!r} 不一致")
                         rec = run_instance(
                             system, tr, arm, client, probe=not a.no_probe,
                             probe_at=probe_at, heartbeat=a.heartbeat,
@@ -333,7 +363,15 @@ def main():
                             transcript=trs, format_retries=a.format_retries,
                             structured=a.structured, derive=a.derive,
                             stop_at_first_dev=a.stop_at_first_dev,
+                            replay=resume["steps"] if resume is not None else None,
                         )
+                        if resume is not None:
+                            # 重放步的格式重问、空回复、截断计数沿用原记录（重放时没有调用模型）
+                            n_rep = rec.resumed_from
+                            rec.parse_fail = sorted({t for t in (r0.get("parse_fail") or []) if t <= n_rep}
+                                                    | set(rec.parse_fail))
+                            rec.empty_reply += int(r0.get("empty_reply") or 0)
+                            rec.budget_exhausted += int(r0.get("budget_exhausted") or 0)
                         if trs is not None:
                             # Without the batch component, a later rerun of the
                             # same (instance, arm, rep) overwrites the only
@@ -393,6 +431,23 @@ def main():
                             # 论文要报每个模型实际用了什么采样设置
                             client_warnings=sorted(set(getattr(client, "warnings", []) or [])),
                         )
+                        if resume is not None:
+                            # usage / usd / wall_s 只含续跑部分；原轨迹（重放部分）的另记
+                            row.update(
+                                resume_source={
+                                    "transcript": str(Path(a.resume_transcript)),
+                                    "row": str(Path(a.resume_row)),
+                                    "batch_id": r0.get("batch_id"),
+                                    "eval_commit": r0.get("eval_commit"),
+                                    "parser_contract": r0.get("parser_contract"),
+                                    "grading_rules": r0.get("grading_rules", "g1"),
+                                    "first_dev": r0.get("first_dev"),
+                                },
+                                usage_replayed=r0.get("usage"),
+                                usd_replayed=r0.get("usd"),
+                                wall_s_replayed=r0.get("wall_s"),
+                                client_warnings_replayed=r0.get("client_warnings"),
+                            )
                         job_status = (
                             "terminal_model_filter"
                             if rec.error and "content_filter" in rec.error.lower()

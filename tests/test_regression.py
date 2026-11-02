@@ -2917,3 +2917,52 @@ def test_multiple_state_blocks_fail_as_multi_state_without_format_retry() -> Non
     assert info["first_block_ok"] is True and info["last_block_ok"] is True
     assert grade_state(f"STATE:\n{good}", system, st)[0]
     assert GRADING_RULES == "g2"
+
+
+def test_replay_resumes_with_identical_history_and_no_model_calls() -> None:
+    """续跑（判分规则修正后从原来首错即停处接着跑）。
+
+    重放的步不能调用模型；续跑第一步发给模型的消息必须与原轨迹在同一步会发的消息
+    逐字相同（历史里是原记录的回复）；重放的步与重建的实例不一致、或在当前判分器下
+    判错，都必须报错，而不是悄悄接着跑。
+    """
+    import pytest
+
+    from eval.runner.cases import cases_for_cell
+    from eval.runner.protocol import Arm, run_instance
+
+    arm = Arm(m="inf", k=1, r="snapshot")
+    _, system, tr = cases_for_cell("ledger", "w2s48", 1, 1000)[0]
+
+    class Truth:
+        model = "truth"
+
+        def __init__(self):
+            self.sent: list[list[dict]] = []
+
+        def chat(self, msgs, **kw):
+            self.sent.append([dict(m) for m in msgs])
+            return Reply(text="STATE:\n" + kw["oracle"], usage=Usage())
+
+    full, tx_full = Truth(), []
+    rec_full = run_instance(system, tr, arm, full, probe=False, transcript=tx_full, stop_at_first_dev=True)
+    assert rec_full.first_dev is None and len(tx_full) == len(tr.states) - 1
+
+    n = 5
+    again, tx = Truth(), []
+    rec = run_instance(system, tr, arm, again, probe=False, transcript=tx, stop_at_first_dev=True,
+                       replay=tx_full[:n])
+    assert rec.resumed_from == n
+    assert len(again.sent) == len(tr.states) - 1 - n, "重放的步不应调用模型"
+    assert again.sent[0] == full.sent[n], "续跑第一步的输入与原轨迹不同"
+    assert rec.step_ok == rec_full.step_ok
+    assert all(x.get("replayed") for x in tx[:n]) and not any(x.get("replayed") for x in tx[n:])
+
+    bad = [dict(x) for x in tx_full[:n]]
+    bad[2]["action"] = bad[2]["action"] + " "
+    with pytest.raises(ValueError, match="不一致"):
+        run_instance(system, tr, arm, Truth(), probe=False, replay=bad)
+    bad = [dict(x) for x in tx_full[:n]]
+    bad[3]["reply"] = "STATE:\nnonsense"
+    with pytest.raises(ValueError, match="判错"):
+        run_instance(system, tr, arm, Truth(), probe=False, replay=bad)
