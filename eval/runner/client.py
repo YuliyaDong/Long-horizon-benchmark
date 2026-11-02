@@ -6,6 +6,7 @@
 - `LiteLLMClient`：走公司 LiteLLM 网关（OpenAI 兼容），跨厂商面板用；费用取网关返回的
   `x-litellm-response-cost`，并记录实际服务的模型版本号。
 - `ZhipuClient`：智谱官方 OpenAI 兼容端点（glm-5.3 等），费用按官方价目表算。
+- `DeepSeekClient`：DeepSeek 官方端点（deepseek-v4-pro 等），费用按请求时刻的高峰/非高峰价算。
 - `MockClient`：以 oracle 为基础按给定单步错误率注入错误，用来端到端验证流水线，
   并作为"已知 p 的合成模型"检验 H@k 拟合与 hazard 估计是否无偏。
 
@@ -702,6 +703,8 @@ class OAIClient:
         )
         pdet = getattr(u, "prompt_tokens_details", None)
         cached = int((getattr(pdet, "cached_tokens", 0) if pdet else 0) or 0)
+        # DeepSeek 官方端点把缓存命中报在 usage.prompt_cache_hit_tokens，prompt_tokens_details 里是 0
+        cached = cached or int(getattr(u, "prompt_cache_hit_tokens", 0) or 0)
         cost = float(getattr(u, "cost", 0.0) or 0.0)
         if not cost and headers is not None:
             try:
@@ -882,3 +885,73 @@ class ZhipuClient(OAIClient):
     def _effort(level: int) -> str:
         # 不把 minimal/medium 悄悄换成相邻档：端点拒绝时报错，由调用方决定
         return {0: "minimal", 1: "low", 2: "medium", 3: "high", 4: "max"}.get(level, "high")
+
+
+# DeepSeek 官方价目表（美元/百万 token：输入未命中, 输出, 输入命中），2026-11-02 查询
+# api-docs.deepseek.com/quick_start/pricing。高峰价；非高峰为一半。
+DEEPSEEK_PEAK_PRICES = {
+    "deepseek-v4-pro": (1.32, 3.96, 0.044),
+    "deepseek-flash": (0.30, 1.20, 0.006),
+}
+
+
+def deepseek_peak(ts: float) -> bool:
+    """高峰时段：周一至周五 UTC 01:00–04:00 与 06:00–10:00（不含中国法定节假日，这里不处理节假日）。"""
+    t = time.gmtime(ts)
+    return t.tm_wday < 5 and (1 <= t.tm_hour < 4 or 6 <= t.tm_hour < 10)
+
+
+class DeepSeekClient(OAIClient):
+    """DeepSeek 官方 OpenAI 兼容端点（api.deepseek.com）。
+
+    key 读 `DEEPSEEK_API_KEY`。2026-11-02 实测与官方文档：
+    - 默认开思考、强度 high；`reasoning_effort` 接受 low / high / max；
+    - 思考模式下 temperature 不报错但不生效；
+    - 不带 tools 时，历史里的 reasoning_content 不用传回（传了也被忽略），所以只传正文；
+    - usage 报 reasoning_tokens 与 prompt_cache_hit_tokens，不报费用 ⇒ 按请求时刻的
+      高峰/非高峰价算，写进 cost_usd。
+    经公司网关（腾讯云部署）调用同一模型时，多轮对话从第 3 步起大多只推理十几个 token
+    （2026-11-01/02 实测），所以 DeepSeek 走官方端点。
+    """
+
+    BASE = "https://api.deepseek.com"
+
+    def __init__(
+        self,
+        model: str = "deepseek-v4-pro",
+        thinking_budget: int | None = None,
+        temperature: float = 0.0,
+        max_retries: int = 5,
+        retry_base_seconds: float = 2.0,
+        timeout_s: float = 1800.0,
+    ):
+        key = os.environ.get("DEEPSEEK_API_KEY")
+        if not key:
+            raise RuntimeError("缺少 DEEPSEEK_API_KEY")
+        super().__init__(
+            model=model,
+            thinking_budget=thinking_budget,
+            temperature=temperature,
+            max_retries=max_retries,
+            retry_base_seconds=retry_base_seconds,
+            timeout_s=timeout_s,
+            api_key=key,
+            base_url=os.environ.get("DEEPSEEK_API_BASE", self.BASE),
+        )
+        self.stream = True
+
+    @staticmethod
+    def _effort(level: int) -> str:
+        return {0: "minimal", 1: "low", 2: "medium", 3: "high", 4: "max"}.get(level, "high")
+
+    def chat(self, messages: list[dict], max_tokens: int = 4096, **kw) -> Reply:
+        t0 = time.time()
+        rp = super().chat(messages, max_tokens=max_tokens, **kw)
+        u = rp.usage
+        if not u.cost_usd and self.model in DEEPSEEK_PEAK_PRICES:
+            pin, pout, pcache = DEEPSEEK_PEAK_PRICES[self.model]
+            f = 1.0 if deepseek_peak(t0) else 0.5
+            fresh = u.prompt_tok - u.cached_tok
+            u.cost_usd = f * (fresh * pin + u.cached_tok * pcache
+                              + (u.completion_tok + u.reasoning_tok) * pout) / 1e6
+        return rp

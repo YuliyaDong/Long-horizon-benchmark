@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from eval.runner.cases import cases_for_cell
 from eval.runner.client import (
     AzureResponsesClient,
+    DeepSeekClient,
     GLMClient,
     LiteLLMClient,
     LocalChatClient,
@@ -100,7 +101,7 @@ def main():
                     help="规则变体（表面外衣）；s5perm: s5_pieces/s5_code/s5_boxes/z5_pieces。"
                          "⚠️ 非 default 时不走题库重放——库里存的是 default 外衣的实例")
     ap.add_argument(
-        "--provider", default="glm", choices=["glm", "tuzi", "azure56", "local_chat", "litellm", "zhipu"]
+        "--provider", default="glm", choices=["glm", "tuzi", "azure56", "local_chat", "litellm", "zhipu", "deepseek"]
     )
     ap.add_argument("--mock-p", "--p", dest="mock_p", type=float, default=0.93,
                     help="mock 的单步准确率")
@@ -295,6 +296,13 @@ def main():
                             )
                         elif a.provider == "zhipu":
                             client = ZhipuClient(
+                                a.model,
+                                think_level,
+                                a.temperature if arm.k == 1 else max(0.7, a.temperature),
+                                timeout_s=a.timeout,
+                            )
+                        elif a.provider == "deepseek":
+                            client = DeepSeekClient(
                                 a.model,
                                 think_level,
                                 a.temperature if arm.k == 1 else max(0.7, a.temperature),
