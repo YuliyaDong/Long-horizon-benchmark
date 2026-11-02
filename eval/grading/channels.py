@@ -12,6 +12,13 @@ MARK_SIG = "SIG:"
 MARK_STATE = "STATE:"
 MARK_ANS = "ANS:"
 
+# 跨域的判分规则版本，写进结果行和 config 的 grading_rules 字段（scripts/run.py）；没有该字段的旧记录按 g1。
+# g1：取最后一个 STATE 块判分。
+# g2（2026-11-02）：回复必须恰好有一个 STATE 块；多于一个即判该步失败，原因记为多状态输出
+#     （multi_state），不触发格式重问——与 g1 下已有记录的处理一致（当时多块回复能解析，没有重问）。
+#     诊断里另记第一个、最后一个块是否与参考一致，只作分析，不改判。
+GRADING_RULES = "g2"
+
 
 def norm_block(text: str) -> str:
     """规范化多行状态文本：去首尾空白、丢空行、压缩行内多余空格。"""
@@ -161,10 +168,35 @@ def field_diff(got, truth, prev=None) -> dict:
     return out
 
 
+def state_blocks(text: str) -> list[str]:
+    """按行首的 STATE: 切出的各个状态块（规范化后）。"""
+    parts = re.split(r"(?m)^[ \t]*" + re.escape(MARK_STATE), text)
+    return [norm_block(re.split(r"\n\s*(?:SIG:|ANS:)", p)[0]) for p in parts[1:]]
+
+
+def _block_ok(body: str, system, truth) -> bool | None:
+    from task_generator.core.util import canon, gradable_of
+
+    try:
+        parsed = system.parse_state(body)
+    except Exception:  # noqa: BLE001
+        return None
+    return None if parsed is None else canon(parsed) == canon(gradable_of(system, truth))
+
+
 def grade_state(reply: str, system, truth, prev=None) -> tuple[bool, dict]:
     """头条判分。返回 (是否正确, 诊断信息)。"""
     from task_generator.core.util import canon, gradable_of
 
+    blocks = state_blocks(reply)
+    if len(blocks) > 1:  # 规则 g2，见 GRADING_RULES
+        return False, {
+            "parse_fail": False,
+            "multi_state": len(blocks),
+            "first_block_ok": _block_ok(blocks[0], system, truth),
+            "last_block_ok": _block_ok(blocks[-1], system, truth),
+            "reason": f"{len(blocks)} STATE blocks",
+        }
     body = extract_state(reply)
     if not body:
         return False, {"parse_fail": True, "reason": "no STATE block"}

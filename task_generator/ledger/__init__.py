@@ -21,6 +21,9 @@ WORLD = "world"
 class LedgerSystem:
     domain = "ledger"
     autonomous = False
+    # v2（2026-11-02）：判分时把同一到期时间的批次按原顺序合并（_pending_grade_canon）。
+    # v1 要求分开写，模型把两批合并成一个 due@T[...] 时，条目和顺序都对也被判错。
+    state_parser_version = "2"
 
     def __init__(self, accounts: list[str], init_bal: dict[str, int], rule: RuleSpec,
                  dynamics: dict | None = None):
@@ -82,6 +85,24 @@ class LedgerSystem:
         """
         return sorted(pending, key=lambda item: item[0])
 
+    @classmethod
+    def _pending_grade_canon(cls, pending):
+        """判分用的规范形：按到期时间稳定排序后，把同一到期时间的批次按原顺序合并。
+
+        结算时同一到期时间的批次按入队顺序依次执行，等价于把它们的各段按同样的顺序
+        拼成一批，所以 `due@29[a,b]; due@29[c,d]` 与 `due@29[a,b,c,d]` 之后的每个状态都相同，
+        只是写法不同。批次内与批次间的条目**顺序仍然保留**：交换任意两条仍判错。
+        只用于判分（gradable / parse_state）；render 不变，生成闸门量的 token 数因此不受影响。
+        """
+        out: list = []
+        for at, legs in cls._pending_canon(pending):
+            legs = [list(x) for x in legs]
+            if out and out[-1][0] == at:
+                out[-1][1].extend(legs)
+            else:
+                out.append([at, legs])
+        return out
+
     def gradable(self, s):
         st = {
             "bal": dict(s["bal"]),
@@ -92,7 +113,7 @@ class LedgerSystem:
             if key in s:
                 st[key] = s[key]
         if "pending" in s:
-            st["pending"] = self._pending_canon(s["pending"])
+            st["pending"] = self._pending_grade_canon(s["pending"])
         return st
 
     # ---- 物理 ----
@@ -460,7 +481,7 @@ class LedgerSystem:
                 return None
             st["clock"] = clock
         if self.deferred:
-            st["pending"] = self._pending_canon(pending)
+            st["pending"] = self._pending_grade_canon(pending)
         if self.undoable:
             st["log"] = log
         if self.repeatable:

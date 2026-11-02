@@ -33,6 +33,7 @@ from eval.runner.client import (
 from eval.runner.protocol import Arm, run_instance
 from eval.runner.store import RunStore, make_run_key
 from eval.runner.result_schema import parser_contract
+from eval.grading.channels import GRADING_RULES
 from task_generator.core import registry
 from task_generator.core.difficulty import case_metadata
 from task_generator.core.driver import REPO
@@ -247,6 +248,8 @@ def main():
                             "notation": d["knobs"]["notation"],
                             "eval_commit": eval_commit,
                             "parser_contract": parser_id,
+                            # 跨域判分规则版本（eval/grading/channels.py::GRADING_RULES）；没有此键的记录是 g1
+                            "grading_rules": GRADING_RULES,
                         }
                         config_id = sha256(canon(cfg))[:10]
                         run_key = make_run_key(
@@ -354,6 +357,7 @@ def main():
                             generator_version=d["generator_version"],
                             trace_sha256=d["trace_sha256"],
                             parser_contract=parser_id,
+                            grading_rules=GRADING_RULES,
                             all_correct_prefix=rec.all_correct_prefix,
                             thinking=think_level,
                             config=cfg,

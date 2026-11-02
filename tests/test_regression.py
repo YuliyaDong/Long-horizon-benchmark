@@ -2862,3 +2862,58 @@ def test_new_form_runners_survive_a_transient_api_failure() -> None:
                      if ln.strip() and (len(ln) - len(ln.lstrip())) <= indent), len(block))
         assert any("continue" in ln for ln in lines[1:stop + 1]), \
             f"{form} runner 的 except 块没有 continue，失败会被当成正常回复判分"
+
+
+# ---- 2026-11-02 判分修正：ledger 同一到期时间批次合并（ledger-state-v2）与多 STATE 块（g2） ----
+
+def _ledger_state_with_tied_due():
+    gen = registry.get("ledger")
+    _inst, trace, system = generate_one(
+        gen, 1000, registry.cell_knobs("ledger", "w4s150+defer"), write=False
+    )
+    for st in trace.states:
+        dues = [p[0] for p in st.get("pending", [])]
+        if len(dues) != len(set(dues)):
+            return system, st
+    raise AssertionError("no state with two batches at the same due clock")
+
+
+def _merged_pending_line(system, st, swap_boundary: bool = False) -> str:
+    batches = system._pending_canon(st["pending"])
+    merged = system._pending_grade_canon(st["pending"])
+    if swap_boundary:
+        # 在第一个被合并的到期时间上，交换前后两批交界处的两条：内容相同、顺序不同
+        tied_at = next(at for at, _ in merged if sum(1 for a, _ in batches if a == at) >= 2)
+        cut = len(next(legs for a, legs in batches if a == tied_at))
+        legs = next(legs for a, legs in merged if a == tied_at)
+        legs[cut - 1], legs[cut] = legs[cut], legs[cut - 1]
+    body = "; ".join(f"due@{at}[" + ",".join(f"{x}->{y}:{z}" for x, y, z in legs) + "]" for at, legs in merged)
+    return f"pending={body}"
+
+
+def test_ledger_same_due_batches_may_be_merged_in_order() -> None:
+    system, st = _ledger_state_with_tied_due()
+    canonical = system.render(st)
+    assert canonical.count("due@") > len(system._pending_grade_canon(st["pending"]))  # 参考写法分开写
+    lines = canonical.splitlines()
+    merged_text = "\n".join(_merged_pending_line(system, st) if l.startswith("pending=") else l for l in lines)
+    assert grade_state("STATE:\n" + canonical, system, st)[0]
+    assert grade_state("STATE:\n" + merged_text, system, st)[0]
+    swapped = "\n".join(_merged_pending_line(system, st, swap_boundary=True) if l.startswith("pending=") else l
+                        for l in lines)
+    if swapped != merged_text:  # 两条相同的转账交换后无法区分，此时跳过
+        assert not grade_state("STATE:\n" + swapped, system, st)[0]
+    assert parser_contract(system) == "ledger-state-v2"
+
+
+def test_multiple_state_blocks_fail_as_multi_state_without_format_retry() -> None:
+    from eval.grading.channels import GRADING_RULES
+
+    system, st = _ledger_state_with_tied_due()
+    good = system.render(st)
+    ok, info = grade_state(f"STATE:\n{good}\n\nSTATE:\n{good}", system, st)
+    assert not ok
+    assert info["multi_state"] == 2 and info["parse_fail"] is False
+    assert info["first_block_ok"] is True and info["last_block_ok"] is True
+    assert grade_state(f"STATE:\n{good}", system, st)[0]
+    assert GRADING_RULES == "g2"
