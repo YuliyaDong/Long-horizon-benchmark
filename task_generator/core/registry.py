@@ -511,6 +511,12 @@ LONG150_CANDIDATES: dict[str, dict[str, Knobs]] = {
         "w8s150@cascade,rounds1": Knobs(steps_max=150, state_width=40, chain_depth=16,
                                        extra={"blocks": 8, "action_mode": "cascade",
                                               "cascade_rounds": 1, "output_budget": 65536}),
+        # 轮数梯子补点（2026-11-02 主实验）：固定 8 组，每步级联轮数 1/2/4/8，
+        # 只改每步的内部计算量、不改状态大小。4 轮就是上面的 `w7s150@cascade`（参数完全相同，
+        # 再起一个名字会被 cell_of 反查回那个名字），这里只补 2 轮。chain_depth 按 16×轮数。
+        "w8s150@cascade,rounds2": Knobs(steps_max=150, state_width=40, chain_depth=32,
+                                       extra={"blocks": 8, "action_mode": "cascade",
+                                              "cascade_rounds": 2, "output_budget": 65536}),
         "w9s150@cascade": Knobs(steps_max=150, state_width=40, chain_depth=256,
                                 extra={"blocks": 8, "action_mode": "cascade",
                                        "cascade_rounds": 16, "output_budget": 65536}),
@@ -564,6 +570,13 @@ POWERED150: dict[str, dict[str, Knobs]] = {
             "mech_set": ["defer"],
             "mech_params": {"defer": {"rate": 0.32, "max_delay": 6}},
             # 实测 signature 通道 58,050 tok/150 步，闸门 d 的 2x 余量要 116,100
+            "output_budget": 131072,
+        }),
+        # 候选 B 的无机制对照（2026-11-02 主实验）：同样 24 个账户、每条转账最多 20 段、150 步，
+        # 不加 defer。与 `w4s150+defer` 比较，看同一基础规模下加入延迟结算让表现下降多少。
+        # output_budget 先取 defer 档的一半，实测见生成闸门。
+        "w4s150": Knobs(steps_max=150, state_width=49, chain_depth=20, extra={
+            "n_accounts": 24,
             "output_budget": 131072,
         }),
         # 候选 B：w4 档 + 只加 defer。工作量翻倍（w 7.4 -> 14.7），预测 q≈0.016，
