@@ -133,7 +133,13 @@ def step_workload(
         nodes = (before or {}).get("nodes", {}) if isinstance(before, dict) else {}
         op = (action or {}).get("op") if isinstance(action, dict) else None
         path = (action or {}).get("path") if isinstance(action, dict) else None
-        if op == "acl_walk":
+        if op == "batch":
+            cmds = (action or {}).get("cmds") or []
+            ops_total = max(len(cmds), changed)
+            serial_depth = max(1, len(cmds))
+            fanout = max(1, int(math.ceil(ops_total / serial_depth)))
+            implicit_ops = max(0, changed - len(cmds))
+        elif op == "acl_walk":
             hops = max(1, int((action or {}).get("hops", 1)))
             ops_total = serial_depth = implicit_ops = hops
             fanout = 1

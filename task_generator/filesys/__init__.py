@@ -27,6 +27,10 @@ def _parent(p: str) -> str:
     return "/" + "/".join(p.strip("/").split("/")[:-1]) if p.count("/") > 1 else "/"
 
 
+def _is_under(path: str, prefix: str) -> bool:
+    return path == prefix or path.startswith(prefix.rstrip("/") + "/")
+
+
 class FsSystem:
     domain = "filesys"
     autonomous = False
@@ -43,6 +47,9 @@ class FsSystem:
         acl_cascade: bool = False,
         acl_scan: bool = False,
         acl_walk: bool = False,
+        ops_per_step: int = 1,
+        find_ops: bool = False,
+        init_nested: bool = False,
     ):
         self.rule = rule
         self.seed = seed
@@ -51,12 +58,41 @@ class FsSystem:
         self.acl_cascade = bool(acl_cascade)
         self.acl_scan = bool(acl_scan)
         self.acl_walk = bool(acl_walk)
+        self.ops_per_step = max(1, int(ops_per_step))
+        self.find_ops = bool(find_ops)
+        self.init_nested = bool(init_nested)
         self.chmod_recursive = bool(rule.params.get("chmod_recursive", True))
         self.cp_preserves_mode = bool(rule.params.get("cp_preserves_mode", True))
 
     def initial(self):
         nodes = {"/": {"t": "d", "mode": 493}}
         rng = rng_for(self.seed, "fs_init")
+        if self.init_nested:
+            for t in TOPS:
+                nodes[t] = {"t": "d", "mode": 493}
+                nodes[f"{t}/f0"] = {
+                    "t": "f",
+                    "mode": rng.choice(MODE_VALUES),
+                    "size": rng.randrange(15, 90),
+                }
+                for d_idx in range(2):
+                    dpath = f"{t}/d{d_idx}"
+                    nodes[dpath] = {"t": "d", "mode": rng.choice(MODE_VALUES)}
+                    for f_idx in range(rng.randrange(2, 4)):
+                        nodes[f"{dpath}/f{f_idx}"] = {
+                            "t": "f",
+                            "mode": rng.choice(MODE_VALUES),
+                            "size": rng.randrange(15, 95),
+                        }
+                sub = f"{t}/d0/sub"
+                nodes[sub] = {"t": "d", "mode": rng.choice(MODE_VALUES)}
+                for f_idx in range(2):
+                    nodes[f"{sub}/s{f_idx}"] = {
+                        "t": "f",
+                        "mode": rng.choice(MODE_VALUES),
+                        "size": rng.randrange(15, 95),
+                    }
+            return {"nodes": nodes}
         for t in TOPS:
             nodes[t] = {"t": "d", "mode": 493}
             for i in range(max(1, self.init_files + rng.randrange(-1, 2))):
@@ -140,6 +176,11 @@ class FsSystem:
         return [p for p in nodes if p == path or p.startswith(path.rstrip("/") + "/")]
 
     def step(self, s, a):
+        if a["op"] == "batch":
+            cur = s
+            for cmd in a["cmds"]:
+                cur = self.step(cur, cmd)
+            return cur
         nodes = {k: dict(v) for k, v in s["nodes"].items()}
         op = a["op"]
         if op == "mkdir":
@@ -179,6 +220,14 @@ class FsSystem:
             for p in targets:
                 if p in nodes:
                     nodes[p]["mode"] = a["mode"]
+        elif op == "find_chmod":
+            for p in self._sub(nodes, a["path"]):
+                if p in nodes and nodes[p]["mode"] == a["from_mode"]:
+                    nodes[p]["mode"] = a["to_mode"]
+        elif op == "find_delete":
+            for p in self._sub(nodes, a["path"]):
+                if p in nodes and nodes[p]["t"] == "f" and nodes[p]["size"] > a["min_size"]:
+                    nodes.pop(p, None)
         elif op == "acl":
             nodes = self._acl_step(nodes, a)
         elif op == "acl_scan":
@@ -191,6 +240,11 @@ class FsSystem:
 
     def step_alt(self, s, a):
         """第二实现：先建父子索引树，在树上操作再展平（与前缀字符串匹配是不同算法）。"""
+        if a["op"] == "batch":
+            cur = s
+            for cmd in a["cmds"]:
+                cur = self.step_alt(cur, cmd)
+            return cur
         children: dict[str, list[str]] = {}
         for p in s["nodes"]:
             children.setdefault(_parent(p), []).append(p)
@@ -206,14 +260,21 @@ class FsSystem:
 
         nodes = {k: dict(v) for k, v in s["nodes"].items()}
         op = a["op"]
-        if op in ("rm", "chmod"):
-            tg = subtree(a["path"]) if (op == "rm" or self.chmod_recursive) else [a["path"]]
+        if op in ("rm", "chmod", "find_chmod", "find_delete"):
+            tg = subtree(a["path"]) if (op != "chmod" or self.chmod_recursive) else [a["path"]]
             for p in tg:
                 if op == "rm":
                     if p not in TOPS and p != "/":
                         nodes.pop(p, None)
-                elif p in nodes:
-                    nodes[p]["mode"] = a["mode"]
+                elif op == "chmod":
+                    if p in nodes:
+                        nodes[p]["mode"] = a["mode"]
+                elif op == "find_chmod":
+                    if p in nodes and nodes[p]["mode"] == a["from_mode"]:
+                        nodes[p]["mode"] = a["to_mode"]
+                elif op == "find_delete":
+                    if p in nodes and nodes[p]["t"] == "f" and nodes[p]["size"] > a["min_size"]:
+                        nodes.pop(p, None)
             return {"nodes": nodes}
         if op == "acl":
             # Independent recursive implementation.  Sibling order does not
@@ -354,6 +415,21 @@ class FsSystem:
                 "cursor=(cursor+1+old+5*new+carry) mod N. Each hop uses the carry and cursor "
                 "produced by the previous hop. P is 0..N-1; S and O are 0..4."
             )
+        find_txt = ""
+        if self.find_ops:
+            find_txt = (
+                "\n- `find P -perm M1 -chmod M2`: among P and all of its descendants, change every "
+                "node whose current permission is M1 to M2;"
+                "\n- `find P -type f -size +S -delete`: delete every file under P (including all "
+                "descendants) with size strictly greater than S (directories are not deleted)."
+            )
+        batch_txt = ""
+        if self.ops_per_step > 1:
+            batch_txt = (
+                "\nEach step gives a numbered list of commands. Execute them strictly in order — "
+                "each command sees the result of the previous ones — and report only the final "
+                "state after the last command."
+            )
         return (
             "This is a miniature filesystem. Every node is a directory (d) or a file (f) and has "
             "octal permissions; files also have a size.\n"
@@ -368,7 +444,7 @@ class FsSystem:
             "- `mv A B`: move A and all of its descendants to B (top-level directories cannot be moved);\n"
             f"- `chmod M P`: {ch};\n"
             f"- {cp}.{cf}"
-        ) + acl + scan + walk
+        ) + find_txt + batch_txt + acl + scan + walk
 
     def render(self, s, notation="default"):
         lines = []
@@ -382,6 +458,11 @@ class FsSystem:
 
     def render_action(self, a):
         op = a["op"]
+        if op == "batch":
+            lines = ["Execute these commands in order:"]
+            for idx, cmd in enumerate(a["cmds"], 1):
+                lines.append(f"{idx}. {self.render_action(cmd)}")
+            return "\n".join(lines)
         if op == "mkdir":
             return f"mkdir -p {a['path']}"
         if op == "write":
@@ -390,6 +471,10 @@ class FsSystem:
             return f"rm -r {a['path']}"
         if op == "chmod":
             return f"chmod {oct(a['mode'])[2:]} {a['path']}"
+        if op == "find_chmod":
+            return f"find {a['path']} -perm {oct(a['from_mode'])[2:]} -chmod {oct(a['to_mode'])[2:]}"
+        if op == "find_delete":
+            return f"find {a['path']} -type f -size +{a['min_size']} -delete"
         if op == "acl":
             return f"acl-cascade {a.get('rounds', 1)} {a['seed']} {a['offset']} {a['path']}"
         if op == "acl_scan":
@@ -515,9 +600,227 @@ class Generator:
             acl_cascade=bool(knobs.extra.get("acl_cascade", False)),
             acl_scan=bool(knobs.extra.get("acl_scan", False)),
             acl_walk=bool(knobs.extra.get("acl_walk", False)),
+            ops_per_step=int(knobs.extra.get("ops_per_step", 1)),
+            find_ops=bool(knobs.extra.get("find_ops", False)),
+            init_nested=bool(knobs.extra.get("init_nested", False)),
         )
 
+    def _batch_actions(self, system: FsSystem, seed, knobs: Knobs):
+        """生成多命令复合步：每步 K 条按顺序依赖的 Unix 文件操作，并主动稳住树规模。"""
+        rng = rng_for(seed, "fs_batch_acts")
+        st = system.initial()
+        k_ops = max(1, int(knobs.extra.get("ops_per_step", 4)))
+        min_nodes = int(knobs.extra.get("min_nodes", 28))
+        high_nodes = int(knobs.extra.get("high_nodes", 46))
+        max_nodes = int(knobs.extra.get("max_nodes", 60))
+        chain_prob = float(knobs.extra.get("chain_prob", 0.55))
+        reverse_flow = bool(knobs.extra.get("reverse_flow", False))
+        acts = []
+
+        for step_idx in range(knobs.steps_max):
+            cur = st
+            cmds: list[dict] = []
+            recent_dirs: list[str] = []
+            recent_files: list[str] = []
+
+            for sub_idx in range(k_ops):
+                tag = f"{step_idx}_{sub_idx}"
+                chosen = None
+                for _try in range(60):
+                    nodes = cur["nodes"]
+                    n_nodes = len(nodes)
+                    dirs = sorted(p for p, v in nodes.items() if v["t"] == "d" and p != "/")
+                    sub_dirs = [p for p in dirs if p not in TOPS]
+                    files = sorted(p for p, v in nodes.items() if v["t"] == "f")
+                    live_rdirs = [p for p in recent_dirs if p in nodes and nodes[p]["t"] == "d"]
+                    live_rfiles = [p for p in recent_files if p in nodes and nodes[p]["t"] == "f"]
+                    use_recent = rng.random() < chain_prob
+
+                    # 根据当前节点数调整增删比例，保持整条轨迹大小平稳
+                    if n_nodes >= high_nodes:
+                        pool = (
+                            ["rm", "rm", "find_delete", "find_delete", "mv", "find_chmod", "chmod", "write_ow"]
+                            if system.find_ops
+                            else ["rm", "rm", "rm", "mv", "chmod", "write_ow"]
+                        )
+                    elif n_nodes <= min_nodes:
+                        pool = ["mkdir", "write", "write", "cp", "cp", "mv"]
+                    else:
+                        pool = (
+                            [
+                                "cp", "cp", "mv", "mv", "find_chmod", "find_chmod",
+                                "find_delete", "write", "write_ow", "mkdir", "rm", "chmod",
+                            ]
+                            if system.find_ops
+                            else ["cp", "cp", "mv", "mv", "write", "write_ow", "mkdir", "rm", "chmod"]
+                        )
+                    op = rng.choice(pool)
+                    cand = None
+
+                    if op == "mkdir":
+                        if n_nodes + 1 > max_nodes:
+                            continue
+                        parent = rng.choice(live_rdirs) if (use_recent and live_rdirs) else rng.choice(dirs)
+                        if parent.count("/") >= 4:
+                            parent = rng.choice([d for d in dirs if d.count("/") <= 3] or TOPS)
+                        dst = _join(parent, f"d{tag}")
+                        if dst in nodes:
+                            continue
+                        cand = {"op": "mkdir", "path": dst}
+                    elif op == "write":
+                        if n_nodes + 1 > max_nodes:
+                            continue
+                        parent = rng.choice(live_rdirs) if (use_recent and live_rdirs) else rng.choice(dirs)
+                        dst = _join(parent, f"f{tag}")
+                        if dst in nodes:
+                            continue
+                        cand = {"op": "write", "path": dst, "size": rng.randrange(12, 96)}
+                    elif op == "write_ow":
+                        if not files:
+                            continue
+                        target = rng.choice(live_rfiles) if (use_recent and live_rfiles) else rng.choice(files)
+                        cand = {"op": "write", "path": target, "size": rng.randrange(12, 96)}
+                    elif op == "cp":
+                        # 优先复制非顶层小目录或文件，避免一次把树撑爆
+                        src_cands = [p for p in (sub_dirs + files) if len(system._sub(nodes, p)) <= 12]
+                        if not src_cands:
+                            continue
+                        r_src = [p for p in (live_rdirs + live_rfiles) if p in src_cands]
+                        src = rng.choice(r_src) if (use_recent and r_src) else rng.choice(src_cands)
+                        add_n = len(system._sub(nodes, src))
+                        if n_nodes + add_n > max_nodes:
+                            continue
+                        dst_parents = [d for d in dirs if not _is_under(d, src) and d.count("/") <= 3]
+                        if not dst_parents:
+                            continue
+                        if reverse_flow:
+                            earlier = [d for d in dst_parents if d.split("/")[1] < src.split("/")[1]]
+                            if earlier:
+                                dst_parents = earlier
+                        parent = rng.choice(dst_parents)
+                        dst = _join(parent, f"c{tag}")
+                        if dst in nodes:
+                            continue
+                        cand = {"op": "cp", "src": src, "dst": dst}
+                    elif op == "mv":
+                        src_cands = sub_dirs + files
+                        if not src_cands:
+                            continue
+                        r_src = [p for p in (live_rdirs + live_rfiles) if p in src_cands]
+                        src = rng.choice(r_src) if (use_recent and r_src) else rng.choice(src_cands)
+                        dst_parents = [d for d in dirs if not _is_under(d, src) and d.count("/") <= 3]
+                        if not dst_parents:
+                            continue
+                        if reverse_flow:
+                            earlier = [d for d in dst_parents if d.split("/")[1] < src.split("/")[1]]
+                            if earlier:
+                                dst_parents = earlier
+                        parent = rng.choice(dst_parents)
+                        dst = _join(parent, f"m{tag}")
+                        if dst in nodes:
+                            continue
+                        cand = {"op": "mv", "src": src, "dst": dst}
+                    elif op == "rm":
+                        # 只删规模适中的子树或文件，防止一下删空
+                        rem_cands = [
+                            p for p in (sub_dirs + files)
+                            if len(system._sub(nodes, p)) <= max(1, n_nodes - min_nodes + 6)
+                        ]
+                        if not rem_cands:
+                            continue
+                        r_rem = [p for p in (live_rdirs + live_rfiles) if p in rem_cands]
+                        p = rng.choice(r_rem) if (use_recent and r_rem) else rng.choice(rem_cands)
+                        cand = {"op": "rm", "path": p}
+                    elif op == "chmod":
+                        # 只对非顶层目录或文件做普通 chmod，避免无意义的顶层全盘刷权限
+                        cands = sub_dirs + files
+                        if not cands:
+                            continue
+                        r_ch = [p for p in (live_rdirs + live_rfiles) if p in cands]
+                        p = rng.choice(r_ch) if (use_recent and r_ch) else rng.choice(cands)
+                        cur_m = nodes[p]["mode"]
+                        new_m = rng.choice([m for m in MODE_VALUES if m != cur_m])
+                        cand = {"op": "chmod", "path": p, "mode": new_m}
+                    elif op == "find_chmod":
+                        # 在某个目录（含顶层）下按条件筛选特定权限并修改
+                        base_dirs = live_rdirs if (use_recent and live_rdirs) else dirs
+                        p = rng.choice(base_dirs)
+                        sub = system._sub(nodes, p)
+                        modes_here = sorted({nodes[x]["mode"] for x in sub})
+                        if not modes_here:
+                            continue
+                        from_m = rng.choice(modes_here)
+                        to_m = rng.choice([m for m in MODE_VALUES if m != from_m])
+                        cand = {"op": "find_chmod", "path": p, "from_mode": from_m, "to_mode": to_m}
+                    elif op == "find_delete":
+                        base_dirs = live_rdirs if (use_recent and live_rdirs) else dirs
+                        p = rng.choice(base_dirs)
+                        sub_files = [x for x in system._sub(nodes, p) if nodes[x]["t"] == "f"]
+                        if not sub_files:
+                            continue
+                        sizes = sorted(nodes[x]["size"] for x in sub_files)
+                        # 选一个阈值删掉 1–4 个偏大的文件，但别把树删穿
+                        thresh = rng.choice([30, 40, 50, 60, 70, 80])
+                        victims = [x for x in sub_files if nodes[x]["size"] > thresh]
+                        if not (1 <= len(victims) <= min(5, max(1, n_nodes - min_nodes + 4))):
+                            continue
+                        cand = {"op": "find_delete", "path": p, "min_size": thresh}
+
+                    if cand is None:
+                        continue
+                    nxt = system.step(cur, cand)
+                    if system.changed_fields(cur, nxt) > 0 and len(nxt["nodes"]) <= max_nodes:
+                        chosen = (cand, nxt)
+                        break
+
+                if chosen is None:
+                    # 兜底：覆写一个现有文件的大小（节点数不变且必有变动）
+                    files = sorted(p for p, v in cur["nodes"].items() if v["t"] == "f")
+                    if files:
+                        f = rng.choice(files)
+                        new_sz = (cur["nodes"][f]["size"] % 80) + 15
+                        if new_sz == cur["nodes"][f]["size"]:
+                            new_sz += 1
+                        cand = {"op": "write", "path": f, "size": new_sz}
+                    else:
+                        cand = {"op": "write", "path": f"/a/f{tag}", "size": 42}
+                    chosen = (cand, system.step(cur, cand))
+
+                cand, nxt = chosen
+                cmds.append(cand)
+                cur = nxt
+                # 把刚新建或修改的路径记入本步“热路径”，促使后面的子命令链式依赖它
+                for key in ("path", "dst"):
+                    if key in cand and cand[key] in cur["nodes"]:
+                        p = cand[key]
+                        if cur["nodes"][p]["t"] == "d":
+                            recent_dirs.append(p)
+                            for child in system._sub(cur["nodes"], p):
+                                if child != p and cur["nodes"][child]["t"] == "f":
+                                    recent_files.append(child)
+                        else:
+                            recent_files.append(p)
+                            par = _parent(p)
+                            if par != "/":
+                                recent_dirs.append(par)
+
+            # 确保整步净变化非零（防止后面命令恰好抵消前面命令）
+            if system.changed_fields(st, cur) == 0:
+                files = sorted(p for p, v in cur["nodes"].items() if v["t"] == "f")
+                f = files[0] if files else f"/a/fb{step_idx}"
+                sz = ((cur["nodes"][f]["size"] + 17) % 85) + 10 if f in cur["nodes"] else 33
+                extra_cmd = {"op": "write", "path": f, "size": sz}
+                cmds[-1] = extra_cmd
+                cur = system.step(st, {"op": "batch", "cmds": cmds})
+
+            act = {"op": "batch", "cmds": cmds}
+            acts.append(act)
+            st = cur
+        return acts
+
     def actions(self, system: FsSystem, seed, knobs: Knobs):
+        if system.ops_per_step > 1:
+            return self._batch_actions(system, seed, knobs)
         rng = rng_for(seed, "fs_acts")
         st = system.initial()
         acts = []

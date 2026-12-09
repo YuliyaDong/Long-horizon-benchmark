@@ -407,12 +407,11 @@ def run_instance(
             history.append({"role": "user", "content": user})
             msgs = [sys_msg] + history
             if arm.window is not None:
-                # 滑窗按**步**算，不按固定的消息条数算：普通臂每步 2 条消息
-                # （动作 + 回复），而 `oracle_correct` 每步 4 条（动作 + 回复 + 订正 + 确认）。
-                # 写死 `2*window` 会让 `win8.oracle` 实际只保留 4 步，而它的名字说 8 步——
-                # 那正是要和 `hist.oracle` 做长度对照的臂，窗口大小写错就没得比了。
+                # 滑窗按**步**算：保留最近 arm.window 个完整历史步 + 当前步的 user 消息。
+                # 因为上面已把当前 user 追加进 history，取 -(per_step * arm.window + 1)
+                # 才能保证切出来的第一条历史消息始终是 user 角色，而不是 assistant。
                 per_step = 4 if arm.oracle_correct else 2
-                msgs = [sys_msg] + history[-per_step * arm.window :]
+                msgs = [sys_msg] + history[-(per_step * arm.window + 1) :]
 
         if t in probe_steps:
             # ⚠️ 默认（随机一步）模式必须继续用 `"probe_q"` 这个键：换成带步号的键会让
@@ -443,6 +442,7 @@ def run_instance(
         # ---- k 次独立采样 + 多数票 ----
         replies, sample_ok = [], []
         metas: list = []  # 每个采样随回复放回历史的端点字段（Gemini thought signature）
+        reasonings: list[str | None] = []
         step_info: dict = {}
         step_use: list[dict] = []  # 每次采样的用量：查"这一步到底推理没有"要靠它
         for j in range(arm.k):
@@ -480,6 +480,7 @@ def run_instance(
                 rec.empty_reply += 1
             replies.append(rp.text)
             metas.append(getattr(rp, "meta", None))
+            reasonings.append(getattr(rp, "reasoning", None))
             if arm.r == "signature":
                 sample_ok.append(grade_signature(rp.text, system.signature(truth_state)))
             else:
@@ -536,8 +537,25 @@ def run_instance(
                 rec.retry_error_last = f"step{t}-fmt: {e!r}"
                 break
             total.add(rp.usage)
+            step_use.append(
+                {
+                    "in": rp.usage.prompt_tok,
+                    "out": rp.usage.completion_tok,
+                    "reason": rp.usage.reasoning_tok,
+                    "cached": rp.usage.cached_tok,
+                    "usd": round(rp.usage.cost_usd, 6),
+                    "ms": round(rp.usage.wall_ms),
+                    "stop": getattr(rp, "stop_reason", None),
+                    "retry": True,
+                }
+            )
+            if getattr(rp, "stop_reason", None) == "max_tokens":
+                rec.budget_exhausted += 1
+            if not rp.text.strip():
+                rec.empty_reply += 1
             replies[pick] = rp.text
             metas[pick] = getattr(rp, "meta", None)
+            reasonings[pick] = getattr(rp, "reasoning", None)
             sample_ok[pick] = (
                 grade_signature(rp.text, system.signature(truth_state))
                 if arm.r == "signature"
@@ -572,17 +590,18 @@ def run_instance(
                 rec.probe_ok = hit
 
         if transcript is not None:  # 逐步留痕：调试与论文定性例子都需要
-            transcript.append(
-                {
-                    "t": t,
-                    "action": act_txt,
-                    "truth": truth_rep,
-                    "reply": replies[pick],
-                    "ok": ok,
-                    "samples": sample_ok if arm.k > 1 else None,
-                    "usage": step_use,
-                }
-            )
+            tx_row = {
+                "t": t,
+                "action": act_txt,
+                "truth": truth_rep,
+                "reply": replies[pick],
+                "ok": ok,
+                "samples": sample_ok if arm.k > 1 else None,
+                "usage": step_use,
+            }
+            if reasonings[pick]:
+                tx_row["reasoning"] = reasonings[pick]
+            transcript.append(tx_row)
 
         if stop_at_first_dev and rec.first_dev is not None:
             # 只做形状/断裂点估计时，首偏之后的步不携带信息：首错是吸收态，

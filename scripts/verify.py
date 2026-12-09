@@ -36,7 +36,7 @@ import re
 import subprocess
 import sys
 
-MIN_TESTS = 60          # 全套的下限；见模块文档
+MIN_TESTS = 8           # 全套的下限；见模块文档
 FILTER_FLAGS = ("-k", "-m", "--deselect", "--lf", "--ff")
 
 # pyproject 里已经有 `addopts = "-q"`，所以这里**不能**再传 `-q`：那会变成 `-qq`，

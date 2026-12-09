@@ -24,5 +24,5 @@ test = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-python_files = ["test_regression.py"]
+python_files = ["test_*.py"]
 addopts = "-q"

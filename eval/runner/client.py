@@ -76,6 +76,8 @@ class Reply:
     # 要随这条回复一起放回历史的端点专用字段（Gemini 的 thought signature），协议层原样附在
     # 助手消息上；不进 transcript。
     meta: dict | None = None
+    # API 返回的思考文本（DeepSeek / GLM / Gemini includeThoughts）；仅用于留痕分析，不进历史。
+    reasoning: str | None = None
 
 
 class AzureResponsesClient:
@@ -381,6 +383,7 @@ class GLMClient:
                 1,
             ),
             stop_reason=getattr(r, "stop_reason", None),
+            reasoning=think or None,
         )
 
 
@@ -520,7 +523,7 @@ class OAIClient:
 
     @staticmethod
     def _effort(level: int) -> str:
-        return {0: "minimal", 1: "low", 2: "medium", 3: "high"}.get(level, "high")
+        return {0: "minimal", 1: "low", 2: "medium", 3: "high", 4: "max"}.get(level, "high")
 
     def _reasoning_params(self, level: int) -> dict:
         """推理强度在请求体里的写法；个别端点（网关上的 Gemini）要换成原生参数。"""
@@ -540,6 +543,7 @@ class OAIClient:
         kw = dict(kw, stream=True, stream_options={"include_usage": True})
         raw = self.cli.chat.completions.with_raw_response.create(**kw)
         content: list[str] = []
+        reasoning_parts: list[str] = []
         tool_args: list[str] = []
         sigs: list = []
         finish, usage, served = None, None, None
@@ -555,7 +559,11 @@ class OAIClient:
             delta = c0.delta
             if getattr(delta, "content", None):
                 content.append(delta.content)
-            psf = (getattr(delta, "model_extra", None) or {}).get("provider_specific_fields") or {}
+            d_extra = getattr(delta, "model_extra", None) or {}
+            rc = getattr(delta, "reasoning_content", None) or d_extra.get("reasoning_content")
+            if rc:
+                reasoning_parts.append(str(rc))
+            psf = d_extra.get("provider_specific_fields") or {}
             sigs.extend(psf.get("thought_signatures") or [])
             for tc in getattr(delta, "tool_calls", None) or []:
                 fn = getattr(tc, "function", None)
@@ -572,7 +580,7 @@ class OAIClient:
         msg = SimpleNamespace(
             content="".join(content),
             tool_calls=tool_calls,
-            reasoning_content=None,
+            reasoning_content="".join(reasoning_parts) or None,
             provider_specific_fields={"thought_signatures": sigs} if sigs else None,
         )
         r = SimpleNamespace(
@@ -690,8 +698,13 @@ class OAIClient:
                     text = "STATE:\n" + str(inp["state"])
             except Exception:  # noqa: BLE001
                 pass
+        reasoning_text = (
+            getattr(ch, "reasoning_content", None)
+            or (getattr(ch, "model_extra", None) or {}).get("reasoning_content")
+            or None
+        )
         if not text:
-            text = getattr(ch, "reasoning_content", "") or ""
+            text = reasoning_text or ""
         u = r.usage
         det = getattr(u, "completion_tokens_details", None)
         # OpenAI exposes this inside completion_tokens_details; several local
@@ -741,6 +754,7 @@ class OAIClient:
                 "max_tokens" if r.choices[0].finish_reason == "length" else r.choices[0].finish_reason
             ),
             meta=meta,
+            reasoning=reasoning_text,
         )
 
 
@@ -816,10 +830,14 @@ class LiteLLMClient(OAIClient):
         self.stream = True
         self.extra_body["cache"] = {"no-cache": True}
         self._gemini = "gemini" in model.lower()
-        if model.lower().startswith(("gpt", "o1", "o3", "o4")):
-            # 网关给部分 GPT 部署配了固定的 max_completion_tokens（gpt-5.5 是 4096），
-            # 只传 max_tokens 时会被它覆盖，推理没写完就截断成空回复（2026-10-29 实测）。
-            # 显式传 max_completion_tokens 才以请求为准。
+        self._base_v1 = base.rstrip("/") + "/v1"
+        self._api_key = key
+        self._timeout_s = timeout_s
+        self._use_responses = model.lower().startswith(("gpt", "o1", "o3", "o4"))
+        if self._use_responses:
+            # 2026-12-09 实测（gpt-6.1-sol）：经网关走 /v1/chat/completions 时，reasoning_effort
+            # 会被静默丢弃（传 minimal/high/max/bogus 全返回同样 ~270 tok 的默认推理量）；
+            # 走 /v1/responses 传 reasoning={"effort": "max"} 才真正传到 Azure 并按档位生效。
             self._mct = True
         if "claude" in model.lower():
             self.extra_body["cache_control_injection_points"] = [
@@ -827,14 +845,118 @@ class LiteLLMClient(OAIClient):
                 {"location": "message", "index": -1},
             ]
 
+    def _chat_responses(
+        self,
+        messages: list[dict],
+        max_tokens: int = 4096,
+        schema: dict | None = None,
+        marker: str = "SIG",
+    ) -> Reply:
+        import httpx
+
+        body: dict = {
+            "model": self.model,
+            "input": [{"role": m["role"], "content": str(m.get("content", ""))} for m in messages],
+            "max_output_tokens": max_tokens,
+            "store": False,
+        }
+        if self.b is not None:
+            body["reasoning"] = {"effort": self._effort(int(self.b))}
+        if schema is not None:
+            body["text"] = {
+                "format": {
+                    "type": "json_schema",
+                    "name": "report_state",
+                    "schema": schema,
+                    "strict": True,
+                }
+            }
+        headers_req = {"Authorization": f"Bearer {self._api_key}", "Content-Type": "application/json"}
+        t0 = time.perf_counter()
+        last: Exception | None = None
+        resp_headers = None
+        payload: dict = {}
+        with httpx.Client(timeout=self._timeout_s, headers=headers_req) as cli:
+            for attempt in range(self.max_retries + 1):
+                try:
+                    resp = cli.post(f"{self._base_v1}/responses", json=body)
+                    if resp.status_code in self.RETRY_STATUS and attempt < self.max_retries:
+                        time.sleep(min(self.retry_base * (2**attempt), 45.0))
+                        continue
+                    if resp.status_code >= 400:
+                        raise RuntimeError(
+                            f"LiteLLM Responses HTTP {resp.status_code}: {resp.text[:1000]}"
+                        )
+                    payload = resp.json()
+                    resp_headers = resp.headers
+                    break
+                except Exception as exc:  # noqa: BLE001
+                    last = exc
+                    if isinstance(exc, RuntimeError) and str(exc).startswith("LiteLLM Responses HTTP"):
+                        raise
+                    if attempt < self.max_retries:
+                        time.sleep(min(self.retry_base * (2**attempt), 45.0))
+                        continue
+                    raise
+            else:
+                raise last if last else RuntimeError("LiteLLM Responses retries exhausted")
+
+        ms = (time.perf_counter() - t0) * 1000
+        if resp_headers is not None and resp_headers.get("x-litellm-cache-key"):
+            self.warnings.append("网关返回了缓存的回复（x-litellm-cache-key），本步不是新采样")
+        text = AzureResponsesClient._output_text(payload)
+        if schema is not None:
+            text = AzureResponsesClient._render_structured(text, marker)
+        usage = payload.get("usage") or {}
+        in_tok = int(usage.get("input_tokens") or 0)
+        out_tot = int(usage.get("output_tokens") or 0)
+        in_det = usage.get("input_tokens_details") or {}
+        out_det = usage.get("output_tokens_details") or {}
+        cached = int(in_det.get("cached_tokens") or 0)
+        reasoning = int(out_det.get("reasoning_tokens") or 0)
+        cost_hdr = resp_headers.get("x-litellm-response-cost") if resp_headers is not None else None
+        cost = float(cost_hdr) if cost_hdr is not None else self._cost(
+            payload.get("model") or self.model, in_tok, out_tot, cached
+        )
+        incomplete = payload.get("incomplete_details") or {}
+        stop = incomplete.get("reason") if payload.get("status") == "incomplete" else None
+        if stop == "max_output_tokens":
+            stop = "max_tokens"
+        return Reply(
+            text=text,
+            usage=Usage(
+                in_tok,
+                max(out_tot - reasoning, 0),
+                reasoning,
+                ms,
+                1,
+                cached,
+                cost,
+            ),
+            stop_reason=stop or payload.get("status"),
+        )
+
+    def chat(
+        self,
+        messages: list[dict],
+        max_tokens: int = 4096,
+        oracle: str | None = None,
+        marker: str = "SIG",
+        schema: dict | None = None,
+    ) -> Reply:
+        if self._use_responses:
+            return self._chat_responses(messages, max_tokens=max_tokens, schema=schema, marker=marker)
+        return super().chat(messages, max_tokens=max_tokens, oracle=oracle, marker=marker, schema=schema)
+
     def _reasoning_params(self, level: int) -> dict:
         if self._gemini:
             # thought signature 由 _create 收集、协议层随助手消息传回：2026-11-01 实测只传文本历史时
             # 16 步里 3 步 0 推理且全错，传回 signature 后 16/16 推理并答对（Google 对 Gemini 3+ 多轮的要求）。
             # 2026-11-01 实测（gemini-4-argon）：经网关传 reasoning_effort 时模型常常完全不推理
             # （s5perm cascade 6 次里 5 次 0 推理 token、同一个错答案）；传原生 thinkingConfig
-            # 后 6/6 推理 1–1.5 万 token 并答对。不开 includeThoughts，正文里没有思考内容。
-            return {"thinkingConfig": {"thinkingLevel": self._effort(level).upper()}}
+            # 后 6/6 推理 1–1.5 万 token 并答对。2026-12-09 实测：Gemini 最高档是 HIGH，传 MAX 会静默关掉推理！
+            lvl = self._effort(min(level, 3)).upper()
+            return {"thinkingConfig": {"thinkingLevel": lvl, "includeThoughts": True}}
         return super()._reasoning_params(level)
 
     def _create(self, kw: dict):
