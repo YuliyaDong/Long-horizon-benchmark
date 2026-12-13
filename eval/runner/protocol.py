@@ -29,6 +29,7 @@ from eval.grading.channels import (
     parsed_signature,
 )
 from eval.runner.client import Usage
+from eval.runner.delta import apply_delta, delta_instr
 from task_generator.core.util import rng_for
 
 
@@ -36,13 +37,13 @@ from task_generator.core.util import rng_for
 class Arm:
     m: str = "inf"  # "inf" | "wN" | "1"
     k: int = 1
-    r: str = "signature"  # "signature" | "snapshot"
+    r: str = "signature"  # "signature" | "snapshot" | "delta"
     b: int | None = None
     oracle_correct: bool = False
 
     def __post_init__(self):
-        if self.m == "1" and self.r != "snapshot":
-            raise ValueError("relay（m=1）必须用 r=snapshot：签名不足以承载状态")
+        if self.m == "1" and self.r not in ("snapshot", "delta"):
+            raise ValueError("relay（m=1）必须用 r=snapshot 或 r=delta：签名不足以承载状态")
 
     @property
     def name(self) -> str:
@@ -131,6 +132,8 @@ def _report_instr(system, arm: Arm, derive: bool = False) -> str:
             f"After the step, output one line:\n{MARK_SIG} <{system.signature_prompt()}>\n"
             + ("" if derive else "Do not output the full state or any explanation.")
         )
+    elif arm.r == "delta":
+        body = delta_instr(system.domain)
     else:
         body = (
             f"After the step, output:\n{MARK_STATE}\n"
@@ -374,6 +377,17 @@ def run_instance(
     }
     history: list[dict] = []
     carried = system.render(states[0])  # relay 的寄存器内容（文本原样）
+    carried_state = states[0]  # delta 通道下程序维护的模型当前状态（绝不泄露真值）
+
+    def _grade_reply(txt: str, truth_s, prev_s) -> tuple[bool, dict]:
+        if arm.r == "signature":
+            return grade_signature(txt, system.signature(truth_s)), {}
+        if arm.r == "delta":
+            patched = apply_delta(system, carried_state, txt)
+            if patched is None:
+                return False, {"parse_fail": True}
+            return grade_state(patched, system, truth_s, prev_s)
+        return grade_state(txt, system, truth_s, prev_s)
 
     for t in range(1, steps + 1):
         if heartbeat and t % heartbeat == 1 and t > 1:
@@ -393,7 +407,11 @@ def run_instance(
         if arm.window == 0:  # relay：每步全新上下文，只带寄存器
             user = (
                 f"Current state:\n{carried}\n\nNext action: {act_txt}\n"
-                "Output the complete state after applying this one action."
+                + (
+                    "Output only DELTA: for this one action."
+                    if arm.r == "delta"
+                    else "Output the complete state after applying this one action."
+                )
             )
             msgs = [sys_msg, {"role": "user", "content": user}]
         else:
@@ -401,6 +419,11 @@ def run_instance(
                 user = (
                     f"Initial state:\n{system.render(states[0])}\n\nFirst action: {act_txt}\n"
                     "Report the result after applying it."
+                )
+            elif arm.r == "delta":
+                user = (
+                    f"Current state (after applying your previous patch):\n"
+                    f"{system.render(carried_state)}\n\nNext action: {act_txt}"
                 )
             else:
                 user = f"Next action: {act_txt}"
@@ -481,13 +504,9 @@ def run_instance(
             replies.append(rp.text)
             metas.append(getattr(rp, "meta", None))
             reasonings.append(getattr(rp, "reasoning", None))
-            if arm.r == "signature":
-                sample_ok.append(grade_signature(rp.text, system.signature(truth_state)))
-            else:
-                # 头条通道：解析回状态 → 规范序列化字节比对（不再比文本）
-                ok_s, info_s = grade_state(rp.text, system, truth_state, prev_state)
-                sample_ok.append(ok_s)
-                step_info = info_s
+            ok_s, info_s = _grade_reply(rp.text, truth_state, prev_state)
+            sample_ok.append(ok_s)
+            step_info = info_s
         if arm.k > 1:
             keys = [
                 str(extract_ints(x)) if arm.r == "signature" else extract_state(x) for x in replies
@@ -505,7 +524,7 @@ def run_instance(
             """
             if arm.r == "signature":
                 return parsed_signature(txt, len(system.signature(truth_state)))
-            return not grade_state(txt, system, truth_state)[1].get("parse_fail")
+            return not _grade_reply(txt, truth_state, prev_state)[1].get("parse_fail")
 
         # 格式不合规 ⇒ 带提醒重问（同一步）。格式问题不该冒充执行错误，
         # 但也不能默默修好：无论是否重问成功，都记一次 parse_fail。
@@ -556,22 +575,14 @@ def run_instance(
             replies[pick] = rp.text
             metas[pick] = getattr(rp, "meta", None)
             reasonings[pick] = getattr(rp, "reasoning", None)
-            sample_ok[pick] = (
-                grade_signature(rp.text, system.signature(truth_state))
-                if arm.r == "signature"
-                else grade_state(rp.text, system, truth_state, prev_state)[0]
-            )
+            sample_ok[pick] = _grade_reply(rp.text, truth_state, prev_state)[0]
         fmt_ok = _fmt_ok(replies[pick])
         if not fmt_ok and t not in rec.parse_fail:
             rec.parse_fail.append(t)
         # 定稿：对**中选**采样重判一次，让 ok 与 step_diag 同源。
         # 原先 step_info 取的是 k 次采样里最后一个（未必是多数票胜者），
         # 且格式重问后不刷新 ⇒ 诊断与判分可能来自两份不同的回复。
-        if arm.r == "signature":
-            ok = grade_signature(replies[pick], system.signature(truth_state))
-            step_info = {}
-        else:
-            ok, step_info = grade_state(replies[pick], system, truth_state, prev_state)
+        ok, step_info = _grade_reply(replies[pick], truth_state, prev_state)
         sample_ok[pick] = ok
         rec.step_ok.append(ok)
         if step_info:
@@ -621,6 +632,7 @@ def run_instance(
         # ---- 下一步的携带内容 ----
         if arm.oracle_correct:
             carried = system.render(truth_state)
+            carried_state = truth_state
             if arm.window != 0:
                 history.append(_assistant(replies[pick], metas[pick]))
                 history.append(
@@ -628,9 +640,17 @@ def run_instance(
                 )
                 history.append({"role": "assistant", "content": "Correction acknowledged."})
         else:
+            if arm.r == "delta":
+                patched = apply_delta(system, carried_state, replies[pick])
+                if patched is not None:
+                    parsed_next = system.parse_state(extract_state(patched))
+                    if parsed_next is not None:
+                        carried_state = parsed_next
+                        carried = system.render(carried_state)
             if arm.window == 0:
-                got = extract_state(replies[pick])
-                carried = got if got else carried  # 空回复则沿用旧寄存器
+                if arm.r != "delta":
+                    got = extract_state(replies[pick])
+                    carried = got if got else carried  # 空回复则沿用旧寄存器
             else:
                 history.append(_assistant(replies[pick], metas[pick]))
 

@@ -523,7 +523,7 @@ class OAIClient:
 
     @staticmethod
     def _effort(level: int) -> str:
-        return {0: "minimal", 1: "low", 2: "medium", 3: "high", 4: "max"}.get(level, "high")
+        return {0: "minimal", 1: "low", 2: "medium", 3: "high", 4: "max", 5: "xhigh"}.get(level, "high")
 
     def _reasoning_params(self, level: int) -> dict:
         """推理强度在请求体里的写法；个别端点（网关上的 Gemini）要换成原生参数。"""

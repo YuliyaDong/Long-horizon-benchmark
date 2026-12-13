@@ -19,15 +19,18 @@ task_generator/
 benchmark/     # Pre-generated verified instances for life, ledger, filesys
 eval/
   grading/     # Deterministic exact-state & g2 multi-state grading
-  runner/      # Multi-turn protocol, store, and API clients (LiteLLM, Zhipu, DeepSeek, etc.)
+  runner/      # Multi-turn protocol, delta channel (r="delta"), store, and API clients (LiteLLM, Zhipu, DeepSeek, etc.)
   analysis/    # Survival & compatibility helpers
 scripts/
-  run.py                    # Run models on any domain/cell/arm
-  generate.py               # Generate new verified benchmark instances
-  rescore.py                # Re-grade saved runs under current grading rules
-  summarize_trajectories.py # Summarize run logs
-  compare.py                # Paired model comparison
-  verify.py                 # Test gate
+  run.py                       # Run models on any domain/cell/arm (hist, win8, oneshot, hist.delta, win8.delta)
+  run_gpt_family_pool.py       # Vertical scaling pool (model size/generation + effort ladder)
+  run_diag_ablation.py         # 4-arm diagnostic ablation (hist vs win8 vs oneshot vs hist.delta)
+  run_input_vs_output_probe.py # Input-vs-output & multi-turn vs single-user-prompt history probe
+  generate.py                  # Generate new verified benchmark instances
+  rescore.py                   # Re-grade saved runs under current grading rules
+  summarize_trajectories.py    # Summarize run logs
+  compare.py                   # Paired model comparison
+  verify.py                    # Test gate
 tests/
   test_benchmark.py         # Core unit & regression tests
 ```
@@ -94,4 +97,22 @@ python scripts/run.py --domain filesys --cells w5s48@batch8 --arms hist \
 
 ```bash
 python scripts/generate.py --domain filesys --cells w5s48@batch8 --per-cell 10 --seed-start 1000
+```
+
+### 5. Diagnostic ablations & input-vs-output history probe
+
+```bash
+# Delta-patch arm (model outputs only DELTA: changed fields; harness patches carried state)
+python scripts/run.py --domain filesys --cells w6s48@batch12 --arms hist.delta \
+  --provider litellm --model gpt-6.1-sol --effort low --instances 3 --seed-start 1000 --strict-seeds \
+  --max-tokens 524288 --api-max-tokens 65536 --stop-at-first-dev --no-probe
+
+# Vertical scaling sweep (supports --effort xhigh for GPT-5.4 family)
+python scripts/run_gpt_family_pool.py --workers 10
+
+# 4-arm ablation (win8, oneshot, hist.delta)
+python scripts/run_diag_ablation.py --workers 12
+
+# Input-vs-output & multi-turn vs single-user-prompt history probe
+python scripts/run_input_vs_output_probe.py --model gpt-6.1-sol --n-resample 5
 ```

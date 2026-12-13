@@ -52,6 +52,8 @@ ARMS = {
     # 上下文里同时堆积着每步的订正消息，所以「长度」与「订正累积」还没分开。
     # `win8.oracle` 把上下文钉在 8 步、订正照旧 —— 若它平，驱动量就是长度。
     "win8.oracle": Arm(m="w8", k=1, r="snapshot", oracle_correct=True),
+    "hist.delta": Arm(m="inf", k=1, r="delta"),
+    "win8.delta": Arm(m="w8", k=1, r="delta"),
 }
 # 旧臂名 -> 新臂名
 ARM_ALIASES = {
@@ -184,7 +186,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     arms = [ARMS[ARM_ALIASES.get(x, x)] for x in a.arms.split(",")]
     # 推理预算：接受档位名或整数，两种表示都留着——客户端要整数，Responses API 要档位名
-    _LEVELS = {"minimal": 0, "low": 1, "medium": 2, "high": 3, "max": 4}
+    _LEVELS = {"minimal": 0, "low": 1, "medium": 2, "high": 3, "max": 4, "xhigh": 5}
     if a.effort is not None and str(a.effort).lower() == "none":
         # 非推理型部署（gpt-4o / gpt-4.1 …）：请求里整个省掉 reasoning 参数，
         # 否则 Azure 直接 400 `unsupported_parameter`。记为 None 而不是某个档位，

@@ -145,6 +145,7 @@ def test_protocol_replay_and_error_cost_accounting() -> None:
 
 
 def test_client_effort_mapping_and_gemini_clamp() -> None:
+    assert OAIClient._effort(5) == "xhigh"
     assert OAIClient._effort(4) == "max"
     assert OAIClient._effort(3) == "high"
 
@@ -157,3 +158,40 @@ def test_client_effort_mapping_and_gemini_clamp() -> None:
     cld = object.__new__(LiteLLMClient)
     cld._gemini = False
     assert cld._reasoning_params(4) == {"reasoning_effort": "max"}
+
+
+@pytest.mark.parametrize(
+    ("domain", "cell", "seed"),
+    [
+        ("life", "w1s48", 1003),
+        ("ledger", "w4s150+defer", 1000),
+        ("filesys", "w6s48@batch12", 1000),
+    ],
+)
+def test_delta_channel_exact_roundtrip_and_protocol(domain: str, cell: str, seed: int) -> None:
+    from eval.runner.delta import apply_delta, make_oracle_delta
+
+    _, system, tr = cases_for_cell(domain, cell, 1, seed, strict_seeds=True, gate_output_budget=524288)[0]
+    for t in range(1, len(tr.states)):
+        delta_txt = make_oracle_delta(system, tr.states[t - 1], tr.states[t])
+        patched = apply_delta(system, tr.states[t - 1], delta_txt)
+        assert patched is not None
+        ok, diag = grade_state(patched, system, tr.states[t], tr.states[t - 1])
+        assert ok, (domain, t, diag)
+
+    # Also verify protocol execution under hist.delta without oracle leakage
+    class OracleDeltaClient:
+        model = "oracle-delta"
+
+        def __init__(self) -> None:
+            self.step = 0
+
+        def chat(self, msgs, **kw):
+            self.step += 1
+            txt = make_oracle_delta(system, tr.states[self.step - 1], tr.states[self.step])
+            return Reply(text=txt, usage=Usage(prompt_tok=20, completion_tok=10, calls=1))
+
+    rec = run_instance(system, tr, Arm(m="inf", k=1, r="delta"), OracleDeltaClient(), probe=False)
+    assert rec.first_dev is None
+    assert all(rec.step_ok)
+
