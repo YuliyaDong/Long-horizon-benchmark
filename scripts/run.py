@@ -54,6 +54,10 @@ ARMS = {
     "win8.oracle": Arm(m="w8", k=1, r="snapshot", oracle_correct=True),
     "hist.delta": Arm(m="inf", k=1, r="delta"),
     "win8.delta": Arm(m="w8", k=1, r="delta"),
+    "oneshot.delta": Arm(m="1", k=1, r="delta"),
+    "oneshot.delta.k3": Arm(m="1", k=3, r="delta"),
+    "reset8": Arm(m="r8", k=1, r="snapshot"),
+    "reset8.delta": Arm(m="r8", k=1, r="delta"),
 }
 # 旧臂名 -> 新臂名
 ARM_ALIASES = {

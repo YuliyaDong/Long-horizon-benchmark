@@ -35,15 +35,15 @@ from task_generator.core.util import rng_for
 
 @dataclass(frozen=True)
 class Arm:
-    m: str = "inf"  # "inf" | "wN" | "1"
+    m: str = "inf"  # "inf" | "wN" | "rN" (reset every N steps) | "1"
     k: int = 1
     r: str = "signature"  # "signature" | "snapshot" | "delta"
     b: int | None = None
     oracle_correct: bool = False
 
     def __post_init__(self):
-        if self.m == "1" and self.r not in ("snapshot", "delta"):
-            raise ValueError("relay（m=1）必须用 r=snapshot 或 r=delta：签名不足以承载状态")
+        if (self.m == "1" or self.m.startswith("r")) and self.r not in ("snapshot", "delta"):
+            raise ValueError("relay（m=1）或周期重置（m=rN）必须用 r=snapshot 或 r=delta：签名不足以承载状态")
 
     @property
     def name(self) -> str:
@@ -55,8 +55,14 @@ class Arm:
         return s
 
     @property
+    def reset_every(self) -> int | None:
+        if self.m.startswith("r"):
+            return int(self.m[1:])
+        return None
+
+    @property
     def window(self) -> int | None:
-        if self.m == "inf":
+        if self.m == "inf" or self.m.startswith("r"):
             return None
         if self.m == "1":
             return 0
@@ -415,10 +421,22 @@ def run_instance(
             )
             msgs = [sys_msg, {"role": "user", "content": user}]
         else:
+            is_reset = arm.reset_every is not None and (t - 1) % arm.reset_every == 0
+            if is_reset:
+                history.clear()
             if t == 1:
                 user = (
                     f"Initial state:\n{system.render(states[0])}\n\nFirst action: {act_txt}\n"
                     "Report the result after applying it."
+                )
+            elif is_reset:
+                user = (
+                    f"Current state:\n{carried}\n\nNext action: {act_txt}\n"
+                    + (
+                        "Output only DELTA: for this one action."
+                        if arm.r == "delta"
+                        else "Output the complete state after applying this one action."
+                    )
                 )
             elif arm.r == "delta":
                 user = (
@@ -508,9 +526,12 @@ def run_instance(
             sample_ok.append(ok_s)
             step_info = info_s
         if arm.k > 1:
-            keys = [
-                str(extract_ints(x)) if arm.r == "signature" else extract_state(x) for x in replies
-            ]
+            if arm.r == "signature":
+                keys = [str(extract_ints(x)) for x in replies]
+            elif arm.r == "delta":
+                keys = [apply_delta(system, carried_state, x) or "" for x in replies]
+            else:
+                keys = [extract_state(x) for x in replies]
             win = Counter(keys).most_common(1)[0][0]
             pick = keys.index(win)
         else:
@@ -652,6 +673,9 @@ def run_instance(
                     got = extract_state(replies[pick])
                     carried = got if got else carried  # 空回复则沿用旧寄存器
             else:
+                if arm.reset_every is not None and arm.r != "delta":
+                    got = extract_state(replies[pick])
+                    carried = got if got else carried
                 history.append(_assistant(replies[pick], metas[pick]))
 
     rec.usage = dict(total.__dict__)

@@ -11,12 +11,18 @@ DOMAINS: dict[str, str] = {
     "life": "task_generator.life",
     "ledger": "task_generator.ledger",
     "filesys": "task_generator.filesys",
+    "git": "task_generator.git",
+    "sql": "task_generator.sql",
+    "sched": "task_generator.sched",
 }
 
 DOMAIN_ALIASES: dict[str, str] = {
     "gol": "life",
     "fs_terminal": "filesys",
     "fs": "filesys",
+    "repo": "git",
+    "db": "sql",
+    "scheduler": "sched",
 }
 
 EVAL_BUDGET: dict[str, dict[str, int]] = {
@@ -113,6 +119,21 @@ CELLS: dict[str, dict[str, Knobs]] = {
         "w8s24@aclwalk-h256n64": Knobs(steps_max=24, state_width=85, change_rate_target=0.0, chain_depth=256, implicitness=256, extra={'acl_walk': True, 'acl_walk_rate': 1.0, 'acl_walk_hops': 256, 'acl_walk_count': 64, 'max_nodes': 120, 'output_budget': 131072}),
         "w9s24@aclscan-r4n64": Knobs(steps_max=24, state_width=85, change_rate_target=0.0, chain_depth=256, implicitness=256, extra={'acl_scan': True, 'acl_scan_rate': 1.0, 'acl_scan_rounds': 4, 'acl_scan_count': 64, 'max_nodes': 120, 'output_budget': 131072}),
     },
+    "git": {
+        "w2s24": Knobs(steps_max=24, state_width=24, change_rate_target=0.0, chain_depth=2, extra={'ops_per_step': 2, 'max_commits': 20, 'output_budget': 131072}),
+        "w4s48@batch4": Knobs(steps_max=48, state_width=30, change_rate_target=0.0, chain_depth=4, extra={'ops_per_step': 4, 'max_commits': 24, 'output_budget': 262144}),
+        "w5s48@batch6": Knobs(steps_max=48, state_width=34, change_rate_target=0.0, chain_depth=6, extra={'ops_per_step': 6, 'max_commits': 28, 'output_budget': 262144}),
+    },
+    "sql": {
+        "w2s24": Knobs(steps_max=24, state_width=20, change_rate_target=0.0, chain_depth=3, extra={'init_emps': 10, 'ops_per_step': 3, 'output_budget': 131072}),
+        "w4s48@batch5": Knobs(steps_max=48, state_width=24, change_rate_target=0.0, chain_depth=5, extra={'init_emps': 12, 'ops_per_step': 5, 'output_budget': 262144}),
+        "w5s48@batch6": Knobs(steps_max=48, state_width=28, change_rate_target=0.0, chain_depth=6, extra={'init_emps': 14, 'ops_per_step': 6, 'output_budget': 262144}),
+    },
+    "sched": {
+        "w2s24": Knobs(steps_max=24, state_width=16, change_rate_target=0.0, chain_depth=2, extra={'ops_per_step': 2, 'max_jobs': 14, 'output_budget': 131072}),
+        "w4s48@batch3": Knobs(steps_max=48, state_width=20, change_rate_target=0.0, chain_depth=3, extra={'ops_per_step': 3, 'max_jobs': 16, 'output_budget': 131072}),
+        "w5s48@batch5": Knobs(steps_max=48, state_width=22, change_rate_target=0.0, chain_depth=5, extra={'ops_per_step': 5, 'max_jobs': 18, 'output_budget': 262144}),
+    },
 }
 
 SCALING_CELLS: dict[str, dict[str, Knobs]] = {
@@ -156,7 +177,9 @@ SCALING_CELLS: dict[str, dict[str, Knobs]] = {
     },
 }
 
-CANONICAL_STEPS: dict[str, int] = {"life": 24, "ledger": 24, "filesys": 24}
+CANONICAL_STEPS: dict[str, int] = {
+    "life": 24, "ledger": 24, "filesys": 24, "git": 24, "sql": 24, "sched": 24,
+}
 
 
 def eval_budget(domain: str, cell: str | None, default: int = 32768) -> int:

@@ -47,6 +47,41 @@ def delta_instr(domain: str) -> str:
             "If no cell changed, output: NONE\n"
             "Do not output unchanged cells or any explanation."
         )
+    if domain == "git":
+        return (
+            f"\nAfter the step, DO NOT output unchanged commits. Output ONLY what changed:\n"
+            f"{MARK_DELTA}\n"
+            "Include only changed lines in the exact same syntax as the state:\n"
+            "- `HEAD=<bname> next_id=<n>` if HEAD or next_id changed\n"
+            "- `branches: ...` if any branch tip changed\n"
+            "- `work: ...` if work changed\n"
+            "- `SET <commit line>` (e.g. `SET c4 p=c3 | a=10 b=20 ...`) for each added commit\n"
+            "- `DEL <cid>` for each garbage-collected commit\n"
+            "- If nothing changed, output: NONE\n"
+            "Do not output unchanged commits or any explanation."
+        )
+    if domain == "sql":
+        return (
+            f"\nAfter the step, DO NOT output unchanged rows. Output ONLY what changed:\n"
+            f"{MARK_DELTA}\n"
+            "- `next_emp=<n>` if changed\n"
+            "- `dept Dk budget=... bonus=...` for each changed department\n"
+            "- `emp Exx dept=... lvl=... sal=... active=...` for each added or modified employee\n"
+            "- `DEL emp Exx` for each deleted employee\n"
+            "- If tx changed, output the updated `tx: ...` line followed by any `SNAP <name>:` blocks\n"
+            "- If nothing changed, output: NONE\n"
+            "Do not output unchanged rows or any explanation."
+        )
+    if domain == "sched":
+        return (
+            f"\nAfter the step, DO NOT output unchanged jobs. Output ONLY what changed:\n"
+            f"{MARK_DELTA}\n"
+            "- `tick=<t> next_job=<n> cap=cpu:<C>,mem:<M>` if the header changed\n"
+            "- `SET <exact job line>` for each added or modified job\n"
+            "- `DEL <Jxx>` for each pruned job\n"
+            "- If nothing changed, output: NONE\n"
+            "Do not output unchanged jobs or any explanation."
+        )
     raise ValueError(f"delta channel not implemented for domain {domain!r}")
 
 
@@ -155,6 +190,117 @@ def apply_delta(system, prev_state, reply_text: str) -> str | None:
             st[r_i][c_i] = 1 if ch in "#1" else 0
         return f"STATE:\n{system.render(st)}"
 
+    if dom == "git":
+        for ln in lines:
+            if ln.upper() == "NONE":
+                continue
+            m_del = re.match(r"^DEL\s+(c\d+)$", ln, re.IGNORECASE)
+            if m_del:
+                st["commits"].pop(m_del.group(1), None)
+                continue
+            body = re.sub(r"^SET\s+", "", ln, flags=re.IGNORECASE).strip()
+            mh = re.match(r"^HEAD=(\w+)\s+next_id=(\d+)$", body)
+            if mh:
+                st["head"], st["next_id"] = mh.group(1), int(mh.group(2))
+                continue
+            if body.startswith("branches:"):
+                for tok in body.split(":", 1)[1].strip().split():
+                    if "=" not in tok:
+                        return None
+                    b, cid = tok.split("=", 1)
+                    st["branches"][b] = cid
+                continue
+            if body.startswith("work:"):
+                for tok in body.split(":", 1)[1].strip().split():
+                    if "=" not in tok:
+                        return None
+                    k, v = tok.split("=", 1)
+                    st["work"][k] = int(v)
+                continue
+            mc = re.match(r"^(c\d+)\s+p=([c\d,-]+)\s*\|\s*(.+)$", body)
+            if mc:
+                cid, p_raw, f_raw = mc.group(1), mc.group(2), mc.group(3)
+                parents = [] if p_raw == "-" else [p.strip() for p in p_raw.split(",") if p.strip()]
+                fmap = {}
+                for tok in f_raw.strip().split():
+                    if "=" not in tok:
+                        return None
+                    k, v = tok.split("=", 1)
+                    fmap[k] = int(v)
+                st["commits"][cid] = {"p": parents, "f": fmap}
+                continue
+            return None
+        return f"STATE:\n{system.render(st)}"
+
+    if dom == "sql":
+        # Split optional trailing `tx:` section cleanly
+        tx_idx = next((i for i, ln in enumerate(lines) if ln.startswith("tx:")), None)
+        head_lines = lines if tx_idx is None else lines[:tx_idx]
+        for ln in head_lines:
+            if ln.upper() == "NONE":
+                continue
+            m_del = re.match(r"^DEL\s+(?:emp\s+)?(E\d+)$", ln, re.IGNORECASE)
+            if m_del:
+                st["emps"].pop(m_del.group(1), None)
+                continue
+            body = re.sub(r"^SET\s+", "", ln, flags=re.IGNORECASE).strip()
+            mn = re.match(r"^next_emp=(\d+)$", body)
+            if mn:
+                st["next_emp"] = int(mn.group(1))
+                continue
+            md = re.match(r"^dept\s+(D\d+)\s+budget=(-?\d+)\s+bonus=(-?\d+)$", body)
+            if md:
+                st["depts"][md.group(1)] = {"budget": int(md.group(2)), "bonus": int(md.group(3))}
+                continue
+            me = re.match(r"^emp\s+(E\d+)\s+dept=(D\d+)\s+lvl=(\d+)\s+sal=(-?\d+)\s+active=([01])$", body)
+            if me:
+                st["emps"][me.group(1)] = {
+                    "dept": me.group(2),
+                    "lvl": int(me.group(3)),
+                    "sal": int(me.group(4)),
+                    "active": int(me.group(5)),
+                }
+                continue
+            return None
+        if tx_idx is not None:
+            # Parse full rendered main + new tx section via system.parse_state
+            main_txt = "\n".join(system._render_tables(st["next_emp"], st["depts"], st["emps"]))
+            tx_txt = "\n".join(lines[tx_idx:])
+            reparsed = system.parse_state(main_txt + "\n" + tx_txt)
+            if reparsed is None:
+                return None
+            st = reparsed
+        return f"STATE:\n{system.render(st)}"
+
+    if dom == "sched":
+        for ln in lines:
+            if ln.upper() == "NONE":
+                continue
+            m_del = re.match(r"^DEL\s+(J\d+)$", ln, re.IGNORECASE)
+            if m_del:
+                st["jobs"].pop(m_del.group(1), None)
+                continue
+            body = re.sub(r"^SET\s+", "", ln, flags=re.IGNORECASE).strip()
+            mh = re.match(r"^tick=(\d+)\s+next_job=(\d+)\s+cap=cpu:(\d+),mem:(\d+)$", body)
+            if mh:
+                st["tick"], st["next_job"], st["cap_cpu"], st["cap_mem"] = map(int, mh.groups())
+                continue
+            mj = re.match(
+                r"^(J\d+)\s+(WAIT|RUN|DONE|CANC)\s+prio=(\d+)\s+cpu=(\d+)\s+mem=(\d+)\s+"
+                r"lock=(none|L\d+)\s+rem=(\d+)\s+deps=([J\d,-]+)$",
+                body,
+            )
+            if mj:
+                jid, status, prio, cpu, mem, lock, rem, deps_raw = mj.groups()
+                deps = [] if deps_raw == "-" else sorted(d.strip() for d in deps_raw.split(",") if d.strip())
+                st["jobs"][jid] = {
+                    "status": status, "prio": int(prio), "cpu": int(cpu), "mem": int(mem),
+                    "lock": lock, "rem": int(rem), "deps": deps,
+                }
+                continue
+            return None
+        return f"STATE:\n{system.render(st)}"
+
     return None
 
 
@@ -190,6 +336,55 @@ def make_oracle_delta(system, prev_state, next_state) -> str:
             for c in range(len(next_state[0])):
                 if prev_state[r][c] != next_state[r][c]:
                     out.append(f"{r},{c} {'#' if next_state[r][c] else '.'}")
+    elif dom == "git":
+        if prev_state["head"] != next_state["head"] or prev_state["next_id"] != next_state["next_id"]:
+            out.append(f"HEAD={next_state['head']} next_id={next_state['next_id']}")
+        if prev_state["branches"] != next_state["branches"]:
+            b_str = " ".join(f"{b}={next_state['branches'][b]}" for b in ("main", "dev", "rel", "hot"))
+            out.append(f"branches: {b_str}")
+        if prev_state["work"] != next_state["work"]:
+            w_str = " ".join(f"{k}={next_state['work'][k]}" for k in ("a", "b", "c", "d", "e", "f"))
+            out.append(f"work: {w_str}")
+        for cid in sorted(set(prev_state["commits"]) - set(next_state["commits"]), key=lambda x: int(x[1:])):
+            out.append(f"DEL {cid}")
+        for cid in sorted(next_state["commits"], key=lambda x: int(x[1:])):
+            if prev_state["commits"].get(cid) != next_state["commits"][cid]:
+                c = next_state["commits"][cid]
+                p_str = ",".join(c["p"]) if c["p"] else "-"
+                f_str = " ".join(f"{k}={c['f'][k]}" for k in ("a", "b", "c", "d", "e", "f"))
+                out.append(f"SET {cid} p={p_str} | {f_str}")
+    elif dom == "sql":
+        if prev_state["next_emp"] != next_state["next_emp"]:
+            out.append(f"next_emp={next_state['next_emp']}")
+        for d in ("D1", "D2", "D3", "D4"):
+            if prev_state["depts"][d] != next_state["depts"][d]:
+                out.append(f"dept {d} budget={next_state['depts'][d]['budget']} bonus={next_state['depts'][d]['bonus']}")
+        for eid in sorted(set(prev_state["emps"]) - set(next_state["emps"])):
+            out.append(f"DEL emp {eid}")
+        for eid in sorted(next_state["emps"]):
+            if prev_state["emps"].get(eid) != next_state["emps"][eid]:
+                e = next_state["emps"][eid]
+                out.append(f"emp {eid} dept={e['dept']} lvl={e['lvl']} sal={e['sal']} active={e['active']}")
+        if prev_state["tx_stack"] != next_state["tx_stack"]:
+            full = system.render(next_state).splitlines()
+            tx_i = next(i for i, ln in enumerate(full) if ln.startswith("tx:"))
+            out.extend(full[tx_i:])
+    elif dom == "sched":
+        if any(prev_state[k] != next_state[k] for k in ("tick", "next_job", "cap_cpu", "cap_mem")):
+            out.append(
+                f"tick={next_state['tick']} next_job={next_state['next_job']} "
+                f"cap=cpu:{next_state['cap_cpu']},mem:{next_state['cap_mem']}"
+            )
+        for jid in sorted(set(prev_state["jobs"]) - set(next_state["jobs"]), key=lambda x: int(x[1:])):
+            out.append(f"DEL {jid}")
+        for jid in sorted(next_state["jobs"], key=lambda x: int(x[1:])):
+            if prev_state["jobs"].get(jid) != next_state["jobs"][jid]:
+                j = next_state["jobs"][jid]
+                d_str = ",".join(j["deps"]) if j["deps"] else "-"
+                out.append(
+                    f"SET {jid} {j['status']} prio={j['prio']} cpu={j['cpu']} mem={j['mem']} "
+                    f"lock={j['lock']} rem={j['rem']} deps={d_str}"
+                )
     if len(out) == 1:
         out.append("NONE")
     return "\n".join(out)

@@ -1,10 +1,13 @@
 # Long-Horizon Execution Benchmark
 
-A deterministic, multi-step state-tracking benchmark for evaluating long-horizon execution reliability of frontier LLMs across three domains:
+A deterministic, multi-step state-tracking benchmark for evaluating long-horizon execution reliability of frontier LLMs across six orthogonal domains:
 
-- **`life`** — Conway's Game of Life (`w1s48`: 8×8 board, 48 steps)
-- **`ledger`** — Multi-account double-entry ledger with deferred settlement (`w4s150+defer`: 24 accounts, 20 transfer legs/step + deferred queue, 150 steps)
-- **`filesys`** — POSIX-like nested filesystem with sequential compound commands and `find` filters (`w3s48@batch4`, `w4s48@batch6`, `w5s48@batch8`, `w6s48@batch12`: ~42 nodes, 4–12 commands/step, 48 steps)
+- **`life`** — Conway's Game of Life (`w1s48`: 8×8 board, 48 steps; dense 2D parallel spatial updates)
+- **`ledger`** — Multi-account double-entry ledger with deferred settlement (`w4s150+defer`: 24 accounts, 20 transfer legs/step + deferred queue, 150 steps; exact arithmetic & queued triggers)
+- **`filesys`** — POSIX-like nested filesystem with sequential compound commands and `find` filters (`w3s48@batch4`–`w6s48@batch12`: ~42 nodes, 4–12 commands/step, 48 steps; tree paths & sparse edits)
+- **`git`** — Mini Git commit DAG & branch merge (`w2s24`, `w4s48@batch4`: 4 branches, 6 tracked files, 3-way LCA merge, cherry-pick, revert, reset, GC; non-linear version history)
+- **`sql`** — Mini relational database with transactions (`w2s24`, `w4s48@batch5`: multi-table `WHERE` filtering, cross-table payroll aggregation, `BEGIN`/`SAVEPOINT`/`ROLLBACK TO`/`COMMIT`)
+- **`sched`** — Resource & dependency workflow scheduler (`w2s24`, `w4s48@batch3`: CPU/RAM/lock limits, priority greedy dispatch, DAG prerequisite unblocking, transitive cancellation)
 
 Every task instance is deterministically generated from `(domain, seed, knobs)` and verified by an independent dual-oracle step engine and 9 automated quality gates (`task_generator/core/gates.py`). Grading (`eval/grading/channels.py`, rules `g2`) is 100% programmatic with no LLM judge.
 
@@ -16,7 +19,10 @@ task_generator/
   life/        # Game of Life task generator & dual oracle
   ledger/      # Multi-leg ledger + deferred settlement generator & dual oracle
   filesys/     # Nested filesystem + compound batch command generator & dual oracle
-benchmark/     # Pre-generated verified instances for life, ledger, filesys
+  git/         # Mini Git DAG, 3-way LCA merge, cherry-pick, revert & dual oracle
+  sql/         # Mini relational DB + savepoint/rollback transactions & dual oracle
+  sched/       # Resource/lock/DAG workflow scheduler & dual oracle
+benchmark/     # Pre-generated verified instances for all 6 domains
 eval/
   grading/     # Deterministic exact-state & g2 multi-state grading
   runner/      # Multi-turn protocol, delta channel (r="delta"), store, and API clients (LiteLLM, Zhipu, DeepSeek, etc.)

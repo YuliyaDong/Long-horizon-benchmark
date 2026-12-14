@@ -12,10 +12,13 @@ from task_generator.core import registry
 from task_generator.core.driver import generate_one
 
 
-def test_only_three_active_domains_registered() -> None:
-    assert set(registry.DOMAINS) == {"life", "ledger", "filesys"}
+def test_six_active_domains_registered() -> None:
+    assert set(registry.DOMAINS) == {"life", "ledger", "filesys", "git", "sql", "sched"}
     assert registry.resolve_domain("gol") == "life"
     assert registry.resolve_domain("fs") == "filesys"
+    assert registry.resolve_domain("repo") == "git"
+    assert registry.resolve_domain("db") == "sql"
+    assert registry.resolve_domain("scheduler") == "sched"
 
 
 @pytest.mark.parametrize(
@@ -27,6 +30,9 @@ def test_only_three_active_domains_registered() -> None:
         ("filesys", "w4s48@batch6", 1000),
         ("filesys", "w5s48@batch8", 1000),
         ("filesys", "w6s48@batch12", 1000),
+        ("git", "w4s48@batch4", 1000),
+        ("sql", "w4s48@batch5", 1000),
+        ("sched", "w4s48@batch3", 1000),
     ],
 )
 def test_flagship_cells_pass_all_gates_and_are_deterministic(domain: str, cell: str, seed: int) -> None:
@@ -166,6 +172,9 @@ def test_client_effort_mapping_and_gemini_clamp() -> None:
         ("life", "w1s48", 1003),
         ("ledger", "w4s150+defer", 1000),
         ("filesys", "w6s48@batch12", 1000),
+        ("git", "w4s48@batch4", 1000),
+        ("sql", "w4s48@batch5", 1000),
+        ("sched", "w4s48@batch3", 1000),
     ],
 )
 def test_delta_channel_exact_roundtrip_and_protocol(domain: str, cell: str, seed: int) -> None:
@@ -179,19 +188,27 @@ def test_delta_channel_exact_roundtrip_and_protocol(domain: str, cell: str, seed
         ok, diag = grade_state(patched, system, tr.states[t], tr.states[t - 1])
         assert ok, (domain, t, diag)
 
-    # Also verify protocol execution under hist.delta without oracle leakage
+    # Also verify protocol execution under hist.delta and periodic reset8.delta
     class OracleDeltaClient:
         model = "oracle-delta"
 
         def __init__(self) -> None:
             self.step = 0
+            self.msg_lens: list[int] = []
 
         def chat(self, msgs, **kw):
             self.step += 1
+            self.msg_lens.append(len(msgs))
             txt = make_oracle_delta(system, tr.states[self.step - 1], tr.states[self.step])
             return Reply(text=txt, usage=Usage(prompt_tok=20, completion_tok=10, calls=1))
 
     rec = run_instance(system, tr, Arm(m="inf", k=1, r="delta"), OracleDeltaClient(), probe=False)
     assert rec.first_dev is None
     assert all(rec.step_ok)
+
+    cli_r8 = OracleDeltaClient()
+    rec_r8 = run_instance(system, tr, Arm(m="r8", k=1, r="delta"), cli_r8, probe=False)
+    assert rec_r8.first_dev is None
+    assert cli_r8.msg_lens[0] == 2 and cli_r8.msg_lens[8] == 2  # reset at step 9
+
 
