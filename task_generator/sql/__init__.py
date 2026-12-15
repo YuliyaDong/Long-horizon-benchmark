@@ -331,7 +331,18 @@ class SqlSystem:
             "10. `SAVEPOINT <name>`: if in a transaction, push (or replace) snapshot `<name>`.\n"
             "11. `ROLLBACK TO <name>`: restore `next_emp`, `depts`, `emps` from snapshot `<name>` and drop any savepoints pushed after `<name>` (keep `<name>`).\n"
             "12. `ROLLBACK`: restore from `TX` and close transaction (`tx: none`).\n"
-            "13. `COMMIT`: keep current tables and close transaction (`tx: none`)."
+            "13. `COMMIT`: keep current tables and close transaction (`tx: none`).\n\n"
+            "Exact output format for open transactions (when `tx` is not `none`):\n"
+            "List snapshot names comma-separated on the `tx:` line, then one `SNAP <name>:` block per snapshot "
+            "with its full table lines indented by 2 spaces, e.g.:\n"
+            "tx: TX,s1\n"
+            "SNAP TX:\n"
+            "  next_emp=13\n"
+            "  dept D1 budget=... bonus=...\n"
+            "  emp E01 dept=... lvl=... sal=... active=...\n"
+            "SNAP s1:\n"
+            "  next_emp=13\n"
+            "  ..."
         )
 
     def _render_tables(self, next_emp: int, depts: dict, emps: dict, prefix: str = "") -> list[str]:

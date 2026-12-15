@@ -212,3 +212,31 @@ def test_delta_channel_exact_roundtrip_and_protocol(domain: str, cell: str, seed
     assert cli_r8.msg_lens[0] == 2 and cli_r8.msg_lens[8] == 2  # reset at step 9
 
 
+def test_git_lca_direct_ancestor_and_sched_numeric_id_tiebreak() -> None:
+    from task_generator.git import _lca_alt, _lca_bfs
+    from task_generator.sched import SchedSystem
+
+    # Direct ancestor c2 must beat c0 even when shortcut c9->c8->c1->c0 has smaller max(d1, d2)
+    commits = {
+        "c0": {"p": []}, "c1": {"p": ["c0"]}, "c2": {"p": ["c0"]},
+        "c6": {"p": ["c2"]}, "c7": {"p": ["c6"]}, "c8": {"p": ["c7", "c1"]}, "c9": {"p": ["c8"]},
+    }
+    assert _lca_bfs(commits, "c2", "c9") == "c2"
+    assert _lca_alt(commits, "c2", "c9") == "c2"
+
+    # Numeric job ID tie-break: J65 must dispatch before J110 when capacity only fits one
+    sys_s = SchedSystem(registry.get("sched").default_rule, seed=1)
+    st = {
+        "tick": 10, "next_job": 111, "cap_cpu": 4, "cap_mem": 12,
+        "jobs": {
+            "J65": {"status": "WAIT", "prio": 1, "cpu": 4, "mem": 9, "lock": "none", "rem": 3, "deps": []},
+            "J110": {"status": "WAIT", "prio": 1, "cpu": 4, "mem": 12, "lock": "none", "rem": 4, "deps": []},
+        },
+    }
+    nxt1 = sys_s.step(st, {"op": "scale", "cpu": 4, "mem": 12})
+    nxt2 = sys_s.step_alt(st, {"op": "scale", "cpu": 4, "mem": 12})
+    assert nxt1 == nxt2
+    assert nxt1["jobs"]["J65"]["status"] == "RUN" and nxt1["jobs"]["J110"]["status"] == "WAIT"
+
+
+

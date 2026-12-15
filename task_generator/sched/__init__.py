@@ -62,9 +62,9 @@ class SchedSystem:
         self._dispatch(st)
         return st
 
-    def _prio_key(self, jid: str, j: dict[str, Any]) -> tuple[int, str]:
+    def _prio_key(self, jid: str, j: dict[str, Any]) -> tuple[int, int]:
         p = -j["prio"] if self.prio_order == "high_first" else j["prio"]
-        return (p, jid)
+        return (p, int(jid[1:]))
 
     def _avail(self, st: dict[str, Any]) -> tuple[int, int, set[str]]:
         used_cpu = sum(j["cpu"] for j in st["jobs"].values() if j["status"] == "RUN")
@@ -205,7 +205,7 @@ class SchedSystem:
             cancel_fp()
             order = sorted(
                 [jid for jid, j in jobs.items() if j["status"] == "WAIT"],
-                key=lambda x: (-jobs[x]["prio"] if self.prio_order == "high_first" else jobs[x]["prio"], x),
+                key=lambda x: (-jobs[x]["prio"] if self.prio_order == "high_first" else jobs[x]["prio"], int(x[1:])),
             )
             for jid in order:
                 j = jobs[jid]
@@ -282,7 +282,7 @@ class SchedSystem:
             "Dispatch rule (applied automatically after every TICK, SUBMIT, CANCEL, or SCALE):\n"
             "1. Transitive cancellation: any `WAIT` job that has a `CANC` job in its `deps` becomes `CANC` (repeat until fixed point).\n"
             "2. Eligible jobs: all `WAIT` jobs whose existing `deps` are all `DONE`.\n"
-            f"3. Sort eligible jobs by ({pdesc}, then job ID ascending). Greedily start each job (`WAIT` -> `RUN`) "
+            f"3. Sort eligible jobs by ({pdesc}, then numeric job ID ascending, e.g. J65 before J110). Greedily start each job (`WAIT` -> `RUN`) "
             "if its `cpu` and `mem` fit in remaining capacity (`cap - sum(RUN)`) and its `lock` is `none` or not currently held by any `RUN` job.\n"
             f"4. Pruning: if total jobs > {self.max_jobs}, delete oldest `DONE`/`CANC` jobs (smallest numeric ID) not listed in `deps` of any `WAIT`/`RUN` job until <= {self.max_jobs}.\n\n"
             "Commands (executed strictly left-to-right when separated by `;`):\n"

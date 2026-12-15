@@ -34,16 +34,26 @@ def _ancestors_bfs(commits: dict[str, dict], start: str) -> dict[str, int]:
 
 
 def _lca_bfs(commits: dict[str, dict], c1: str, c2: str) -> str:
-    """Deterministic LCA: common ancestor minimizing (d1 + d2, max(d1, d2), -num_id)."""
+    """True DAG LCA (like `git merge-base`): filter out strict ancestors of other common ancestors."""
     d1 = _ancestors_bfs(commits, c1)
     d2 = _ancestors_bfs(commits, c2)
+    if c1 in d2:
+        return c1
+    if c2 in d1:
+        return c2
     common = set(d1) & set(d2)
     assert common, f"No common ancestor between {c1} and {c2}"
-    return min(common, key=lambda cid: (d1[cid] + d2[cid], max(d1[cid], d2[cid]), -int(cid[1:])))
+    # Keep only maximal (lowest) common ancestors: drop any x that is a strict ancestor of some y in common
+    dominated: set[str] = set()
+    for y in common:
+        anc_y = _ancestors_bfs(commits, y)
+        dominated.update(x for x in anc_y if x != y)
+    lcas = common - dominated
+    return min(lcas, key=lambda cid: (d1[cid] + d2[cid], max(d1[cid], d2[cid]), -int(cid[1:])))
 
 
 def _lca_alt(commits: dict[str, dict], c1: str, c2: str) -> str:
-    """Independent DFS/fixed-point LCA implementation for dual-oracle verification."""
+    """Independent DFS/fixed-point true DAG LCA implementation for dual-oracle verification."""
     def all_dists(root: str) -> dict[str, int]:
         best: dict[str, int] = {root: 0}
         changed = True
@@ -58,7 +68,14 @@ def _lca_alt(commits: dict[str, dict], c1: str, c2: str) -> str:
 
     m1 = all_dists(c1)
     m2 = all_dists(c2)
-    cands = [cid for cid in m1 if cid in m2]
+    if c1 in m2:
+        return c1
+    if c2 in m1:
+        return c2
+    common = [cid for cid in m1 if cid in m2]
+    # Keep only nodes not strictly reachable from another common ancestor
+    anc_map = {y: set(all_dists(y)) - {y} for y in common}
+    cands = [x for x in common if not any(x in anc_map[y] for y in common)]
     cands.sort(key=lambda cid: (m1[cid] + m2[cid], max(m1[cid], m2[cid]), -int(cid[1:])))
     return cands[0]
 
@@ -379,10 +396,11 @@ class GitSystem:
             "3. `checkout <branch>`: switch HEAD to <branch> and replace work with that branch tip's snapshot.\n"
             "4. `commit`: create commit `c<next_id>` with parent `[tip(HEAD)]` and snapshot `work`; advance HEAD's branch to it; increment next_id.\n"
             "5. `merge <other>`: merge `<other>` into HEAD's branch (`ours = tip(HEAD)`, `theirs = tip(other)`):\n"
-            "   - If `ours == theirs` or `base == theirs`: no-op.\n"
-            "   - Find LCA `base` minimizing `(dist(ours,b)+dist(theirs,b), max(dist(ours,b),dist(theirs,b)), -num(b))`.\n"
-            "   - If `base == ours`: fast-forward HEAD's branch to `theirs` and set `work = snap[theirs]` (no new commit).\n"
-            "   - Otherwise 3-way merge for each file f: if `ours[f]==base[f]` take `theirs[f]`; elif `theirs[f]==base[f]` or `ours[f]==theirs[f]` take `ours[f]`; "
+            "   - If `ours == theirs` or `theirs` is already an ancestor of `ours`: no-op.\n"
+            "   - If `ours` is an ancestor of `theirs`: fast-forward HEAD's branch to `theirs` and set `work = snap[theirs]` (no new commit).\n"
+            "   - Otherwise find the lowest common ancestor `base` (a common ancestor that is not an ancestor of any other common ancestor; "
+            "if multiple LCAs exist, break ties by `(dist(ours,b)+dist(theirs,b), max(dist(ours,b),dist(theirs,b)), -num(b))`).\n"
+            "   - Perform 3-way merge for each file f: if `ours[f]==base[f]` take `theirs[f]`; elif `theirs[f]==base[f]` or `ours[f]==theirs[f]` take `ours[f]`; "
             f"else conflict -> `{crule}`. Create merge commit `c<next_id>` with parents `[ours, theirs]` and merged snapshot; advance HEAD's branch and set `work` to merged.\n"
             "6. `cherry-pick <cid>`: let `p = first parent of cid`, `ours = tip(HEAD)`. For each file f where `snap[cid][f] != snap[p][f]`, "
             f"if `ours[f]==snap[p][f]` or `ours[f]==snap[cid][f]` set to `snap[cid][f]`, else conflict -> `{crule}`. "

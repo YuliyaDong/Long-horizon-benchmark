@@ -133,6 +133,7 @@ CELLS: dict[str, dict[str, Knobs]] = {
         "w2s24": Knobs(steps_max=24, state_width=16, change_rate_target=0.0, chain_depth=2, extra={'ops_per_step': 2, 'max_jobs': 14, 'output_budget': 131072}),
         "w4s48@batch3": Knobs(steps_max=48, state_width=20, change_rate_target=0.0, chain_depth=3, extra={'ops_per_step': 3, 'max_jobs': 16, 'output_budget': 131072}),
         "w5s48@batch5": Knobs(steps_max=48, state_width=22, change_rate_target=0.0, chain_depth=5, extra={'ops_per_step': 5, 'max_jobs': 18, 'output_budget': 262144}),
+        "w6s48@batch8": Knobs(steps_max=48, state_width=24, change_rate_target=0.0, chain_depth=8, extra={'ops_per_step': 8, 'max_jobs': 20, 'output_budget': 262144}),
     },
 }
 
