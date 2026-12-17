@@ -5,11 +5,27 @@ A deterministic, multi-step state-tracking benchmark for evaluating long-horizon
 - **`life`** — Conway's Game of Life (`w1s48`: 8×8 board, 48 steps; dense 2D parallel spatial updates)
 - **`ledger`** — Multi-account double-entry ledger with deferred settlement (`w4s150+defer`: 24 accounts, 20 transfer legs/step + deferred queue, 150 steps; exact arithmetic & queued triggers)
 - **`filesys`** — POSIX-like nested filesystem with sequential compound commands and `find` filters (`w3s48@batch4`–`w6s48@batch12`: ~42 nodes, 4–12 commands/step, 48 steps; tree paths & sparse edits)
-- **`git`** — Mini Git commit DAG & branch merge (`w2s24`, `w4s48@batch4`: 4 branches, 6 tracked files, 3-way LCA merge, cherry-pick, revert, reset, GC; non-linear version history)
-- **`sql`** — Mini relational database with transactions (`w2s24`, `w4s48@batch5`: multi-table `WHERE` filtering, cross-table payroll aggregation, `BEGIN`/`SAVEPOINT`/`ROLLBACK TO`/`COMMIT`)
-- **`sched`** — Resource & dependency workflow scheduler (`w2s24`, `w4s48@batch3`: CPU/RAM/lock limits, priority greedy dispatch, DAG prerequisite unblocking, transitive cancellation)
+- **`git`** — Mini Git commit DAG & branch merge (`w8s64@batch16` flagship: 4 branches, 6 tracked files, 16 live ops/step across 64 steps; 3-way LCA merge, patch, rebase, squash, amend, cherry-pick, revert, reset, GC)
+- **`sql`** — Mini relational database with transactions (`w8s64@batch16` flagship: 16 live ops/step across 64 steps; multi-table `WHERE` filtering, `PAY_BONUS`, `RANK_PROMOTE`, `TRIM_DEPT`, payroll rebalance, `BEGIN`/`SAVEPOINT`/`ROLLBACK TO`/`COMMIT`)
+- **`sched`** — Resource & dependency workflow scheduler (`w6s64@batch12` flagship: 12 ops/step with 3 interleaved `TICK` waves across 64 steps; CPU/RAM/lock limits, priority greedy dispatch, DAG prerequisite unblocking, transitive cancellation)
 
 Every task instance is deterministically generated from `(domain, seed, knobs)` and verified by an independent dual-oracle step engine and 9 automated quality gates (`task_generator/core/gates.py`). Grading (`eval/grading/channels.py`, rules `g2`) is 100% programmatic with no LLM judge.
+
+## 6-Domain Unified Leaderboard (Matched 3 Seeds)
+
+Full breakdown, per-seed prefixes, cost table, and `n=10` notes are in [`exports/LEADERBOARD_6GAMES.md`](exports/LEADERBOARD_6GAMES.md) and [`exports/leaderboard_6games_2026-12-16.json`](exports/leaderboard_6games_2026-12-16.json).
+
+![6-Domain Unified Leaderboard](exports/leaderboard_6games_2026-12-16.png)
+
+| Rank | Model | `life` (48) | `ledger` (150) | `filesys` (48) | `git` (64) | `sql` (64) | `sched` (64) | Orig 3 Avg | New 3 Avg | **6-Game Avg** |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| #1 | **GPT-6.1-sol (max)** | 68.8% | 69.6% | 100.0% | 100.0% | 84.4% | 83.9% | 79.4% | 89.4% | **84.4%** |
+| #2 | **Claude-Opus-5-5 (max)** | 97.9% | 30.9% | 74.3% | 100.0% | 100.0% | 93.2% | 67.7% | 97.7% | **82.7%** |
+| #3 | **GPT-6.1-sol (high)** | 92.4% | 89.1% | 100.0% | 81.8% | 80.7% | 41.7% | 93.8% | 68.1% | **80.9%** |
+| #4 | **GPT-6.2-sol (max)** | 77.8% | 76.0% | 98.6% | 96.9% | 56.2% | 42.7% | 84.1% | 65.3% | **74.7%** |
+| #5 | **Gemini-4-Argon (HIGH)** | 100.0% | 42.2% | 100.0% | 100.0% | 68.2% | 36.5% | 80.7% | 68.2% | **74.5%** |
+| #6 | **DeepSeek-V4-Pro (high)** | 47.9% | 8.7% | — | 9.4% | 29.7% | 20.3% | 28.3% | 19.8% | **23.2%** *(5/6)* |
+| #7 | **GLM-5.3 (max)** | 11.1% | 22.9% | 2.1% | 3.6% | 10.4% | 6.2% | 12.0% | 6.8% | **9.4%** |
 
 ## Layout
 

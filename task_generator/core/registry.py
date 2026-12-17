@@ -123,17 +123,22 @@ CELLS: dict[str, dict[str, Knobs]] = {
         "w2s24": Knobs(steps_max=24, state_width=24, change_rate_target=0.0, chain_depth=2, extra={'ops_per_step': 2, 'max_commits': 20, 'output_budget': 131072}),
         "w4s48@batch4": Knobs(steps_max=48, state_width=30, change_rate_target=0.0, chain_depth=4, extra={'ops_per_step': 4, 'max_commits': 24, 'output_budget': 262144}),
         "w5s48@batch6": Knobs(steps_max=48, state_width=34, change_rate_target=0.0, chain_depth=6, extra={'ops_per_step': 6, 'max_commits': 28, 'output_budget': 262144}),
+        "w6s64@batch10": Knobs(steps_max=64, state_width=40, change_rate_target=0.0, chain_depth=10, extra={'ops_per_step': 10, 'max_commits': 24, 'hard_mix': True, 'output_budget': 524288}),
+        "w8s64@batch16": Knobs(steps_max=64, state_width=44, change_rate_target=0.0, chain_depth=16, extra={'ops_per_step': 16, 'max_commits': 14, 'live_mix': True, 'output_budget': 524288}),
     },
     "sql": {
         "w2s24": Knobs(steps_max=24, state_width=20, change_rate_target=0.0, chain_depth=3, extra={'init_emps': 10, 'ops_per_step': 3, 'output_budget': 131072}),
         "w4s48@batch5": Knobs(steps_max=48, state_width=24, change_rate_target=0.0, chain_depth=5, extra={'init_emps': 12, 'ops_per_step': 5, 'output_budget': 262144}),
         "w5s48@batch6": Knobs(steps_max=48, state_width=28, change_rate_target=0.0, chain_depth=6, extra={'init_emps': 14, 'ops_per_step': 6, 'output_budget': 262144}),
+        "w6s96@batch12": Knobs(steps_max=96, state_width=36, change_rate_target=0.0, chain_depth=12, extra={'init_emps': 20, 'min_emps': 16, 'max_emps': 24, 'ops_per_step': 12, 'hard_mix': True, 'output_budget': 524288}),
+        "w8s64@batch16": Knobs(steps_max=64, state_width=40, change_rate_target=0.0, chain_depth=16, extra={'init_emps': 24, 'min_emps': 20, 'max_emps': 28, 'ops_per_step': 16, 'live_mix': True, 'output_budget': 524288}),
     },
     "sched": {
         "w2s24": Knobs(steps_max=24, state_width=16, change_rate_target=0.0, chain_depth=2, extra={'ops_per_step': 2, 'max_jobs': 14, 'output_budget': 131072}),
         "w4s48@batch3": Knobs(steps_max=48, state_width=20, change_rate_target=0.0, chain_depth=3, extra={'ops_per_step': 3, 'max_jobs': 16, 'output_budget': 131072}),
         "w5s48@batch5": Knobs(steps_max=48, state_width=22, change_rate_target=0.0, chain_depth=5, extra={'ops_per_step': 5, 'max_jobs': 18, 'output_budget': 262144}),
         "w6s48@batch8": Knobs(steps_max=48, state_width=24, change_rate_target=0.0, chain_depth=8, extra={'ops_per_step': 8, 'max_jobs': 20, 'output_budget': 262144}),
+        "w6s64@batch12": Knobs(steps_max=64, state_width=26, change_rate_target=0.0, chain_depth=12, extra={'ops_per_step': 12, 'max_jobs': 22, 'hard_mix': True, 'output_budget': 524288}),
     },
 }
 

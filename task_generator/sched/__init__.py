@@ -434,7 +434,9 @@ class SchedGenerator:
         )
 
     def actions(self, system: SchedSystem, seed: int, knobs: Knobs) -> list[dict[str, Any]]:
-        rng = rng_for(seed, "sched_actions", str(knobs.steps_max), str(system.ops_per_step))
+        ex = knobs.extra or {}
+        hard_mix = bool(ex.get("hard_mix", False))
+        rng = rng_for(seed, "sched_actions", str(knobs.steps_max), str(system.ops_per_step), "hm" if hard_mix else "")
         s = system.initial()
         out: list[dict[str, Any]] = []
         for t in range(knobs.steps_max):
@@ -446,15 +448,14 @@ class SchedGenerator:
                     key=lambda x: int(x[1:]),
                 )
                 wait_ids = [jid for jid in active_ids if cur["jobs"][jid]["status"] == "WAIT"]
-                if j == system.ops_per_step - 1:
-                    # Always finish each step with a TICK so time & resource release cascade
+                is_tick_slot = (j == system.ops_per_step - 1) or (hard_mix and j in (3, 7))
+                if is_tick_slot:
                     cmd = {"op": "tick", "n": rng.choice([1, 1, 2])}
                 else:
                     r = rng.random()
                     if len(active_ids) < 6 or r < 0.55:
-                        # Submit a new job (often depending on 1-2 active jobs!)
                         deps = []
-                        if active_ids and rng.random() < 0.7:
+                        if active_ids and rng.random() < 0.72:
                             k = rng.choice([1, 1, 2])
                             deps = sorted(rng.sample(active_ids, min(k, len(active_ids))))
                         cmd = {
@@ -471,10 +472,8 @@ class SchedGenerator:
                         new_p = rng.choice([p for p in range(1, 6) if p != cur["jobs"][jid]["prio"]])
                         cmd = {"op": "set_prio", "jid": jid, "prio": new_p}
                     elif r < 0.90 and len(active_ids) >= 5:
-                        # Cancel an active job (may cascade to downstream WAIT jobs!)
                         cmd = {"op": "cancel", "jid": rng.choice(active_ids)}
                     else:
-                        # Scale capacity (never below currently running usage!)
                         u_cpu = sum(jb["cpu"] for jb in cur["jobs"].values() if jb["status"] == "RUN")
                         u_mem = sum(jb["mem"] for jb in cur["jobs"].values() if jb["status"] == "RUN")
                         cmd = {

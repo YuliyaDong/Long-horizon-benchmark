@@ -1,0 +1,692 @@
+{
+  "benchmark": "Long-Horizon Execution Benchmark (6-Domain Unified Leaderboard)",
+  "date": "2026-12-16",
+  "arm": "hist (minf-k1-rsnapshot), --stop-at-first-dev --no-probe, g2 exact grading",
+  "metric": "Mean error-free prefix completion % (first_dev - 1) / T across matched 3 seeds per domain",
+  "matched_seeds": {
+    "life/w1s48": [
+      1003,
+      1007,
+      1011
+    ],
+    "ledger/w4s150+defer": [
+      1000,
+      1001,
+      1002
+    ],
+    "filesys/w6s48@batch12": [
+      1000,
+      1001,
+      1002
+    ],
+    "git/w8s64@batch16": [
+      1000,
+      1001,
+      1002
+    ],
+    "sql/w8s64@batch16": [
+      1000,
+      1001,
+      1002
+    ],
+    "sched/w6s64@batch12": [
+      1000,
+      1001,
+      1002
+    ]
+  },
+  "leaderboard": [
+    {
+      "model": "GPT-6.1-sol (max)",
+      "overall_pct": 84.4,
+      "domains_evaluated": 6,
+      "old3_pct": 79.4,
+      "new3_pct": 89.4,
+      "new3_9run_usd": 16.82,
+      "domains": {
+        "life": {
+          "cell": "w1s48",
+          "steps": 48,
+          "matched_3seed_pct": 68.8,
+          "matched_3seed_prefixes": [
+            34,
+            42,
+            23
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 2.47,
+          "all_n": 3,
+          "all_n_pct": 68.8
+        },
+        "ledger": {
+          "cell": "w4s150+defer",
+          "steps": 150,
+          "matched_3seed_pct": 69.6,
+          "matched_3seed_prefixes": [
+            94,
+            150,
+            69
+          ],
+          "matched_3seed_full_pass": "1/3",
+          "matched_3seed_usd": 5.22,
+          "all_n": 3,
+          "all_n_pct": 69.6
+        },
+        "filesys": {
+          "cell": "w6s48@batch12",
+          "steps": 48,
+          "matched_3seed_pct": 100.0,
+          "matched_3seed_prefixes": [
+            48,
+            48,
+            48
+          ],
+          "matched_3seed_full_pass": "3/3",
+          "matched_3seed_usd": 4.32,
+          "all_n": 3,
+          "all_n_pct": 100.0
+        },
+        "git": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 100.0,
+          "matched_3seed_prefixes": [
+            64,
+            64,
+            64
+          ],
+          "matched_3seed_full_pass": "3/3",
+          "matched_3seed_usd": 6.26,
+          "all_n": 3,
+          "all_n_pct": 100.0
+        },
+        "sql": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 84.4,
+          "matched_3seed_prefixes": [
+            64,
+            64,
+            34
+          ],
+          "matched_3seed_full_pass": "2/3",
+          "matched_3seed_usd": 4.43,
+          "all_n": 3,
+          "all_n_pct": 84.4
+        },
+        "sched": {
+          "cell": "w6s64@batch12",
+          "steps": 64,
+          "matched_3seed_pct": 83.9,
+          "matched_3seed_prefixes": [
+            33,
+            64,
+            64
+          ],
+          "matched_3seed_full_pass": "2/3",
+          "matched_3seed_usd": 6.13,
+          "all_n": 3,
+          "all_n_pct": 83.9
+        }
+      },
+      "rank": 1
+    },
+    {
+      "model": "Claude-Opus-5-5 (max)",
+      "overall_pct": 82.7,
+      "domains_evaluated": 6,
+      "old3_pct": 67.7,
+      "new3_pct": 97.7,
+      "new3_9run_usd": 97.53,
+      "domains": {
+        "life": {
+          "cell": "w1s48",
+          "steps": 48,
+          "matched_3seed_pct": 97.9,
+          "matched_3seed_prefixes": [
+            45,
+            48,
+            48
+          ],
+          "matched_3seed_full_pass": "2/3",
+          "matched_3seed_usd": 19.94,
+          "all_n": 3,
+          "all_n_pct": 97.9
+        },
+        "ledger": {
+          "cell": "w4s150+defer",
+          "steps": 150,
+          "matched_3seed_pct": 30.9,
+          "matched_3seed_prefixes": [
+            36,
+            66,
+            37
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 16.43,
+          "all_n": 3,
+          "all_n_pct": 30.9
+        },
+        "filesys": {
+          "cell": "w6s48@batch12",
+          "steps": 48,
+          "matched_3seed_pct": 74.3,
+          "matched_3seed_prefixes": [
+            48,
+            11,
+            48
+          ],
+          "matched_3seed_full_pass": "2/3",
+          "matched_3seed_usd": 15.64,
+          "all_n": 3,
+          "all_n_pct": 74.3
+        },
+        "git": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 100.0,
+          "matched_3seed_prefixes": [
+            64,
+            64,
+            64
+          ],
+          "matched_3seed_full_pass": "3/3",
+          "matched_3seed_usd": 30.77,
+          "all_n": 3,
+          "all_n_pct": 100.0
+        },
+        "sql": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 100.0,
+          "matched_3seed_prefixes": [
+            64,
+            64,
+            64
+          ],
+          "matched_3seed_full_pass": "3/3",
+          "matched_3seed_usd": 21.55,
+          "all_n": 3,
+          "all_n_pct": 100.0
+        },
+        "sched": {
+          "cell": "w6s64@batch12",
+          "steps": 64,
+          "matched_3seed_pct": 93.2,
+          "matched_3seed_prefixes": [
+            64,
+            51,
+            64
+          ],
+          "matched_3seed_full_pass": "2/3",
+          "matched_3seed_usd": 45.21,
+          "all_n": 3,
+          "all_n_pct": 93.2
+        }
+      },
+      "rank": 2
+    },
+    {
+      "model": "GPT-6.1-sol (high)",
+      "overall_pct": 80.9,
+      "domains_evaluated": 6,
+      "old3_pct": 93.8,
+      "new3_pct": 68.1,
+      "new3_9run_usd": 6.27,
+      "domains": {
+        "life": {
+          "cell": "w1s48",
+          "steps": 48,
+          "matched_3seed_pct": 92.4,
+          "matched_3seed_prefixes": [
+            48,
+            37,
+            48
+          ],
+          "matched_3seed_full_pass": "2/3",
+          "matched_3seed_usd": 1.43,
+          "all_n": 3,
+          "all_n_pct": 92.4
+        },
+        "ledger": {
+          "cell": "w4s150+defer",
+          "steps": 150,
+          "matched_3seed_pct": 89.1,
+          "matched_3seed_prefixes": [
+            150,
+            101,
+            150
+          ],
+          "matched_3seed_full_pass": "2/3",
+          "matched_3seed_usd": 4.33,
+          "all_n": 3,
+          "all_n_pct": 89.1
+        },
+        "filesys": {
+          "cell": "w6s48@batch12",
+          "steps": 48,
+          "matched_3seed_pct": 100.0,
+          "matched_3seed_prefixes": [
+            48,
+            48,
+            48
+          ],
+          "matched_3seed_full_pass": "3/3",
+          "matched_3seed_usd": 1.77,
+          "all_n": 3,
+          "all_n_pct": 100.0
+        },
+        "git": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 81.8,
+          "matched_3seed_prefixes": [
+            29,
+            64,
+            64
+          ],
+          "matched_3seed_full_pass": "2/3",
+          "matched_3seed_usd": 2.73,
+          "all_n": 3,
+          "all_n_pct": 81.8
+        },
+        "sql": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 80.7,
+          "matched_3seed_prefixes": [
+            64,
+            64,
+            27
+          ],
+          "matched_3seed_full_pass": "2/3",
+          "matched_3seed_usd": 2.12,
+          "all_n": 3,
+          "all_n_pct": 80.7
+        },
+        "sched": {
+          "cell": "w6s64@batch12",
+          "steps": 64,
+          "matched_3seed_pct": 41.7,
+          "matched_3seed_prefixes": [
+            8,
+            8,
+            64
+          ],
+          "matched_3seed_full_pass": "1/3",
+          "matched_3seed_usd": 1.42,
+          "all_n": 3,
+          "all_n_pct": 41.7
+        }
+      },
+      "rank": 3
+    },
+    {
+      "model": "GPT-6.2-sol (max)",
+      "overall_pct": 74.7,
+      "domains_evaluated": 6,
+      "old3_pct": 84.1,
+      "new3_pct": 65.3,
+      "new3_9run_usd": 9.66,
+      "domains": {
+        "life": {
+          "cell": "w1s48",
+          "steps": 48,
+          "matched_3seed_pct": 77.8,
+          "matched_3seed_prefixes": [
+            38,
+            40,
+            34
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 1.92,
+          "all_n": 3,
+          "all_n_pct": 77.8
+        },
+        "ledger": {
+          "cell": "w4s150+defer",
+          "steps": 150,
+          "matched_3seed_pct": 76.0,
+          "matched_3seed_prefixes": [
+            122,
+            88,
+            132
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 6.0,
+          "all_n": 3,
+          "all_n_pct": 76.0
+        },
+        "filesys": {
+          "cell": "w6s48@batch12",
+          "steps": 48,
+          "matched_3seed_pct": 98.6,
+          "matched_3seed_prefixes": [
+            48,
+            46,
+            48
+          ],
+          "matched_3seed_full_pass": "2/3",
+          "matched_3seed_usd": 3.53,
+          "all_n": 3,
+          "all_n_pct": 98.6
+        },
+        "git": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 96.9,
+          "matched_3seed_prefixes": [
+            64,
+            64,
+            58
+          ],
+          "matched_3seed_full_pass": "2/3",
+          "matched_3seed_usd": 4.82,
+          "all_n": 3,
+          "all_n_pct": 96.9
+        },
+        "sql": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 56.2,
+          "matched_3seed_prefixes": [
+            18,
+            53,
+            37
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 2.47,
+          "all_n": 3,
+          "all_n_pct": 56.2
+        },
+        "sched": {
+          "cell": "w6s64@batch12",
+          "steps": 64,
+          "matched_3seed_pct": 42.7,
+          "matched_3seed_prefixes": [
+            5,
+            13,
+            64
+          ],
+          "matched_3seed_full_pass": "1/3",
+          "matched_3seed_usd": 2.37,
+          "all_n": 3,
+          "all_n_pct": 42.7
+        }
+      },
+      "rank": 4
+    },
+    {
+      "model": "Gemini-4-Argon (HIGH)",
+      "overall_pct": 74.5,
+      "domains_evaluated": 6,
+      "old3_pct": 80.7,
+      "new3_pct": 68.2,
+      "new3_9run_usd": 40.39,
+      "domains": {
+        "life": {
+          "cell": "w1s48",
+          "steps": 48,
+          "matched_3seed_pct": 100.0,
+          "matched_3seed_prefixes": [
+            48,
+            48,
+            48
+          ],
+          "matched_3seed_full_pass": "3/3",
+          "matched_3seed_usd": 10.84,
+          "all_n": 10,
+          "all_n_pct": 86.2
+        },
+        "ledger": {
+          "cell": "w4s150+defer",
+          "steps": 150,
+          "matched_3seed_pct": 42.2,
+          "matched_3seed_prefixes": [
+            148,
+            11,
+            31
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 13.31,
+          "all_n": 10,
+          "all_n_pct": 29.8
+        },
+        "filesys": {
+          "cell": "w6s48@batch12",
+          "steps": 48,
+          "matched_3seed_pct": 100.0,
+          "matched_3seed_prefixes": [
+            48,
+            48,
+            48
+          ],
+          "matched_3seed_full_pass": "3/3",
+          "matched_3seed_usd": 7.34,
+          "all_n": 3,
+          "all_n_pct": 100.0
+        },
+        "git": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 100.0,
+          "matched_3seed_prefixes": [
+            64,
+            64,
+            64
+          ],
+          "matched_3seed_full_pass": "3/3",
+          "matched_3seed_usd": 21.87,
+          "all_n": 3,
+          "all_n_pct": 100.0
+        },
+        "sql": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 68.2,
+          "matched_3seed_prefixes": [
+            64,
+            64,
+            3
+          ],
+          "matched_3seed_full_pass": "2/3",
+          "matched_3seed_usd": 10.89,
+          "all_n": 3,
+          "all_n_pct": 68.2
+        },
+        "sched": {
+          "cell": "w6s64@batch12",
+          "steps": 64,
+          "matched_3seed_pct": 36.5,
+          "matched_3seed_prefixes": [
+            1,
+            64,
+            5
+          ],
+          "matched_3seed_full_pass": "1/3",
+          "matched_3seed_usd": 7.63,
+          "all_n": 3,
+          "all_n_pct": 36.5
+        }
+      },
+      "rank": 5
+    },
+    {
+      "model": "DeepSeek-V4-Pro (high)",
+      "overall_pct": 23.2,
+      "domains_evaluated": 5,
+      "old3_pct": 28.3,
+      "new3_pct": 19.8,
+      "new3_9run_usd": 6.17,
+      "domains": {
+        "life": {
+          "cell": "w1s48",
+          "steps": 48,
+          "matched_3seed_pct": 47.9,
+          "matched_3seed_prefixes": [
+            15,
+            19,
+            35
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 2.0,
+          "all_n": 10,
+          "all_n_pct": 29.8
+        },
+        "ledger": {
+          "cell": "w4s150+defer",
+          "steps": 150,
+          "matched_3seed_pct": 8.7,
+          "matched_3seed_prefixes": [
+            2,
+            37,
+            0
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 0.4,
+          "all_n": 10,
+          "all_n_pct": 7.3
+        },
+        "filesys": null,
+        "git": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 9.4,
+          "matched_3seed_prefixes": [
+            0,
+            15,
+            3
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 1.2,
+          "all_n": 3,
+          "all_n_pct": 9.4
+        },
+        "sql": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 29.7,
+          "matched_3seed_prefixes": [
+            11,
+            14,
+            32
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 2.31,
+          "all_n": 3,
+          "all_n_pct": 29.7
+        },
+        "sched": {
+          "cell": "w6s64@batch12",
+          "steps": 64,
+          "matched_3seed_pct": 20.3,
+          "matched_3seed_prefixes": [
+            22,
+            9,
+            8
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 2.66,
+          "all_n": 3,
+          "all_n_pct": 20.3
+        }
+      },
+      "rank": 6
+    },
+    {
+      "model": "GLM-5.3 (max)",
+      "overall_pct": 9.4,
+      "domains_evaluated": 6,
+      "old3_pct": 12.0,
+      "new3_pct": 6.8,
+      "new3_9run_usd": 2.07,
+      "domains": {
+        "life": {
+          "cell": "w1s48",
+          "steps": 48,
+          "matched_3seed_pct": 11.1,
+          "matched_3seed_prefixes": [
+            0,
+            15,
+            1
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 0.82,
+          "all_n": 10,
+          "all_n_pct": 5.0
+        },
+        "ledger": {
+          "cell": "w4s150+defer",
+          "steps": 150,
+          "matched_3seed_pct": 22.9,
+          "matched_3seed_prefixes": [
+            24,
+            45,
+            34
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 1.45,
+          "all_n": 10,
+          "all_n_pct": 12.3
+        },
+        "filesys": {
+          "cell": "w6s48@batch12",
+          "steps": 48,
+          "matched_3seed_pct": 2.1,
+          "matched_3seed_prefixes": [
+            0,
+            3,
+            0
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 0.14,
+          "all_n": 3,
+          "all_n_pct": 2.1
+        },
+        "git": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 3.6,
+          "matched_3seed_prefixes": [
+            0,
+            5,
+            2
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 0.69,
+          "all_n": 3,
+          "all_n_pct": 3.6
+        },
+        "sql": {
+          "cell": "w8s64@batch16",
+          "steps": 64,
+          "matched_3seed_pct": 10.4,
+          "matched_3seed_prefixes": [
+            9,
+            2,
+            9
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 0.63,
+          "all_n": 3,
+          "all_n_pct": 10.4
+        },
+        "sched": {
+          "cell": "w6s64@batch12",
+          "steps": 64,
+          "matched_3seed_pct": 6.2,
+          "matched_3seed_prefixes": [
+            1,
+            3,
+            8
+          ],
+          "matched_3seed_full_pass": "0/3",
+          "matched_3seed_usd": 0.75,
+          "all_n": 3,
+          "all_n_pct": 6.2
+        }
+      },
+      "rank": 7
+    }
+  ]
+}

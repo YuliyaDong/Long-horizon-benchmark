@@ -180,6 +180,39 @@ class SqlSystem:
             src, dst, amt = cmd["src"], cmd["dst"], int(cmd["amt"])
             st["depts"][src]["budget"] -= amt
             st["depts"][dst]["budget"] += amt
+        elif op == "pay_bonus":
+            d = cmd["dept"]
+            act_ids = [eid for eid in sorted(st["emps"], key=lambda x: int(x[1:])) if st["emps"][eid]["dept"] == d and st["emps"][eid]["active"] == 1]
+            if act_ids:
+                share = st["depts"][d]["bonus"] // len(act_ids)
+                for eid in act_ids:
+                    st["emps"][eid]["sal"] = max(self.sal_floor, st["emps"][eid]["sal"] + share)
+                st["depts"][d]["budget"] -= len(act_ids) * share
+        elif op == "rank_promote":
+            d = cmd["dept"]
+            k = int(cmd["k"])
+            delta = int(cmd["sal_delta"])
+            cands = [
+                eid for eid in st["emps"]
+                if st["emps"][eid]["dept"] == d and st["emps"][eid]["active"] == 1
+            ]
+            cands.sort(key=lambda eid: (-st["emps"][eid]["sal"], -st["emps"][eid]["lvl"], int(eid[1:])))
+            picked = cands[:k]
+            for eid in picked:
+                st["emps"][eid]["lvl"] = min(self.max_lvl, st["emps"][eid]["lvl"] + 1)
+                st["emps"][eid]["sal"] = max(self.sal_floor, st["emps"][eid]["sal"] + delta)
+            if picked:
+                st["depts"][d]["budget"] -= len(picked) * delta
+        elif op == "trim_dept":
+            d = cmd["dept"]
+            k = int(cmd["k"])
+            cands = [
+                eid for eid in st["emps"]
+                if st["emps"][eid]["dept"] == d and st["emps"][eid]["active"] == 1
+            ]
+            cands.sort(key=lambda eid: (st["emps"][eid]["sal"], st["emps"][eid]["lvl"], int(eid[1:])))
+            for eid in cands[:k]:
+                st["emps"][eid]["active"] = 0
         else:
             raise ValueError(f"Unknown sql op {op!r}")
 
@@ -290,6 +323,45 @@ class SqlSystem:
                     (d, b - amt if d == src else (b + amt if d == dst else b), bon)
                     for d, b, bon in dept_rows
                 ]
+            elif op == "pay_bonus":
+                td = cmd["dept"]
+                n_act = sum(1 for r in emp_rows if r[1] == td and r[4] == 1)
+                if n_act > 0:
+                    bon_val = next(bon for d, _, bon in dept_rows if d == td)
+                    share = bon_val // n_act
+                    emp_rows = [
+                        (r[0], r[1], r[2], max(self.sal_floor, r[3] + share), r[4]) if (r[1] == td and r[4] == 1) else r
+                        for r in emp_rows
+                    ]
+                    dept_rows = [
+                        (d, b - n_act * share, bon) if d == td else (d, b, bon)
+                        for d, b, bon in dept_rows
+                    ]
+            elif op == "rank_promote":
+                td, k, dlt = cmd["dept"], int(cmd["k"]), int(cmd["sal_delta"])
+                act_rows = [r for r in emp_rows if r[1] == td and r[4] == 1]
+                act_rows.sort(key=lambda r: (-r[3], -r[2], int(r[0][1:])))
+                chosen = {r[0] for r in act_rows[:k]}
+                if chosen:
+                    emp_rows = [
+                        (r[0], r[1], min(self.max_lvl, r[2] + 1), max(self.sal_floor, r[3] + dlt), r[4])
+                        if r[0] in chosen else r
+                        for r in emp_rows
+                    ]
+                    dept_rows = [
+                        (d, b - len(chosen) * dlt, bon) if d == td else (d, b, bon)
+                        for d, b, bon in dept_rows
+                    ]
+            elif op == "trim_dept":
+                td, k = cmd["dept"], int(cmd["k"])
+                act_rows = [r for r in emp_rows if r[1] == td and r[4] == 1]
+                act_rows.sort(key=lambda r: (r[3], r[2], int(r[0][1:])))
+                chosen = {r[0] for r in act_rows[:k]}
+                if chosen:
+                    emp_rows = [
+                        (r[0], r[1], r[2], r[3], 0) if r[0] in chosen else r
+                        for r in emp_rows
+                    ]
 
         return {
             "next_emp": next_emp,
@@ -331,7 +403,10 @@ class SqlSystem:
             "10. `SAVEPOINT <name>`: if in a transaction, push (or replace) snapshot `<name>`.\n"
             "11. `ROLLBACK TO <name>`: restore `next_emp`, `depts`, `emps` from snapshot `<name>` and drop any savepoints pushed after `<name>` (keep `<name>`).\n"
             "12. `ROLLBACK`: restore from `TX` and close transaction (`tx: none`).\n"
-            "13. `COMMIT`: keep current tables and close transaction (`tx: none`).\n\n"
+            "13. `COMMIT`: keep current tables and close transaction (`tx: none`).\n"
+            "14. `PAY_BONUS <D>`: let `n` = count of active (`active=1`) rows in `emps` with `dept=<D>`. If `n > 0`, compute integer floor division `share = depts[<D>].bonus // n`, add `share` to `sal` of every active employee in `<D>`, and subtract `n * share` from `depts[<D>].budget`.\n"
+            f"15. `RANK_PROMOTE <D> TOP <k> +<d>`: sort all active (`active=1`) employees in `<D>` by `(sal DESC, lvl DESC, numeric id ASC, e.g. E09 before E100)`; for the first `m = min(k, count)` rows, set `lvl = min({self.max_lvl}, lvl + 1)` and `sal = max({self.sal_floor}, sal + d)`, then subtract `m * d` from `depts[<D>].budget`.\n"
+            "16. `TRIM_DEPT <D> <k>`: sort all active (`active=1`) employees in `<D>` by `(sal ASC, lvl ASC, numeric id ASC)`; set `active=0` for the first `min(k, count)` rows.\n\n"
             "Exact output format for open transactions (when `tx` is not `none`):\n"
             "List snapshot names comma-separated on the `tx:` line, then one `SNAP <name>:` block per snapshot "
             "with its full table lines indented by 2 spaces, e.g.:\n"
@@ -349,7 +424,7 @@ class SqlSystem:
         out = [f"{prefix}next_emp={next_emp}"]
         for d in DEPTS:
             out.append(f"{prefix}dept {d} budget={depts[d]['budget']} bonus={depts[d]['bonus']}")
-        for eid in sorted(emps):
+        for eid in sorted(emps, key=lambda x: int(x[1:])):
             e = emps[eid]
             out.append(f"{prefix}emp {eid} dept={e['dept']} lvl={e['lvl']} sal={e['sal']} active={e['active']}")
         return out
@@ -393,6 +468,12 @@ class SqlSystem:
             return f"REBALANCE {cmd['dept']}"
         if op == "transfer_budget":
             return f"TRANSFER_BUDGET {cmd['src']}->{cmd['dst']} {cmd['amt']}"
+        if op == "pay_bonus":
+            return f"PAY_BONUS {cmd['dept']}"
+        if op == "rank_promote":
+            return f"RANK_PROMOTE {cmd['dept']} TOP {cmd['k']} {cmd['sal_delta']:+d}"
+        if op == "trim_dept":
+            return f"TRIM_DEPT {cmd['dept']} {cmd['k']}"
         return str(cmd)
 
     def render_action(self, a: dict[str, Any]) -> str:
@@ -531,26 +612,154 @@ class SqlGenerator:
             ops_per_step=int(ex.get("ops_per_step", 5)),
         )
 
+    def _live_sql_op(self, cur: dict[str, Any], rng, min_emps: int, max_emps: int) -> dict[str, Any]:
+        """Generate one live coupled SQL statement (no dead-code rollback wipe)."""
+        n_e = len(cur["emps"])
+        r = rng.random()
+        # Pick departments with active employees for aggregate/ranking ops
+        active_by_d = {
+            d: [eid for eid, e in cur["emps"].items() if e["dept"] == d and e["active"] == 1]
+            for d in DEPTS
+        }
+        non_empty_d = [d for d in DEPTS if active_by_d[d]] or list(DEPTS)
+        busy_d = [d for d in DEPTS if len(active_by_d[d]) >= 3] or non_empty_d
+
+        if n_e < min_emps or (r < 0.09 and n_e < max_emps):
+            return {
+                "op": "insert",
+                "dept": rng.choice(DEPTS),
+                "lvl": rng.randrange(1, 5),
+                "sal": rng.randrange(30, 95),
+                "active": 1,
+            }
+        if n_e > max_emps or (r < 0.16 and n_e > min_emps):
+            inact = [eid for eid, e in sorted(cur["emps"].items(), key=lambda kv: int(kv[0][1:])) if e["active"] == 0]
+            if inact:
+                return {"op": "delete", "where": {"id": rng.choice(inact)}}
+            return {"op": "delete", "where": {"id": rng.choice(sorted(cur["emps"], key=lambda x: int(x[1:])))}}
+        if r < 0.30:
+            d = rng.choice(non_empty_d)
+            return {
+                "op": "pay_bonus",
+                "dept": d,
+            }
+        if r < 0.45:
+            d = rng.choice(non_empty_d)
+            return {
+                "op": "rank_promote",
+                "dept": d,
+                "k": rng.choice([2, 2, 3]),
+                "sal_delta": rng.choice([7, 9, 11, 13]),
+            }
+        if r < 0.56:
+            d = rng.choice(busy_d)
+            return {
+                "op": "trim_dept",
+                "dept": d,
+                "k": rng.choice([1, 1, 2]),
+            }
+        if r < 0.69:
+            d = rng.choice(non_empty_d)
+            return {
+                "op": "update_sal",
+                "where": {"dept": d, "lvl_min": rng.choice([1, 2, 3]), "active": 1},
+                "delta": rng.choice([-13, -9, -5, 7, 11, 15]),
+            }
+        if r < 0.80:
+            # Multi-row cross-department migration based on live salaries/levels!
+            d1 = rng.choice(busy_d)
+            d2 = rng.choice([d for d in DEPTS if d != d1])
+            sals = sorted(cur["emps"][eid]["sal"] for eid in active_by_d[d1])
+            thresh = sals[len(sals) // 2] if sals else 50
+            return {
+                "op": "update_dept",
+                "where": {"dept": d1, "sal_min": thresh, "active": 1},
+                "dept": d2,
+            }
+        if r < 0.86:
+            # Reactivate an inactive employee or toggle one
+            inact = [eid for eid, e in sorted(cur["emps"].items(), key=lambda kv: int(kv[0][1:])) if e["active"] == 0]
+            if inact:
+                return {"op": "set_active", "where": {"id": rng.choice(inact)}, "active": 1}
+            eid = rng.choice(sorted(cur["emps"], key=lambda x: int(x[1:])))
+            return {"op": "set_active", "where": {"id": eid}, "active": 1 - cur["emps"][eid]["active"]}
+        if r < 0.95:
+            return {"op": "rebalance", "dept": rng.choice(non_empty_d)}
+        d1, d2 = rng.sample(DEPTS, 2)
+        return {"op": "transfer_budget", "src": d1, "dst": d2, "amt": rng.randrange(25, 95)}
+
     def actions(self, system: SqlSystem, seed: int, knobs: Knobs) -> list[dict[str, Any]]:
-        rng = rng_for(seed, "sql_actions", str(knobs.steps_max), str(system.ops_per_step))
+        ex = knobs.extra or {}
+        hard_mix = bool(ex.get("hard_mix", False))
+        live_mix = bool(ex.get("live_mix", False))
+        min_emps = int(ex.get("min_emps", 10))
+        max_emps = int(ex.get("max_emps", 16))
+        tag = "lm" if live_mix else ("hm" if hard_mix else "")
+        rng = rng_for(seed, "sql_actions", str(knobs.steps_max), str(system.ops_per_step), tag)
         s = system.initial()
         out: list[dict[str, Any]] = []
-        # Keep transactions short (within-step or 1-step span) so state stays compact while testing real rollbacks!
         for t in range(knobs.steps_max):
             cmds: list[dict[str, Any]] = []
             cur = copy.deepcopy(s)
-            # Every ~4 steps, run a transaction block with savepoint + rollback_to / rollback / commit
-            do_tx = (t % 4 == 2) and system.ops_per_step >= 4 and not cur["tx_stack"]
+            if live_mix:
+                # Every 4 steps: open TX, apply 2 live ops, savepoint s1, apply 2 ops, rollback to s1,
+                # then apply ALL remaining live coupled ops and COMMIT (zero dead-code wipeout!).
+                if t % 4 == 2 and system.ops_per_step >= 10:
+                    def _push(cmd: dict[str, Any]) -> None:
+                        nonlocal cur
+                        cmds.append(cmd)
+                        cur = system.step(cur, cmd)
+
+                    _push({"op": "begin"})
+                    for _ in range(2):
+                        _push(self._live_sql_op(cur, rng, min_emps, max_emps))
+                    _push({"op": "savepoint", "name": "s1"})
+                    for _ in range(2):
+                        _push(self._live_sql_op(cur, rng, min_emps, max_emps))
+                    _push({"op": "rollback_to", "name": "s1"})
+                    while len(cmds) < system.ops_per_step - 2:
+                        _push(self._live_sql_op(cur, rng, min_emps, max_emps))
+                    _push({"op": "commit"})
+                    _push({"op": "rebalance", "dept": rng.choice(DEPTS)})
+                else:
+                    for j in range(system.ops_per_step):
+                        # Finish every step with REBALANCE so all intra-step salary/dept/active mutations sum into budget!
+                        if j == system.ops_per_step - 1:
+                            cmd = {"op": "rebalance", "dept": DEPTS[t % len(DEPTS)]}
+                        else:
+                            cmd = self._live_sql_op(cur, rng, min_emps, max_emps)
+                        cmds.append(cmd)
+                        cur = system.step(cur, cmd)
+                if system.changed_fields(s, cur) == 0:
+                    cmds[-1] = {"op": "rebalance", "dept": DEPTS[t % len(DEPTS)]}
+                    cur = system.step(s, {"op": "batch", "cmds": cmds})
+                out.append({"op": "batch", "cmds": cmds})
+                s = cur
+                continue
+
+            # Legacy / hard_mix schedule (bit-identical for older cells)
+            tx_period = 3 if hard_mix else 4
+            do_tx = (t % tx_period == 2) and system.ops_per_step >= 4 and not cur["tx_stack"]
             if do_tx:
-                # BEGIN ; mutate ; SAVEPOINT s1 ; mutate ; (ROLLBACK TO s1 or ROLLBACK) ; REBALANCE/COMMIT
-                d1, d2 = rng.sample(DEPTS, 2)
+                d1, d2, d3 = rng.sample(DEPTS, 3)
                 c_list = [
                     {"op": "begin"},
                     {"op": "update_sal", "where": {"dept": d1, "active": 1}, "delta": rng.choice([7, 11, -6, 13])},
                     {"op": "savepoint", "name": "s1"},
                     {"op": "promote", "where": {"dept": d2, "lvl_max": 4}, "sal_delta": rng.choice([8, 12])},
                 ]
-                if system.ops_per_step >= 5:
+                if hard_mix and system.ops_per_step >= 10:
+                    c_list.extend([
+                        {"op": "rebalance", "dept": d1},
+                        {"op": "savepoint", "name": "s2"},
+                        {"op": "update_sal", "where": {"dept": d3, "lvl_min": 2, "active": 1}, "delta": rng.choice([-9, 14])},
+                        {"op": "rollback_to", "name": "s1"},
+                        {"op": "update_sal", "where": {"dept": d2, "active": 1}, "delta": rng.choice([5, -8, 12])},
+                        {"op": "rebalance", "dept": d2},
+                        {"op": "commit"} if rng.random() < 0.55 else {"op": "rollback"},
+                        {"op": "rebalance", "dept": d3},
+                    ])
+                elif system.ops_per_step >= 5:
                     if rng.random() < 0.6:
                         c_list.append({"op": "rollback_to", "name": "s1"})
                         if system.ops_per_step >= 6:
@@ -561,10 +770,8 @@ class SqlGenerator:
                             c_list.append({"op": "rebalance", "dept": d1})
                 cmds = c_list[: system.ops_per_step]
                 cur = system.step(cur, {"op": "batch", "cmds": cmds})
-                # Close open tx on next step if still open
             else:
                 for j in range(system.ops_per_step):
-                    # Close lingering transaction from previous step
                     if cur["tx_stack"] and j == 0:
                         cmd = {"op": rng.choice(["commit", "rollback"])}
                         cmds.append(cmd)
@@ -572,7 +779,7 @@ class SqlGenerator:
                         continue
                     n_e = len(cur["emps"])
                     r = rng.random()
-                    if n_e < 10 or (r < 0.16 and n_e < 16):
+                    if n_e < min_emps or (r < 0.16 and n_e < max_emps):
                         cmd = {
                             "op": "insert",
                             "dept": rng.choice(DEPTS),
@@ -580,8 +787,7 @@ class SqlGenerator:
                             "sal": rng.randrange(25, 90),
                             "active": 1 if rng.random() < 0.8 else 0,
                         }
-                    elif n_e > 16 or (r < 0.28 and n_e > 10):
-                        # Pick an existing employee or inactive subset to delete
+                    elif n_e > max_emps or (r < 0.28 and n_e > min_emps):
                         inact = [eid for eid, e in sorted(cur["emps"].items()) if e["active"] == 0]
                         if inact:
                             cmd = {"op": "delete", "where": {"id": rng.choice(inact)}}

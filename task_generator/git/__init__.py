@@ -98,6 +98,49 @@ def _gc_commits(state: dict[str, Any], max_commits: int) -> None:
             del commits[cid]
 
 
+def _first_parent_rebase_chain(
+    commits: dict[str, dict], tip: str, onto: str
+) -> list[str] | None:
+    """Return oldest-first linear first-parent commits on tip..onto (excluding onto's ancestors).
+
+    Returns [] when tip is already an ancestor of onto (fast-forward).
+    Returns None when a merge commit (len(p) != 1) blocks the first-parent walk (no-op).
+    """
+    onto_anc = _ancestors_bfs(commits, onto)
+    if tip in onto_anc:
+        return []
+    chain: list[str] = []
+    cur = tip
+    while cur not in onto_anc:
+        parents = commits[cur]["p"]
+        if len(parents) != 1 or parents[0] not in commits:
+            return None
+        chain.append(cur)
+        cur = parents[0]
+        if len(chain) > 128:
+            return None
+    chain.reverse()
+    return chain
+
+
+def _patch_files(
+    fo: dict[str, int],
+    fp: dict[str, int],
+    fs: dict[str, int],
+    conflict_rule: str,
+) -> dict[str, int]:
+    """Apply patch (fp -> fs) onto fo using the repository conflict rule."""
+    out = dict(fo)
+    for k in FILES:
+        if fs[k] == fp[k]:
+            continue
+        if fo[k] == fp[k] or fo[k] == fs[k]:
+            out[k] = fs[k]
+        else:
+            out[k] = max(fo[k], fs[k]) if conflict_rule == "max" else min(fo[k], fs[k])
+    return out
+
+
 class GitSystem:
     domain = "git"
     autonomous = False
@@ -249,6 +292,66 @@ class GitSystem:
                 branches[head] = target_cid
                 st["work"] = dict(commits[target_cid]["f"])
                 _gc_commits(st, self.max_commits)
+        elif op == "patch":
+            for k, delta in cmd["edits"]:
+                st["work"][k] = (st["work"][k] + int(delta)) % 100
+        elif op == "rebase":
+            other = cmd["branch"]
+            if other not in branches or other == head:
+                return
+            tip = branches[head]
+            onto = branches[other]
+            if tip == onto:
+                return
+            chain = _first_parent_rebase_chain(commits, tip, onto)
+            if chain is None:
+                return
+            if not chain:
+                # tip is already an ancestor of onto -> fast-forward
+                branches[head] = onto
+                st["work"] = dict(commits[onto]["f"])
+                _gc_commits(st, self.max_commits)
+                return
+            cur_base = onto
+            for src in chain:
+                parent = commits[src]["p"][0]
+                nf = _patch_files(commits[cur_base]["f"], commits[parent]["f"], commits[src]["f"], self.conflict_rule)
+                cid = f"c{st['next_id']}"
+                st["next_id"] += 1
+                commits[cid] = {"p": [cur_base], "f": nf}
+                cur_base = cid
+            branches[head] = cur_base
+            st["work"] = dict(commits[cur_base]["f"])
+            _gc_commits(st, self.max_commits)
+        elif op == "squash":
+            n = int(cmd.get("n", 2))
+            if n < 2:
+                return
+            tip = branches[head]
+            cur = tip
+            for _ in range(n):
+                if cur not in commits or len(commits[cur]["p"]) != 1:
+                    return
+                parent = commits[cur]["p"][0]
+                if parent not in commits:
+                    return
+                cur = parent
+            base = cur
+            cid = f"c{st['next_id']}"
+            st["next_id"] += 1
+            commits[cid] = {"p": [base], "f": dict(commits[tip]["f"])}
+            branches[head] = cid
+            st["work"] = dict(commits[cid]["f"])
+            _gc_commits(st, self.max_commits)
+        elif op == "amend":
+            tip = branches[head]
+            if tip not in commits or not commits[tip]["p"]:
+                return
+            cid = f"c{st['next_id']}"
+            st["next_id"] += 1
+            commits[cid] = {"p": list(commits[tip]["p"]), "f": dict(st["work"])}
+            branches[head] = cid
+            _gc_commits(st, self.max_commits)
         else:
             raise ValueError(f"Unknown git op {op!r}")
 
@@ -378,6 +481,92 @@ class GitSystem:
                     branches[head] = tc
                     work = dict(commits[tc]["f"])
                     gc_alt()
+            elif op == "patch":
+                nw = dict(work)
+                for k, dlt in cmd["edits"]:
+                    nw[k] = (nw[k] + int(dlt)) % 100
+                work = nw
+            elif op == "rebase":
+                other = cmd["branch"]
+                if other in branches and other != head:
+                    tip, onto = branches[head], branches[other]
+                    if tip != onto:
+                        # Independent fixed-point ancestor check for onto
+                        onto_anc: set[str] = {onto}
+                        changed = True
+                        while changed:
+                            changed = False
+                            for x in list(onto_anc):
+                                for p in commits[x]["p"]:
+                                    if p not in onto_anc:
+                                        onto_anc.add(p)
+                                        changed = True
+                        if tip in onto_anc:
+                            branches[head] = onto
+                            work = dict(commits[onto]["f"])
+                            gc_alt()
+                        else:
+                            chain = []
+                            cur = tip
+                            ok = True
+                            while cur not in onto_anc:
+                                ps = commits[cur]["p"]
+                                if len(ps) != 1 or ps[0] not in commits or len(chain) > 128:
+                                    ok = False
+                                    break
+                                chain.append(cur)
+                                cur = ps[0]
+                            if ok:
+                                cur_base = onto
+                                for src in reversed(chain):
+                                    fp = commits[commits[src]["p"][0]]["f"]
+                                    fs = commits[src]["f"]
+                                    fo = commits[cur_base]["f"]
+                                    nf = {
+                                        k: (
+                                            fo[k]
+                                            if fs[k] == fp[k]
+                                            else (
+                                                fs[k]
+                                                if fo[k] == fp[k] or fo[k] == fs[k]
+                                                else (max(fo[k], fs[k]) if self.conflict_rule == "max" else min(fo[k], fs[k]))
+                                            )
+                                        )
+                                        for k in FILES
+                                    }
+                                    cid = f"c{next_id}"
+                                    next_id += 1
+                                    commits[cid] = {"p": [cur_base], "f": nf}
+                                    cur_base = cid
+                                branches[head] = cur_base
+                                work = dict(commits[cur_base]["f"])
+                                gc_alt()
+            elif op == "squash":
+                n = int(cmd.get("n", 2))
+                if n >= 2:
+                    tip = branches[head]
+                    cur = tip
+                    ok = True
+                    for _ in range(n):
+                        if cur not in commits or len(commits[cur]["p"]) != 1 or commits[cur]["p"][0] not in commits:
+                            ok = False
+                            break
+                        cur = commits[cur]["p"][0]
+                    if ok:
+                        cid = f"c{next_id}"
+                        next_id += 1
+                        commits[cid] = {"p": [cur], "f": dict(commits[tip]["f"])}
+                        branches[head] = cid
+                        work = dict(commits[cid]["f"])
+                        gc_alt()
+            elif op == "amend":
+                tip = branches[head]
+                if tip in commits and commits[tip]["p"]:
+                    cid = f"c{next_id}"
+                    next_id += 1
+                    commits[cid] = {"p": list(commits[tip]["p"]), "f": dict(work)}
+                    branches[head] = cid
+                    gc_alt()
         return {"head": head, "next_id": next_id, "branches": branches, "work": work, "commits": commits}
 
     def rules_prompt(self) -> str:
@@ -409,7 +598,15 @@ class GitSystem:
             "set `new[f] = (ours[f] + snap[p][f] - snap[cid][f]) mod 100`, else keep `ours[f]`. "
             "Create new commit `c<next_id>` with parent `[ours]`, advance HEAD's branch, set `work` to new snapshot.\n"
             "8. `reset <cid>`: move HEAD's branch tip to `<cid>` and set `work = snap[cid]` (no new commit).\n"
-            f"Garbage collection: after any commit/merge/cherry-pick/revert/reset, if total commits > {self.max_commits}, "
+            "9. `patch <f1><+/-d1> <f2><+/-d2> ...`: apply each delta in order to `work`: `work[f] = (work[f] + d) mod 100`.\n"
+            "10. `rebase <other>`: replay HEAD's linear commit chain onto `onto = tip(other)`:\n"
+            "    - If `tip(HEAD) == onto`: no-op. If `tip(HEAD)` is an ancestor of `onto`: fast-forward `branches[HEAD] = onto` and `work = snap[onto]`.\n"
+            "    - Otherwise walk first-parent pointers from `tip(HEAD)` until hitting any ancestor of `onto`. If any commit on that walk does not have exactly 1 parent (i.e. a merge commit or root), abort (no-op).\n"
+            "    - Replay the collected commits oldest-first onto `cur = onto`: for each commit `src` with parent `p`, apply its patch `(snap[p] -> snap[src])` onto `snap[cur]` using the exact same conflict rule as `cherry-pick`, creating new commit `c<next_id>` with parent `[cur]` and advancing `cur = c<next_id>`, `next_id += 1`.\n"
+            "    - Finally set `branches[HEAD] = cur` and `work = snap[cur]`.\n"
+            "11. `squash <n>`: collapse the last `n` (`>= 2`) linear single-parent commits on HEAD into one commit: walk `n` first-parent hops from `tip(HEAD)` to `base` (abort / no-op if any of those `n` commits does not have exactly 1 parent); create new commit `c<next_id>` with parent `[base]` and snapshot `snap[tip(HEAD)]`, advance `branches[HEAD]` and `work` to it, increment `next_id`.\n"
+            "12. `amend`: replace `tip(HEAD)` with a new commit `c<next_id>` having the same parent list `p` as `tip(HEAD)` and snapshot `work` (no-op if `tip(HEAD)` is root `c0` with `p=-`); advance `branches[HEAD]` to `c<next_id>` and increment `next_id`.\n"
+            f"Garbage collection: after any commit/merge/cherry-pick/revert/reset/rebase/squash/amend, if total commits > {self.max_commits}, "
             "delete all commits not reachable from any branch tip."
         )
 
@@ -433,6 +630,8 @@ class GitSystem:
         if op == "add":
             d = cmd["delta"]
             return f"add {cmd['file']} {d:+d}"
+        if op == "patch":
+            return "patch " + " ".join(f"{k}{d:+d}" for k, d in cmd["edits"])
         if op == "checkout":
             return f"checkout {cmd['branch']}"
         if op == "commit":
@@ -445,6 +644,12 @@ class GitSystem:
             return f"revert {cmd['cid']}"
         if op == "reset":
             return f"reset {cmd['cid']}"
+        if op == "rebase":
+            return f"rebase {cmd['branch']}"
+        if op == "squash":
+            return f"squash {cmd['n']}"
+        if op == "amend":
+            return "amend"
         return str(cmd)
 
     def render_action(self, a: dict[str, Any]) -> str:
@@ -578,11 +783,168 @@ class GitGenerator:
             max_commits=int(ex.get("max_commits", 24)),
         )
 
+    def _live_step_cmds(self, system: GitSystem, s: dict[str, Any], rng) -> list[dict[str, Any]]:
+        """Build a zero-dead-code coupled DAG workflow for `live_mix` cells (e.g. batch16).
+
+        Every `patch` modifies 3 files and is immediately committed or amended before any branch/DAG op,
+        and every step chains patch+commit -> rebase (2+ commit replay) -> cherry-pick (including
+        newly-created commits) -> 3-way merge -> revert -> squash/amend/reset -> GC, while keeping
+        total reachable commits compact (~14-30) so token cost stays low across 64 steps.
+        """
+        cur = copy.deepcopy(s)
+        cmds: list[dict[str, Any]] = []
+        n_target = system.ops_per_step
+        deltas = (-29, -23, -17, -13, -7, 9, 11, 17, 23, 31)
+
+        def push(cmd: dict[str, Any]) -> None:
+            nonlocal cur
+            cmds.append(cmd)
+            cur = system.step(cur, cmd)
+
+        def rand_patch() -> dict[str, Any]:
+            ks = rng.sample(FILES, 3)
+            return {"op": "patch", "edits": [(k, rng.choice(deltas)) for k in ks]}
+
+        def linear_depth(st: dict[str, Any], cid: str, cap: int = 5) -> int:
+            d = 0
+            x = cid
+            while d < cap and x in st["commits"] and len(st["commits"][x]["p"]) == 1 and st["commits"][x]["p"][0] in st["commits"]:
+                x = st["commits"][x]["p"][0]
+                d += 1
+            return d
+
+        # Phase 1 (5 ops): switch branch, build a 2-commit linear chain (or amend+commit when DAG is wide)
+        b1 = rng.choice([b for b in BRANCHES if b != cur["head"]])
+        push({"op": "checkout", "branch": b1})
+        push(rand_patch())
+        # Use amend if tip is non-root and commits already wide, else commit
+        tip1 = cur["branches"][cur["head"]]
+        if len(cur["commits"]) > system.max_commits + 4 and cur["commits"][tip1]["p"]:
+            push({"op": "amend"})
+        else:
+            push({"op": "commit"})
+        push(rand_patch())
+        push({"op": "commit"})
+
+        # Phase 2 (1 op): rebase that fresh linear chain onto a divergent branch!
+        tip = cur["branches"][cur["head"]]
+        rb_cands = []
+        for b in BRANCHES:
+            if b == cur["head"] or cur["branches"][b] == tip:
+                continue
+            ch = _first_parent_rebase_chain(cur["commits"], tip, cur["branches"][b])
+            if ch and 1 <= len(ch) <= 4:
+                rb_cands.append((len(ch), b))
+        if rb_cands:
+            rb_cands.sort(key=lambda x: (-x[0], x[1]))
+            push({"op": "rebase", "branch": rb_cands[0][1]})
+        else:
+            div = [b for b in BRANCHES if b != cur["head"] and cur["branches"][b] != tip]
+            push({"op": "merge", "branch": rng.choice(div or [b for b in BRANCHES if b != cur["head"]])})
+
+        # Phase 3 (3 ops): switch to a different branch, patch + commit/amend
+        b2 = rng.choice([b for b in BRANCHES if b != cur["head"]])
+        push({"op": "checkout", "branch": b2})
+        push(rand_patch())
+        tip2 = cur["branches"][cur["head"]]
+        if len(cur["commits"]) > system.max_commits + 4 and cur["commits"][tip2]["p"]:
+            push({"op": "amend"})
+        else:
+            push({"op": "commit"})
+
+        # Phase 4 (remaining ops up to n_target): dense coupled DAG ops + depth regulation via squash/amend/reset
+        while len(cmds) < n_target:
+            rem = n_target - len(cmds)
+            non_root = sorted(
+                [cid for cid, c in cur["commits"].items() if c["p"] and c["p"][0] in cur["commits"]],
+                key=lambda x: int(x[1:]),
+            )
+            tip = cur["branches"][cur["head"]]
+            other_b = [b for b in BRANCHES if b != cur["head"]]
+            div_b = [b for b in other_b if cur["branches"][b] != tip]
+            ldep = linear_depth(cur, tip)
+            wide = len(cur["commits"]) > system.max_commits + 6
+
+            # Keep DAG compact without wasting ops: squash linear chains, amend tips, or reset deep branches!
+            if wide and ldep >= 2:
+                push({"op": "squash", "n": min(ldep, 3)})
+                continue
+            if wide and rem >= 2 and cur["commits"][tip]["p"] and rng.random() < 0.45:
+                push(rand_patch())
+                push({"op": "amend"})
+                continue
+            if wide:
+                # Pick the branch whose tip is deepest and reset it partway back to trigger real GC
+                depths = {b: len(_ancestors_bfs(cur["commits"], cur["branches"][b])) for b in BRANCHES}
+                deepest_b = max(BRANCHES, key=lambda b: (depths[b], b))
+                if deepest_b != cur["head"] and rem >= 2:
+                    push({"op": "checkout", "branch": deepest_b})
+                    tip = cur["branches"][cur["head"]]
+                anc = _ancestors_bfs(cur["commits"], tip)
+                # Pick an ancestor 2..4 hops back (not root if possible)
+                pool = [c for c, d in anc.items() if 2 <= d <= 4] or [c for c, d in anc.items() if d >= 1]
+                if pool:
+                    pool.sort(key=lambda x: int(x[1:]))
+                    push({"op": "reset", "cid": rng.choice(pool)})
+                    continue
+
+            r = rng.random()
+            if rem >= 3 and r < 0.24:
+                push({"op": "checkout", "branch": rng.choice(other_b)})
+                push(rand_patch())
+                tip_now = cur["branches"][cur["head"]]
+                if cur["commits"][tip_now]["p"] and rng.random() < 0.55:
+                    push({"op": "amend"})
+                else:
+                    push({"op": "commit"})
+                continue
+
+            rb_meaty = []
+            for b in div_b:
+                ch = _first_parent_rebase_chain(cur["commits"], tip, cur["branches"][b])
+                if ch and 1 <= len(ch) <= 4:
+                    rb_meaty.append(b)
+
+            if r < 0.30 and non_root:
+                push({"op": "cherry_pick", "cid": rng.choice(non_root[-4:])})
+            elif r < 0.52 and div_b:
+                push({"op": "merge", "branch": rng.choice(div_b)})
+            elif r < 0.68 and non_root:
+                push({"op": "revert", "cid": rng.choice(non_root[-6:])})
+            elif r < 0.80 and rb_meaty:
+                push({"op": "rebase", "branch": rng.choice(rb_meaty)})
+            elif r < 0.90 and ldep >= 2:
+                push({"op": "squash", "n": 2})
+            elif rem >= 2 and cur["commits"][tip]["p"]:
+                push(rand_patch())
+                push({"op": "amend"})
+            else:
+                anc = _ancestors_bfs(cur["commits"], tip)
+                pool = [c for c, d in anc.items() if 1 <= d <= 3]
+                if pool:
+                    push({"op": "reset", "cid": rng.choice(sorted(pool, key=lambda x: int(x[1:])))})
+                else:
+                    push({"op": "checkout", "branch": rng.choice(other_b)})
+        return cmds
+
     def actions(self, system: GitSystem, seed: int, knobs: Knobs) -> list[dict[str, Any]]:
-        rng = rng_for(seed, "git_actions", str(knobs.steps_max), str(system.ops_per_step))
+        ex = knobs.extra or {}
+        hard_mix = bool(ex.get("hard_mix", False))
+        live_mix = bool(ex.get("live_mix", False))
+        tag = "lm" if live_mix else ("hm" if hard_mix else "")
+        rng = rng_for(seed, "git_actions", str(knobs.steps_max), str(system.ops_per_step), tag)
         s = system.initial()
         out: list[dict[str, Any]] = []
         for t in range(knobs.steps_max):
+            if live_mix:
+                cmds = self._live_step_cmds(system, s, rng)
+                cur = system.step(s, {"op": "batch", "cmds": cmds})
+                if system.changed_fields(s, cur) == 0:
+                    cmds[-1] = {"op": "patch", "edits": [(FILES[t % len(FILES)], 11)]}
+                    cur = system.step(s, {"op": "batch", "cmds": cmds})
+                out.append({"op": "batch", "cmds": cmds})
+                s = cur
+                continue
             cmds: list[dict[str, Any]] = []
             cur = copy.deepcopy(s)
             for j in range(system.ops_per_step):
@@ -592,40 +954,36 @@ class GitGenerator:
                     key=lambda x: int(x[1:]),
                 )
                 other_branches = [b for b in BRANCHES if b != cur["head"]]
-                # Pick op strategically so every step makes meaningful DAG/file changes
                 r = rng.random()
+                is_dag_slot = (j == system.ops_per_step - 1) or (hard_mix and j in (3, 6))
                 if j == 0:
-                    # Start step with a branch switch or file edit
                     if r < 0.45:
                         cmd = {"op": "checkout", "branch": rng.choice(other_branches)}
                     else:
                         cmd = {"op": "add", "file": rng.choice(FILES), "delta": rng.choice([-17, -11, -7, 9, 13, 19, 23])}
-                elif j == system.ops_per_step - 1:
-                    # End step with commit / merge / cherry-pick / revert / reset
-                    if r < 0.30 and len(cur["commits"]) < system.max_commits - 1:
+                elif is_dag_slot:
+                    if r < 0.16 and len(cur["commits"]) < system.max_commits - 1:
                         cmd = {"op": "commit"}
-                    elif r < 0.58:
-                        # Prefer a divergent branch for real 3-way merge
+                    elif r < 0.50:
                         div = [
                             b for b in other_branches
                             if cur["branches"][b] != cur["branches"][cur["head"]]
                         ]
                         cmd = {"op": "merge", "branch": rng.choice(div or other_branches)}
-                    elif r < 0.76 and non_root:
-                        cmd = {"op": "cherry_pick", "cid": rng.choice(non_root[-6:])}
-                    elif r < 0.90 and non_root:
-                        cmd = {"op": "revert", "cid": rng.choice(non_root[-6:])}
+                    elif r < 0.68 and non_root:
+                        cmd = {"op": "cherry_pick", "cid": rng.choice(non_root[-8:])}
+                    elif r < 0.80 and non_root:
+                        cmd = {"op": "revert", "cid": rng.choice(non_root[-8:])}
                     else:
-                        # Reset to an earlier ancestor to create rollback & trigger GC
                         all_c = sorted(cur["commits"], key=lambda x: int(x[1:]))
-                        pool = [c for c in all_c[:-1] if c != cur["branches"][cur["head"]]]
+                        pool = [c for c in all_c[:-2] if c != cur["branches"][cur["head"]]]
                         cmd = {"op": "reset", "cid": rng.choice(pool)} if pool else {"op": "commit"}
                 else:
-                    if r < 0.42:
+                    if r < 0.48:
                         cmd = {"op": "add", "file": rng.choice(FILES), "delta": rng.choice([-19, -13, -5, 7, 11, 17, 29])}
-                    elif r < 0.65:
+                    elif r < 0.72:
                         cmd = {"op": "set", "file": rng.choice(FILES), "val": rng.randrange(1, 99)}
-                    elif r < 0.85:
+                    elif r < 0.82 and not hard_mix:
                         cmd = {"op": "commit"}
                     else:
                         cmd = {"op": "checkout", "branch": rng.choice(other_branches)}

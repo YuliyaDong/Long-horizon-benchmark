@@ -239,4 +239,16 @@ def test_git_lca_direct_ancestor_and_sched_numeric_id_tiebreak() -> None:
     assert nxt1["jobs"]["J65"]["status"] == "RUN" and nxt1["jobs"]["J110"]["status"] == "WAIT"
 
 
+def test_git_live_ops_and_sql_coupled_ops() -> None:
+    # Verify git patch / rebase / squash / amend dual-oracle parity on w8s64@batch16
+    for dom, cell in (("git", "w8s64@batch16"), ("sql", "w8s64@batch16"), ("sched", "w6s64@batch12")):
+        gen = registry.get(dom)
+        knobs = registry.cell_knobs(dom, cell)
+        inst, tr, sys_obj = generate_one(gen, 1000, knobs, write=False)
+        assert all(inst.gates.values()), (dom, cell, inst.gate_notes)
+        for t in range(1, min(12, len(tr.states))):
+            assert sys_obj.step_alt(tr.states[t - 1], tr.actions[t - 1]) == tr.states[t]
+
+
+
 
